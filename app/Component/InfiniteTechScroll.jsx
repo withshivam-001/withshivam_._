@@ -54,14 +54,14 @@ const techItems = [
 const InfiniteTechScroll = () => {
   return (
     <div
-      className="relative w-full overflow-hidden bg-black py-10"
+      className="relative w-full overflow-hidden bg-white dark:bg-black py-6"
       style={{ "--gap": "90px" }}
     >
       {/* Fade Left */}
-      <div className="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-black to-transparent pointer-events-none z-20" />
+      <div className="absolute left-0 top-0 h-full w-28 bg-gradient-to-r from-black to-transparent pointer-events-none z-20" />
 
       {/* Fade Right */}
-      <div className="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-black to-transparent pointer-events-none z-20" />
+      <div className="absolute right-0 top-0 h-full w-28 bg-gradient-to-l from-black to-transparent pointer-events-none z-20" />
 
       {/* SCROLL ROW */}
       <div className="flex animate-scroll-left gap-[var(--gap)]">
@@ -77,12 +77,13 @@ const TechIcon = ({ item }) => {
   const IconComponent = item.icon;
 
   return (
-    <div className="flex items-center gap-3 sm:gap-4 shrink-0 group cursor-pointer">
+    <div className="flex items-center gap-3 sm:gap-3 shrink-0 group cursor-pointer">
       <IconComponent
         className="
           text-3xl        /* mobile */
-          sm:text-5xl     /* desktop */
-          text-white 
+          sm:text-4xl     /* desktop */
+          text-black
+          dark:text-white 
           group-hover:scale-125 
           transition-transform duration-300 
           drop-shadow-[0_0_12px_rgba(255,255,255,0.3)]
@@ -93,7 +94,8 @@ const TechIcon = ({ item }) => {
           text-base       /* mobile */
           sm:text-xl      /* desktop */
           font-medium 
-          text-gray-300 
+          text-black
+          dark:text-white
           group-hover:text-white 
           transition
         "

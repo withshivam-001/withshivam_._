@@ -9,6 +9,9 @@ import { GlowingEffect } from "@/components/ui/glowing-effect";
 // import Scrollnew from "../Component/InfiniteTechScroll";
 import BlurText from "./Blurtext";
 import ScrollFloat from "../Component/ScrollFloat";
+import HorizontalScrollGallery from "./HorizontalScrollGallery";
+import InfiniteTechScroll from "./InfiniteTechScroll";
+import { FlipWords } from "../../components/ui/flip-words";
 
 // 🎨 Icons
 const HtmlIcon = ({ className }) => (
@@ -150,26 +153,51 @@ export default function Hero5() {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
           }`}
         >
-          <div className="inline-flex items-center px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 text-sm font-medium mb-6">
+          <div className="inline-flex items-center px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 text-sm font-medium mb-6 ">
             UI/UX DESIGNER & WEB DEVELOPER
           </div>
-          <h1 className="text-2xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
+          <h1 className="text-[1.5rem] sm:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight text-montserrat font-light">
             Hi, I’m Shivam <br />
             <span>
-              Your next UI/UX designer. Let’s create <br />
+              Your next <FlipWords
+              className="text-red-900 dark:text-red-500 font-semibold font-montserrat"
+               words={["UI/UX", "Website","Cinematographer","Flutter"]} />
+              designer. Let’s create <br />
               something amazing.
             </span>
           </h1>
-          <p className="text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8">
+          <p className="text-sm text-gray-700 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8">
             I design intuitive, modern, and visually engaging experiences. Let’s
             turn your ideas into powerful digital products together.
           </p>
           {/* <Scrollnew /> */}
-          <Scroll />
-        </div>
+          {/* <Scroll /> */}
+          <h2
+            className="
+    text-center 
+    uppercase 
+    font-semibold 
+    mb-4
+    font-montserrat
 
+    tracking-[0.6em]         /* mobile */
+    sm:tracking-[0.8em]       /* tablet */
+    md:tracking-[1em]         /* medium screens */
+    lg:tracking-[1.2em]       /* large screens */
+
+    text-[10px]
+    sm:text-[12px]
+    md:text-[14px]
+    lg:text-[16px]
+  "
+          >
+            trusted by developers at
+          </h2>
+          {/* <HorizontalScrollGallery /> */}
+          <InfiniteTechScroll />
+        </div>
         {/* Testimonials & Effects */}
-        <Testimonial />
+        {/* <Testimonial /> */}
         {/* <div className="flex flex-col items-center justify-center px-4 text-center">
           <BlurText
             text="Hi, I'm Shivam — Let's."

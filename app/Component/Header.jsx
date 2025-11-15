@@ -114,7 +114,7 @@ export default function Header() {
               className="md:hidden text-gray-500 dark:text-gray-300 focus:outline-none ml-auto text-xl"
               onClick={() => setIsOpen(!isOpen)}
             >
-              {isOpen ? "✕" : "⋮"}
+              {isOpen ? "✕" : "😎"}
             </button>
 
             {/* Mobile Dropdown */}
