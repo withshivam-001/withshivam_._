@@ -167,7 +167,7 @@ export default function Hero5() {
           <div className="inline-flex items-center px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 text-sm font-medium mb-6 ">
             UI/UX DESIGNER & WEB DEVELOPER
           </div>
-          <h1 className="text-[1.5rem] sm:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight text-montserrat font-light">
+          <h1 className="text-[1.5rem] sm:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight text-montserrat">
             Hi, I’m Shivam <br />
             <span>
               Your next{" "}
