@@ -138,12 +138,13 @@ export default function Hero5() {
   }, []);
 
   const screens = [
-    "/images/aditya.png",
-    "/ss2.png",
-    "/ss3.png",
-    "/ss4.png",
-    "/ss5.png",
-    "/ss6.png",
+    "/images/screen1.png",
+    "/images/Screen2.png",
+    "/images/Screen3.png",
+    "/images/Screen3.png",
+    "/images/screen1.png",
+    "/images/screen1.png",
+    "/images/Screen3.png",
   ];
 
   const frameworks = [
@@ -167,10 +168,10 @@ export default function Hero5() {
           <div className="inline-flex items-center px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 text-sm font-medium mb-6 ">
             UI/UX DESIGNER & WEB DEVELOPER
           </div>
-          <h1 className="text-[1.5rem] sm:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight text-montserrat">
-            Hi, I’m Shivam <br />
+          <h1 className="text-[1.8rem] text-center sm:text-6xl sm:text-left font-bold text-gray-900 dark:text-white mb-6 leading-tight text-montserrat">
+            Hi, I’m Shivam Your{" "} <br />
             <span>
-              Your next{" "}
+            next
               <FlipWords
                 className="text-red-900 dark:text-red-500 font-semibold font-montserrat"
                 words={["UI/UX", "Website", "Cinematographer", "Flutter"]}
@@ -239,16 +240,15 @@ export default function Hero5() {
             React Bits
           </ScrollFloat>
         </div> */}
-
-        <div className="mt-10">
-          <TextHoverEffect text="withshivam" />
-        </div>
         <GlowingEffect />
         <InfiniteScroller
           items={screens}
           itemWidth="min-w-[160px] sm:min-w-[220px] md:min-w-[260px]"
         />
       </div>
+      <div className="mt-10">
+          <TextHoverEffect text="withshivam" />
+        </div>
     </div>
   );
 }
