@@ -54,14 +54,28 @@ const techItems = [
 const InfiniteTechScroll = () => {
   return (
     <div
-      className="relative w-full overflow-hidden bg-white dark:bg-black py-6"
+      className="relative w-full overflow-hidden bg-transparent dark:bg-transparent py-6"
       style={{ "--gap": "90px" }}
     >
       {/* Fade Left */}
-      <div className="absolute left-0 top-0 h-full w-28 bg-gradient-to-r from-black to-transparent pointer-events-none z-20" />
+      <div
+        className="
+    absolute left-0 top-0 h-full w-40 pointer-events-none z-40
+    bg-gradient-to-r 
+    from-white/100 to-transparent         /* Light theme */
+    dark:from-black/80 dark:to-transparent  /* Dark theme */
+  "
+      />
 
       {/* Fade Right */}
-      <div className="absolute right-0 top-0 h-full w-28 bg-gradient-to-l from-black to-transparent pointer-events-none z-20" />
+      <div
+        className="
+    absolute right-0 top-0 h-full w-40 pointer-events-none z-40
+    bg-gradient-to-l 
+    from-white/100 to-transparent         /* Light theme */
+    dark:from-black/80 dark:to-transparent  /* Dark theme */
+  "
+      />
 
       {/* SCROLL ROW */}
       <div className="flex animate-scroll-left gap-[var(--gap)]">

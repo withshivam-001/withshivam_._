@@ -229,3 +229,12 @@
 .animate-scroll-right {
   animation: scroll-right 25s linear infinite;
 }
+
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

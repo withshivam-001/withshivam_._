@@ -12,6 +12,7 @@ import ScrollFloat from "../Component/ScrollFloat";
 import HorizontalScrollGallery from "./HorizontalScrollGallery";
 import InfiniteTechScroll from "./InfiniteTechScroll";
 import { FlipWords } from "../../components/ui/flip-words";
+import InfiniteScroller from "./HorizontalScrollGallery";
 
 // 🎨 Icons
 const HtmlIcon = ({ className }) => (
@@ -136,6 +137,15 @@ export default function Hero5() {
     return () => clearTimeout(timer);
   }, []);
 
+  const screens = [
+    "/images/aditya.png",
+    "/ss2.png",
+    "/ss3.png",
+    "/ss4.png",
+    "/ss5.png",
+    "/ss6.png",
+  ];
+
   const frameworks = [
     { id: "html", name: "HTML" },
     { id: "react", name: "React" },
@@ -145,7 +155,8 @@ export default function Hero5() {
   ];
 
   return (
-    <div className="font-sans min-h-screen bg-gray-50 dark:bg-black transition-colors duration-300 text-white">
+    <div className="font-sans min-h-screen bg-gray-50 dark:bg-black transition-colors duration-300 text-white">      
+      {" "}
       <div className="mx-auto px-4 py-12 sm:py-16">
         {/* Tagline */}
         <div
@@ -156,13 +167,16 @@ export default function Hero5() {
           <div className="inline-flex items-center px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 text-sm font-medium mb-6 ">
             UI/UX DESIGNER & WEB DEVELOPER
           </div>
-          <h1 className="text-[1.5rem] sm:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight text-montserrat font-light">
+          <h1 className="text-[1.5rem] sm:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight text-montserrat font-light">
             Hi, I’m Shivam <br />
             <span>
-              Your next <FlipWords
-              className="text-red-900 dark:text-red-500 font-semibold font-montserrat"
-               words={["UI/UX", "Website","Cinematographer","Flutter"]} />
-              designer. Let’s create <br />
+              Your next{" "}
+              <FlipWords
+                className="text-red-900 dark:text-red-500 font-semibold font-montserrat"
+                words={["UI/UX", "Website", "Cinematographer", "Flutter"]}
+              />
+              designer. <br />
+              Let’s create <br />
               something amazing.
             </span>
           </h1>
@@ -178,8 +192,10 @@ export default function Hero5() {
     uppercase 
     font-semibold 
     mb-4
+    py-10
     font-montserrat
-
+    text-black
+    dark:text-white
     tracking-[0.6em]         /* mobile */
     sm:tracking-[0.8em]       /* tablet */
     md:tracking-[1em]         /* medium screens */
@@ -188,7 +204,7 @@ export default function Hero5() {
     text-[10px]
     sm:text-[12px]
     md:text-[14px]
-    lg:text-[16px]
+    lg:text-[12px]
   "
           >
             trusted by developers at
@@ -228,6 +244,10 @@ export default function Hero5() {
           <TextHoverEffect text="withshivam" />
         </div>
         <GlowingEffect />
+        <InfiniteScroller
+          items={screens}
+          itemWidth="min-w-[160px] sm:min-w-[220px] md:min-w-[260px]"
+        />
       </div>
     </div>
   );
