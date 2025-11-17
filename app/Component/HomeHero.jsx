@@ -169,9 +169,9 @@ export default function Hero5() {
             UI/UX DESIGNER & WEB DEVELOPER
           </div>
           <h1 className="text-[1.8rem] text-center sm:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight text-montserrat">
-            Hi, I’m Shivam Your{" "} <br />
+            Hi, I’m Shivam {" "} <br />
             <span>
-            next
+            Your next
               <FlipWords
                 className="text-red-900 dark:text-red-500 font-semibold font-montserrat"
                 words={["UI/UX", "Website", "Cinematographer", "Flutter"]}
