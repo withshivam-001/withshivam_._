@@ -6,6 +6,20 @@ import HomeAbout from "../Component/HomeHeroAbout";
 import InfiniteTechScroll from "../Component/InfiniteTechScroll";
 // import { FloatingDock } from "@/components/ui/floating-dock";
 
+export const metadata = {
+  title: "About Me | withshivam - Web Developer & UI/UX Designer",
+  description:
+    "Learn more about Shivam — a passionate Web Developer and UI/UX Designer skilled in Next.js, React, JavaScript, and Figma. Discover my journey, skills, and experience.",
+  keywords: [
+    "about web developer",
+    "about ui ux designer",
+    "about shivam",
+    "frontend developer journey",
+    "nextjs developer portfolio"
+  ],
+};
+
+
 const AboutMe = () => {
   return (
     <>

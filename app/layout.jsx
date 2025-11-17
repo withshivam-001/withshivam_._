@@ -7,8 +7,29 @@ import CustomCursor from "./Component/CustomCurser";
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
 export const metadata = {
-  title: "withshivam_._",
-  description: "Project Dashboard by Shivam",
+  title: "withshivam | Web Developer & UI/UX Designer Portfolio",
+  description:
+    "I'm Shivam, a modern Web Developer and UI/UX Designer. I build fast, responsive Next.js websites, creative UI designs, and professional web experiences. Explore my projects, blogs, and Figma designs.",
+  keywords: [
+    "web developer portfolio",
+    "frontend developer",
+    "nextjs developer",
+    "ui ux designer",
+    "figma designer",
+    "portfolio website",
+    "react developer",
+    "shivam developer",
+    "withshivam"
+  ],
+  authors: [{ name: "Shivam" }],
+  openGraph: {
+    title: "Shivam | Web Developer & UI/UX Designer",
+    description:
+      "Explore my developer portfolio, UI/UX designs, projects, and blogs. Built with Next.js.",
+    url: "https://www.withshivam.site",
+    siteName: "withshivam.site",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }) {

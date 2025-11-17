@@ -5,6 +5,22 @@ import dynamic from "next/dynamic";
 import { FeaturesSectionDemo } from "@/components/FeatureSections";
 import ScrollFloat from "../Component/ScrollFloat";
 
+
+export const metadata = {
+  title: "Projects | Shivam - Web Development & UI Design Work",
+  description:
+    "Showcase of professional projects built with Next.js, React, Figma, and modern frontend tools. View my best web development and UI/UX design work.",
+  keywords: [
+    "web development projects",
+    "ui design projects",
+    "nextjs projects",
+    "react projects",
+    "portfolio projects",
+    "shivam projects"
+  ],
+};
+
+
 // You can safely import it directly now — no need for ssr:false
 const BlurText = dynamic(() => import("../Component/Blurtext"));
 

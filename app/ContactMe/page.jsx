@@ -4,6 +4,20 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Lottie from "lottie-react";
 import { useEffect, useRef, useState } from "react";
 
+export const metadata = {
+  title: "Contact Me | Shivam - Let's Work Together",
+  description:
+    "Get in touch with Shivam for website development, UI/UX design, or frontend collaboration. Available for freelance and project work.",
+  keywords: [
+    "contact web developer",
+    "hire frontend developer",
+    "hire ui ux designer",
+    "contact shivam",
+    "nextjs developer contact"
+  ],
+};
+
+
 export default function ContactPage() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
