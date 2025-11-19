@@ -45,7 +45,7 @@ export default function Header() {
     { name: "Social Profiles", path: "/SocialProfiles" },
     { name: "Projects", path: "/Projects" },
     { name: "Blogs", path: "/blog" },
-    { name: "Figma Designs", path: "/FigmaDesgns" },
+    { name: "Figma Designs", path: "/Figma" },
     { name: "For You", path: "/ForYou" },
     { name: "Support", path: "/Support" },
     { name: "ContactMe", path: "/ContactMe" },

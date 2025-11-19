@@ -10,56 +10,54 @@
     "shortDesc": "A beginner-friendly guide to the 10 most important UI/UX terms every designer should understand",
     "content": [
       {
-      "heading": "Source / Inspiration",
-      "text": "This blog is inspired by foundational UI/UX resources such as the **Nielsen Norman Group**, **Don Norman’s UX principles**, and modern product design practices used across top tech companies. The content is rewritten in simple, practical language so beginners and intermediate designers can easily understand and apply the concepts.\n\nKey references:\n- Nielsen Norman Group\n- Don Norman’s UX design principles\n- Modern product team workflows"
-    },
-    {
-      "heading": "1. User Persona",
-      "text": "A **User Persona** is a fictional character created from real user data to represent your target audience. It helps designers understand user motivations, behaviors, frustrations, and goals. Personas ensure your design stays user-focused and avoids assumptions.\n\nKey Points:\n- Built using interviews & surveys\n- Represents real user behavior\n- Helps maintain **user-centered design**\n- Prevents designing for 'everyone'"
-    },
-    {
-      "image": "/images/H.png"
-    },
-    {
-      "heading": "2. User Journey Map",
-      "text": "A **User Journey Map** visualizes how a user interacts with your product to achieve a goal. It highlights actions, emotions, touchpoints, and pain points. Journey maps reveal opportunities to improve usability, reduce friction, and enhance the end-to-end experience.\n\nKey Points:\n- Shows user actions + emotions\n- Reveals **friction points**\n- Helps optimize onboarding and flows\n- Identifies improvement opportunities"
-    },
-    {
-      "heading": "3. Information Architecture (IA)",
-      "text": "**Information Architecture (IA)** defines how content is structured and organized within a product. Good IA ensures users can easily find what they need without confusion. Bad IA causes frustration, high bounce rates, and poor navigation.\n\nKey Points:\n- Ensures intuitive navigation\n- Reduces cognitive load\n- Organizes content logically\n- Essential for scalable products"
-    },
-    {
-      "heading": "4. Wireframes",
-      "text": "**Wireframes** are low-fidelity layouts that show structure, placement, and hierarchy without focusing on visuals. They help teams finalize flow early before investing time in detailed UI design.\n\nKey Points:\n- Focus on structure, not visuals\n- Fast to create and iterate\n- Helps align teams early\n- Can be paper sketches or Figma frames"
-    },
-    {
-      "heading": "5. Prototype",
-      "text": "A **Prototype** is an interactive simulation of your design. It helps users, stakeholders, and developers understand how the product will work before it is built. Prototypes can be low-fidelity or high-fidelity depending on the design stage.\n\nKey Points:\n- Enables early usability testing\n- Shows interaction flow\n- Helps clarify behavior\n- Reduces development mistakes"
-    },
-    {
-      "heading": "6. Usability Testing",
-      "text": "**Usability Testing** evaluates how easily users can complete tasks in your product. It uncovers confusion, friction, and unmet needs that designers often miss. Testing ensures your product works for real users—not just in theory.\n\nKey Points:\n- Reveals confusing elements\n- Validates assumptions\n- Provides **actionable insights**\n- Must be done repeatedly"
-    },
-    {
-      "heading": "7. Accessibility (A11y)",
-      "text": "**Accessibility (A11y)** ensures your product can be used by people with disabilities, including visual, auditory, cognitive, and motor impairments. Accessible design benefits everyone by improving clarity and usability.\n\nKey Points:\n- Better for inclusivity\n- Often legally required\n- Helps reach more users\n- Includes alt text, contrast, keyboard nav"
-    },
-    {
-      "heading": "8. Affordance",
-      "text": "**Affordance** refers to visual cues that show how an element should be used. Buttons look clickable, sliders look draggable, and links look tappable. Good affordance reduces friction and helps users interact without confusion.\n\nKey Points:\n- Makes UI intuitive\n- Lowers learning time\n- Uses visual cues\n- Example: **Raised buttons suggest pressing**"
-    },
-    {
-      "heading": "9. Visual Hierarchy",
-      "text": "**Visual Hierarchy** guides users to focus on the most important information first. Designers use size, color, spacing, and alignment to direct attention.\n\nKey Points:\n- Improves readability\n- Reduces cognitive load\n- Essential for clean UI design\n- Uses contrast + spacing to guide attention"
-    },
-    {
-      "heading": "10. Microinteractions",
-      "text": "**Microinteractions** are tiny animations or responses that give users feedback—like button hover states, loading indicators, or “Liked” animations. They make a product feel smooth, modern, and polished.\n\nKey Points:\n- Provides instant feedback\n- Makes product delightful\n- Communicates system status\n- Enhances user satisfaction"
-    },
-    {
-      "heading": "Final Thoughts",
-      "text": "These 10 UI/UX terms form the foundation of great product design. Understanding them helps you communicate better, design smarter, and create experiences that feel intuitive and enjoyable. Master these basics and you’ll grow faster as a UI/UX designer."
-    }
+        "heading": "Source / Inspiration",
+        "text": "This blog is inspired by foundational UI/UX resources such as the **Nielsen Norman Group**, **Don Norman’s UX principles**, and modern product design practices used across top tech companies. The content is rewritten in simple, practical language so beginners and intermediate designers can easily understand and apply the concepts.\n\nKey references:\n- Nielsen Norman Group\n- Don Norman’s UX design principles\n- Modern product team workflows"
+      },
+
+      {
+        "heading": "1. User Persona",
+        "text": "A **User Persona** is a fictional character created from real user data to represent your target audience. It helps designers understand user motivations, behaviors, frustrations, and goals. Personas ensure your design stays user-focused and avoids assumptions.\n\nKey Points:\n- Built using interviews & surveys\n- Represents real user behavior\n- Helps maintain **user-centered design**\n- Prevents designing for 'everyone'"
+      },
+      {
+        "heading": "2. User Journey Map",
+        "text": "A **User Journey Map** visualizes how a user interacts with your product to achieve a goal. It highlights actions, emotions, touchpoints, and pain points. Journey maps reveal opportunities to improve usability, reduce friction, and enhance the end-to-end experience.\n\nKey Points:\n- Shows user actions + emotions\n- Reveals **friction points**\n- Helps optimize onboarding and flows\n- Identifies improvement opportunities"
+      },
+      {
+        "heading": "3. Information Architecture (IA)",
+        "text": "**Information Architecture (IA)** defines how content is structured and organized within a product. Good IA ensures users can easily find what they need without confusion. Bad IA causes frustration, high bounce rates, and poor navigation.\n\nKey Points:\n- Ensures intuitive navigation\n- Reduces cognitive load\n- Organizes content logically\n- Essential for scalable products"
+      },
+      {
+        "heading": "4. Wireframes",
+        "text": "**Wireframes** are low-fidelity layouts that show structure, placement, and hierarchy without focusing on visuals. They help teams finalize flow early before investing time in detailed UI design.\n\nKey Points:\n- Focus on structure, not visuals\n- Fast to create and iterate\n- Helps align teams early\n- Can be paper sketches or Figma frames"
+      },
+      {
+        "heading": "5. Prototype",
+        "text": "A **Prototype** is an interactive simulation of your design. It helps users, stakeholders, and developers understand how the product will work before it is built. Prototypes can be low-fidelity or high-fidelity depending on the design stage.\n\nKey Points:\n- Enables early usability testing\n- Shows interaction flow\n- Helps clarify behavior\n- Reduces development mistakes"
+      },
+      {
+        "heading": "6. Usability Testing",
+        "text": "**Usability Testing** evaluates how easily users can complete tasks in your product. It uncovers confusion, friction, and unmet needs that designers often miss. Testing ensures your product works for real users—not just in theory.\n\nKey Points:\n- Reveals confusing elements\n- Validates assumptions\n- Provides **actionable insights**\n- Must be done repeatedly"
+      },
+      {
+        "heading": "7. Accessibility (A11y)",
+        "text": "**Accessibility (A11y)** ensures your product can be used by people with disabilities, including visual, auditory, cognitive, and motor impairments. Accessible design benefits everyone by improving clarity and usability.\n\nKey Points:\n- Better for inclusivity\n- Often legally required\n- Helps reach more users\n- Includes alt text, contrast, keyboard nav"
+      },
+      {
+        "heading": "8. Affordance",
+        "text": "**Affordance** refers to visual cues that show how an element should be used. Buttons look clickable, sliders look draggable, and links look tappable. Good affordance reduces friction and helps users interact without confusion.\n\nKey Points:\n- Makes UI intuitive\n- Lowers learning time\n- Uses visual cues\n- Example: **Raised buttons suggest pressing**"
+      },
+      {
+        "heading": "9. Visual Hierarchy",
+        "text": "**Visual Hierarchy** guides users to focus on the most important information first. Designers use size, color, spacing, and alignment to direct attention.\n\nKey Points:\n- Improves readability\n- Reduces cognitive load\n- Essential for clean UI design\n- Uses contrast + spacing to guide attention"
+      },
+      {
+        "heading": "10. Microinteractions",
+        "text": "**Microinteractions** are tiny animations or responses that give users feedback—like button hover states, loading indicators, or “Liked” animations. They make a product feel smooth, modern, and polished.\n\nKey Points:\n- Provides instant feedback\n- Makes product delightful\n- Communicates system status\n- Enhances user satisfaction"
+      },
+      {
+        "heading": "Final Thoughts",
+        "text": "These 10 UI/UX terms form the foundation of great product design. Understanding them helps you communicate better, design smarter, and create experiences that feel intuitive and enjoyable. Master these basics and you’ll grow faster as a UI/UX designer."
+      }
     ],
     "author": "Shivam Vishwakarma",
     "authorSlug": "shivam-vishwakarma"
