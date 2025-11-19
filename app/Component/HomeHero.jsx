@@ -173,7 +173,7 @@ export default function Hero5() {
             <span>
             Your next
               <FlipWords
-                className="text-red-900 dark:text-red-500 font-semibold font-montserrat"
+                className="text-blue-700 dark:text-red-500 font-semibold font-montserrat"
                 words={["UI/UX", "Website", "Cinematographer", "Flutter"]}
               />
               designer. <br />

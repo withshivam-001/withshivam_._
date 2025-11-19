@@ -44,7 +44,7 @@ export default function Header() {
     { name: "AboutMe", path: "/AboutMe" },
     { name: "Social Profiles", path: "/SocialProfiles" },
     { name: "Projects", path: "/Projects" },
-    { name: "Blogs", path: "/Blogs" },
+    { name: "Blogs", path: "/blog" },
     { name: "Figma Designs", path: "/FigmaDesgns" },
     { name: "For You", path: "/ForYou" },
     { name: "Support", path: "/Support" },
@@ -83,7 +83,7 @@ export default function Header() {
               className="w-8 h-8"
             />
 
-            <span className="text-sm font-semibold">withshivam_._</span>
+            <span className="text-lg font-light">withshivam_._</span>
 
             <span className="bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded-md text-xs">
               Web Designer & Developer
@@ -122,7 +122,7 @@ export default function Header() {
               transition={{ duration: 0.3 }}
               className="border-b border-gray-200 dark:border-gray-800 overflow-x-auto bg-white dark:bg-[#0a0a0a]"
             >
-              <nav className="flex space-x-4 px-2 py-3 text-sm overflow-x-auto no-scrollbar whitespace-nowrap">
+              <nav className="flex space-x-4 px-2 py-3 text-[0.8rem] overflow-x-auto no-scrollbar whitespace-nowrap">
                 {menuItems.map((item) => {
                   const active = pathname === item.path;
                   return (

@@ -1,5 +1,6 @@
 import "./globals.css";
 import Header from "./Component/Header";
+import Footer from "./Component/Footer";   // ⬅️ ADDED
 import { Inter } from "next/font/google";
 import ClientLayout from "./ClientLayout";
 import CustomCursor from "./Component/CustomCurser";
@@ -41,23 +42,18 @@ export default function RootLayout({ children }) {
         <ClientLayout>
           <Header />
 
-          {/* Indigo Cosmos Background Wrapper */}
           <div className="min-h-screen w-full relative">
-            {/* Indigo Cosmos Background with Top Glow */}
-            <div
-              className="absolute inset-0 z-0"
-              style={{
-                background:
-                  "radial-gradient(circle at top, rgba(99, 102, 241, 0.2), transparent 70%), url('/indigo-cosmos-bg.png')",
-              }}
-            ></div>
 
-            {/* Main Content */}
             <main className="relative z-10 max-w-full py-22">
               {children}
             </main>
           </div>
+
+          {/* ⭐ FOOTER ADDED HERE — shows on all pages */}
+          <Footer />
+
         </ClientLayout>
+
         <CustomCursor />
       </body>
     </html>

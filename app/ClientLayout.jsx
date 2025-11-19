@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { LoaderOne as Loader } from "@/components/ui/loader"; // Glitch text
+// import { LoaderOne as Loader } from "@/components/ui/loader"; // Glitch text
 
 export default function ClientLayout({ children }) {
   const pathname = usePathname();
@@ -18,7 +18,7 @@ export default function ClientLayout({ children }) {
     <>
       {loading && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black transition-opacity duration-500">
-          <Loader />
+          {/* <Loader /> */}
         </div>
       )}
       <div className={loading ? "opacity-0" : "opacity-100 transition-opacity duration-500"}>

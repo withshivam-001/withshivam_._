@@ -1,0 +1,489 @@
+[
+  {
+    "id": 5,
+    "title": "Top 10 UI/UX Terms Every Designer Should Know",
+    "slug": "top-10-ui-ux-terms-every-designer-should-know",
+    "category": "UI/UX",
+    "image": "/images/H.png",
+    "date": "2025-03-01",
+    "readTime": "8 min read",
+    "shortDesc": "A beginner-friendly guide to the 10 most important UI/UX terms every designer should understand",
+    "content": [
+      {
+      "heading": "Source / Inspiration",
+      "text": "This blog is inspired by foundational UI/UX resources such as the **Nielsen Norman Group**, **Don Norman’s UX principles**, and modern product design practices used across top tech companies. The content is rewritten in simple, practical language so beginners and intermediate designers can easily understand and apply the concepts.\n\nKey references:\n- Nielsen Norman Group\n- Don Norman’s UX design principles\n- Modern product team workflows"
+    },
+    {
+      "heading": "1. User Persona",
+      "text": "A **User Persona** is a fictional character created from real user data to represent your target audience. It helps designers understand user motivations, behaviors, frustrations, and goals. Personas ensure your design stays user-focused and avoids assumptions.\n\nKey Points:\n- Built using interviews & surveys\n- Represents real user behavior\n- Helps maintain **user-centered design**\n- Prevents designing for 'everyone'"
+    },
+    {
+      "image": "/images/H.png"
+    },
+    {
+      "heading": "2. User Journey Map",
+      "text": "A **User Journey Map** visualizes how a user interacts with your product to achieve a goal. It highlights actions, emotions, touchpoints, and pain points. Journey maps reveal opportunities to improve usability, reduce friction, and enhance the end-to-end experience.\n\nKey Points:\n- Shows user actions + emotions\n- Reveals **friction points**\n- Helps optimize onboarding and flows\n- Identifies improvement opportunities"
+    },
+    {
+      "heading": "3. Information Architecture (IA)",
+      "text": "**Information Architecture (IA)** defines how content is structured and organized within a product. Good IA ensures users can easily find what they need without confusion. Bad IA causes frustration, high bounce rates, and poor navigation.\n\nKey Points:\n- Ensures intuitive navigation\n- Reduces cognitive load\n- Organizes content logically\n- Essential for scalable products"
+    },
+    {
+      "heading": "4. Wireframes",
+      "text": "**Wireframes** are low-fidelity layouts that show structure, placement, and hierarchy without focusing on visuals. They help teams finalize flow early before investing time in detailed UI design.\n\nKey Points:\n- Focus on structure, not visuals\n- Fast to create and iterate\n- Helps align teams early\n- Can be paper sketches or Figma frames"
+    },
+    {
+      "heading": "5. Prototype",
+      "text": "A **Prototype** is an interactive simulation of your design. It helps users, stakeholders, and developers understand how the product will work before it is built. Prototypes can be low-fidelity or high-fidelity depending on the design stage.\n\nKey Points:\n- Enables early usability testing\n- Shows interaction flow\n- Helps clarify behavior\n- Reduces development mistakes"
+    },
+    {
+      "heading": "6. Usability Testing",
+      "text": "**Usability Testing** evaluates how easily users can complete tasks in your product. It uncovers confusion, friction, and unmet needs that designers often miss. Testing ensures your product works for real users—not just in theory.\n\nKey Points:\n- Reveals confusing elements\n- Validates assumptions\n- Provides **actionable insights**\n- Must be done repeatedly"
+    },
+    {
+      "heading": "7. Accessibility (A11y)",
+      "text": "**Accessibility (A11y)** ensures your product can be used by people with disabilities, including visual, auditory, cognitive, and motor impairments. Accessible design benefits everyone by improving clarity and usability.\n\nKey Points:\n- Better for inclusivity\n- Often legally required\n- Helps reach more users\n- Includes alt text, contrast, keyboard nav"
+    },
+    {
+      "heading": "8. Affordance",
+      "text": "**Affordance** refers to visual cues that show how an element should be used. Buttons look clickable, sliders look draggable, and links look tappable. Good affordance reduces friction and helps users interact without confusion.\n\nKey Points:\n- Makes UI intuitive\n- Lowers learning time\n- Uses visual cues\n- Example: **Raised buttons suggest pressing**"
+    },
+    {
+      "heading": "9. Visual Hierarchy",
+      "text": "**Visual Hierarchy** guides users to focus on the most important information first. Designers use size, color, spacing, and alignment to direct attention.\n\nKey Points:\n- Improves readability\n- Reduces cognitive load\n- Essential for clean UI design\n- Uses contrast + spacing to guide attention"
+    },
+    {
+      "heading": "10. Microinteractions",
+      "text": "**Microinteractions** are tiny animations or responses that give users feedback—like button hover states, loading indicators, or “Liked” animations. They make a product feel smooth, modern, and polished.\n\nKey Points:\n- Provides instant feedback\n- Makes product delightful\n- Communicates system status\n- Enhances user satisfaction"
+    },
+    {
+      "heading": "Final Thoughts",
+      "text": "These 10 UI/UX terms form the foundation of great product design. Understanding them helps you communicate better, design smarter, and create experiences that feel intuitive and enjoyable. Master these basics and you’ll grow faster as a UI/UX designer."
+    }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 6,
+    "title": "The Role of AI in Modern Product Management",
+    "slug": "ai-in-product-management-2025",
+    "category": "Product Management",
+    "image": "/images/New.jpg",
+    "date": "2025-03-12",
+    "readTime": "10 min read",
+    "shortDesc": "How AI is transforming the way product managers work.",
+    "content": [
+      {
+        "heading": "AI-Powered Decision Making",
+        "text": "AI helps PMs with predictive analytics and trend forecasting..."
+      },
+      {
+        "heading": "Automation and Productivity",
+        "text": "Repetitive tasks are being automated, giving PMs more time..."
+      },
+      {
+        "heading": "Automation and Productivity",
+        "text": "Repetitive tasks are being automated, giving PMs more time..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 7,
+    "title": "UX Trends Every Designer Should Know in 2025",
+    "slug": "ux-trends-2025",
+    "category": "Product Designer",
+    "image": "/images/New.jpg",
+    "date": "2025-01-28",
+    "readTime": "6 min read",
+    "shortDesc": "Stay ahead with the latest UX and design trends for 2025.",
+    "content": [
+      {
+        "heading": "Minimalist Interaction",
+        "text": "Clean UI, fewer steps, and intuitive flows dominate 2025..."
+      },
+      {
+        "heading": "AI-Assisted Design",
+        "text": "Design tools now use AI for layout generation and prototyping..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 8,
+    "title": "Mastering Product Roadmaps: Tips for 2025",
+    "slug": "mastering-product-roadmaps-2025",
+    "category": "Product Management",
+    "image": "/images/New.jpg",
+    "date": "2025-04-10",
+    "readTime": "8 min read",
+    "shortDesc": "Everything you need to create clear, strategic product roadmaps.",
+    "content": [
+      {
+        "heading": "What Makes a Great Roadmap?",
+        "text": "Alignment, clarity, and adaptability are crucial..."
+      },
+      {
+        "heading": "Tools to Use",
+        "text": "ProdPad, Jira, and Notion offer advanced roadmap features..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 9,
+    "title": "How to Conduct Effective User Research in 2025",
+    "slug": "effective-user-research-2025",
+    "category": "Research",
+    "image": "/images/New.jpg",
+    "date": "2025-02-08",
+    "readTime": "7 min read",
+    "shortDesc": "Learn modern user research techniques and best practices.",
+    "content": [
+      {
+        "heading": "Remote Research Methods",
+        "text": "AI-moderated interviews and remote usability tests are rising..."
+      },
+      {
+        "heading": "Data Synthesis",
+        "text": "Turning insights into action remains the most important step..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 10,
+    "title": "Agile for Product Teams: What Changed in 2025?",
+    "slug": "agile-updates-2025",
+    "category": "Agile",
+    "image": "/images/New.jpg",
+    "date": "2025-05-01",
+    "readTime": "9 min read",
+    "shortDesc": "Explore the newest evolutions in Agile methodologies.",
+    "content": [
+      {
+        "heading": "Continuous Discovery",
+        "text": "Teams now integrate discovery cycles directly into sprints..."
+      },
+      {
+        "heading": "AI-Assisted Sprint Planning",
+        "text": "Forecasting tools make planning more data-driven..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 11,
+    "title": "How to Prioritize Features Like a Pro",
+    "slug": "feature-prioritization-guide",
+    "category": "Product Management",
+    "image": "/images/New.jpg",
+    "date": "2025-03-20",
+    "readTime": "8 min read",
+    "shortDesc": "The ultimate guide to feature prioritization frameworks.",
+    "content": [
+      {
+        "heading": "Popular Frameworks",
+        "text": "RICE, MoSCoW, Kano, and ICE continue to dominate..."
+      },
+      {
+        "heading": "Balancing Business vs. User Value",
+        "text": "PMs must evaluate trade-offs through data and strategy..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 12,
+    "title": "Top 10 AI Tools for Designers in 2025",
+    "slug": "top-ai-tools-for-designers-2025",
+    "category": "Product Designer",
+    "image": "/images/New.jpg",
+    "date": "2025-02-18",
+    "readTime": "7 min read",
+    "shortDesc": "AI tools that will change the way designers work.",
+    "content": [
+      {
+        "heading": "1. Figma AI",
+        "text": "Auto-layouts, accessibility suggestions, and design ideas..."
+      },
+      {
+        "heading": "2. Galileo AI",
+        "text": "Generates full UI screens from text prompts..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 13,
+    "title": "Product Launch Checklist for 2025",
+    "slug": "product-launch-checklist-2025",
+    "category": "Marketing",
+    "image": "/images/New.jpg",
+    "date": "2025-04-15",
+    "readTime": "6 min read",
+    "shortDesc": "A step-by-step checklist to ensure successful product launches.",
+    "content": [
+      {
+        "heading": "Pre-Launch Steps",
+        "text": "User testing, messaging alignment, and stakeholder sync..."
+      },
+      {
+        "heading": "Post-Launch Tracking",
+        "text": "Key metrics include activation rate, NPS, and churn..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 14,
+    "title": "Design Systems: Best Practices in 2025",
+    "slug": "design-systems-best-practices-2025",
+    "category": "Design Systems",
+    "image": "/images/New.jpg",
+    "date": "2025-03-05",
+    "readTime": "8 min read",
+    "shortDesc": "Learn how modern teams maintain scalable design systems.",
+    "content": [
+      {
+        "heading": "Component Governance",
+        "text": "Teams now use automated review workflows for consistency..."
+      },
+      {
+        "heading": "AI-Generated Variants",
+        "text": "Design systems adapt dynamically to new guidelines..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 15,
+    "title": "How to Improve Cross-Functional Collaboration",
+    "slug": "cross-functional-collaboration-2025",
+    "category": "Team Collaboration",
+    "image": "/images/New.jpg",
+    "date": "2025-01-30",
+    "readTime": "7 min read",
+    "shortDesc": "Tips for building stronger product, design, and engineering alignment.",
+    "content": [
+      {
+        "heading": "Communication Rituals",
+        "text": "Weekly syncs, async standups, and shared dashboards..."
+      },
+      {
+        "heading": "Shared Goals",
+        "text": "OKRs unify teams toward the same outcomes..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 16,
+    "title": "The Rise of No-Code Tools in 2025",
+    "slug": "no-code-tools-2025",
+    "category": "Technology",
+    "image": "/images/New.jpg",
+    "date": "2025-02-20",
+    "readTime": "8 min read",
+    "shortDesc": "Why no-code platforms are becoming essential for teams.",
+    "content": [
+      {
+        "heading": "Prototyping Faster",
+        "text": "Tools like Webflow and Bubble reduce engineering dependence..."
+      },
+      {
+        "heading": "Empowering Non-Technical Teams",
+        "text": "Marketing and ops teams now build internal tools with ease..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 17,
+    "title": "How to Measure Product Success in 2025",
+    "slug": "measure-product-success-2025",
+    "category": "Product Analytics",
+    "image": "/images/New.jpg",
+    "date": "2025-05-03",
+    "readTime": "9 min read",
+    "shortDesc": "A modern measurement framework for product teams.",
+    "content": [
+      {
+        "heading": "North Star Metrics",
+        "text": "Choosing the right NSM helps guide long-term strategy..."
+      },
+      {
+        "heading": "Leading vs Lagging Indicators",
+        "text": "PMs must track both to get a full picture of success..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 18,
+    "title": "The Future of Prototyping: What to Expect in 2025",
+    "slug": "future-of-prototyping-2025",
+    "category": "Product Designer",
+    "image": "/images/New.jpg",
+    "date": "2025-03-11",
+    "readTime": "6 min read",
+    "shortDesc": "Prototyping is evolving fast—here’s what’s new.",
+    "content": [
+      {
+        "heading": "Hyper-Realistic Interactions",
+        "text": "Prototypes now behave almost like real apps..."
+      },
+      {
+        "heading": "AI-Driven Behavior Simulation",
+        "text": "Mock user interactions reveal UX flaws without real users..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 19,
+    "title": "How to Use Data to Drive Product Decisions",
+    "slug": "data-driven-decisions-2025",
+    "category": "Product Analytics",
+    "image": "/images/New.jpg",
+    "date": "2025-04-20",
+    "readTime": "7 min read",
+    "shortDesc": "Learn practical techniques for becoming a data-driven PM.",
+    "content": [
+      {
+        "heading": "Qualitative + Quantitative",
+        "text": "The strongest insights come from combining both..."
+      },
+      {
+        "heading": "Avoiding Data Bias",
+        "text": "PMs must ensure representative samples and clean data..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 20,
+    "title": "AI Assistants for Product Managers: What’s New in 2025?",
+    "slug": "ai-assistants-product-managers-2025",
+    "category": "AI",
+    "image": "/images/New.jpg",
+    "date": "2025-01-22",
+    "readTime": "8 min read",
+    "shortDesc": "AI has become a key partner for product managers.",
+    "content": [
+      {
+        "heading": "AI for Planning",
+        "text": "AI tools now help with roadmap suggestions and predictions..."
+      },
+      {
+        "heading": "AI for Research",
+        "text": "Automated user interviews and insight summaries..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 21,
+    "title": "The Evolution of Figma in 2025",
+    "slug": "figma-updates-2025",
+    "category": "Figma",
+    "image": "/images/New.jpg",
+    "date": "2025-05-12",
+    "readTime": "7 min read",
+    "shortDesc": "Figma continues to innovate with powerful new AI features.",
+    "content": [
+      {
+        "heading": "AI-Enhanced Collaboration",
+        "text": "Real-time feedback and auto-suggested improvements..."
+      },
+      {
+        "heading": "Figma Tokens 2.0",
+        "text": "More advanced and connected design system controls..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 22,
+    "title": "Building Customer-Centric Products in 2025",
+    "slug": "customer-centric-products-2025",
+    "category": "Product Management",
+    "image": "/images/New.jpg",
+    "date": "2025-03-18",
+    "readTime": "9 min read",
+    "shortDesc": "How to ensure your product aligns with real customer needs.",
+    "content": [
+      {
+        "heading": "Continuous Feedback Loops",
+        "text": "Modern teams gather ongoing feedback through AI surveys..."
+      },
+      {
+        "heading": "Mapping the Customer Journey",
+        "text": "Understanding emotions and pain points is key to success..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 23,
+    "title": "Top 10 Productivity Tools for Product Teams in 2025",
+    "slug": "productivity-tools-product-teams-2025",
+    "category": "Tools",
+    "image": "/images/New.jpg",
+    "date": "2025-04-08",
+    "readTime": "7 min read",
+    "shortDesc": "Boost productivity with these widely adopted tools.",
+    "content": [
+      {
+        "heading": "1. Notion",
+        "text": "Still the most flexible workspace for PMs..."
+      },
+      {
+        "heading": "2. Linear",
+        "text": "Developers love its performance and clean UI..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+  {
+    "id": 24,
+    "title": "AI in UI/UX: How Designers Work Differently in 2025",
+    "slug": "ai-in-ux-design-2025",
+    "category": "Product Designer",
+    "image": "/images/New.jpg",
+    "date": "2025-03-29",
+    "readTime": "8 min read",
+    "shortDesc": "AI is reshaping how designers think, create, and test.",
+    "content": [
+      {
+        "heading": "AI Design Assistants",
+        "text": "Designers now use AI for faster ideation and accessibility..."
+      },
+      {
+        "heading": "Automated Usability Testing",
+        "text": "Simulated personas help uncover UX issues earlier..."
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  }
+]

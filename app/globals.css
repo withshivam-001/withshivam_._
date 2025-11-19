@@ -1,9 +1,10 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+
 /* @custom-variant dark (&:is(.dark *)); */
 
-/* @custom-variant light (&:is(.light *)); */
+@custom-variant light (&:is(.light *));
 
 @theme inline {
   --animate-scroll: scroll var(--animation-duration, 40s)
@@ -237,4 +238,26 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+
+.markdown-body ul {
+  list-style-type: disc; /* filled circle bullets */
+  margin-left: 1.25rem; /* indent the list */
+  padding-left: 0;
+}
+
+.markdown-body ol {
+  margin-left: 1.25rem;
+  padding-left: 0;
+}
+
+.markdown-body li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+/* Ensure bold markup looks strong in markdown */
+.markdown-body strong {
+  font-weight: 700;
 }
