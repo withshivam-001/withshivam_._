@@ -1,12 +1,14 @@
 // app/author/shivam-vishwakarma/page.jsx
+"use client";
+
 import Link from "next/link";
-import blogs from "../../data/blogs.json"; // adjust path if needed
+import blogs from "../../data/blogs.json";
 
 export default function AuthorPage() {
   const authorName = "Shivam Vishwakarma";
 
-  // find posts by this author (case-insensitive match on blog.author or authorSlug)
   const norm = (v) => (v ? String(v).toLowerCase().trim() : "");
+
   const postsByAuthor = (blogs || [])
     .filter(
       (b) =>
@@ -23,24 +25,41 @@ export default function AuthorPage() {
   const featured = shown.length ? shown[0] : null;
   const gridItems = shown.slice(1);
 
+  // -----------------------------
+  // 🌙 SYSTEM-THEME BLUE GRADIENT
+  // -----------------------------
+  const isDark =
+    typeof window !== "undefined" &&
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  const lightGradient = `
+    radial-gradient(600px 400px at 12% 12%, rgba(200, 230, 255, 0.95) 0%, rgba(200,230,255,0) 40%),
+    radial-gradient(520px 380px at 88% 18%, rgba(180, 210, 255, 0.95) 0%, rgba(180,210,255,0) 45%),
+    linear-gradient(180deg, rgba(240,248,255,1) 0%, rgba(255,255,255,1) 60%)
+  `;
+
+  const darkGradient = `
+  radial-gradient(600px 400px at 12% 12%, rgba(0, 0, 0, 0.55) 0%, rgba(0,0,0,0) 40%),
+  radial-gradient(520px 380px at 88% 18%, rgba(25, 25, 25, 0.55) 0%, rgba(25,25,25,0) 45%),
+  linear-gradient(180deg, rgba(10,10,10,1) 0%, rgba(20,20,20,1) 60%)
+`;
+
   const author = {
     name: authorName,
     role: "Web Developer & UI/UX Designer",
     bio:
       "I'm Shivam — a modern Web Developer and UI/UX Designer. I build fast, responsive Next.js websites and thoughtful interfaces.",
     avatar: "/images/Linkedin2.png",
-    coverGradient:
-      `radial-gradient(600px 400px at 12% 12%, rgba(255, 236, 214, 0.95) 0%, rgba(255,236,214,0.0) 40%),
-       radial-gradient(520px 380px at 88% 18%, rgba(255, 210, 230, 0.95) 0%, rgba(255,210,230,0.0) 45%),
-       linear-gradient(180deg, rgba(255,245,240,1) 0%, rgba(255,255,255,1) 60%)`,
+    coverGradient: isDark ? darkGradient : lightGradient,
   };
 
   return (
     <div className="min-h-screen bg-white dark:bg-black">
-      {/* HERO - blended background */}
+      {/* HERO */}
       <div
         className="w-full pt-28 pb-12 flex flex-col items-center text-center relative overflow-hidden"
-        style={{ background: author.coverGradient, WebkitBackgroundClip: "padding-box" }}
+        style={{ background: author.coverGradient }}
       >
         {/* halo behind avatar */}
         <div
@@ -53,7 +72,8 @@ export default function AuthorPage() {
             width: 120,
             height: 120,
             borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.0) 45%)",
+            background:
+              "radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.0) 45%)",
             filter: "blur(10px)",
             pointerEvents: "none",
             zIndex: 0,
@@ -73,22 +93,13 @@ export default function AuthorPage() {
           {author.name}
         </h1>
 
-        <p className="mt-2 text-sm font-semibold text-amber-600 uppercase tracking-wider z-10">{author.role}</p>
+        <p className="mt-2 text-sm font-semibold text-sky-600 uppercase tracking-wider z-10">
+          {author.role}
+        </p>
 
         <p className="mt-4 text-gray-700 dark:text-gray-300 max-w-2xl px-4 text-base sm:text-lg z-10">
           {author.bio}
         </p>
-
-        <div
-          aria-hidden
-          className="absolute inset-x-0 top-0 h-8"
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(255,223,196,0.6), rgba(255,205,224,0.6), rgba(255,245,250,0.0))",
-            opacity: 0.95,
-            zIndex: 0,
-          }}
-        />
       </div>
 
       {/* MAIN CONTENT */}
@@ -97,7 +108,6 @@ export default function AuthorPage() {
         {featured ? (
           <section className="border-t pt-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-              {/* Use Link as the anchor: do NOT nest an <a> inside this Link */}
               <Link
                 href={`/blog/${featured.slug || featured.id}`}
                 className="block rounded-2xl overflow-hidden shadow-lg"
@@ -117,7 +127,6 @@ export default function AuthorPage() {
                   <time className="text-xs text-gray-400">{featured.date}</time>
                 </div>
 
-                {/* Link wrapping title/content — again no inner <a> */}
                 <Link
                   href={`/blog/${featured.slug || featured.id}`}
                   className="group block"
@@ -155,11 +164,22 @@ export default function AuthorPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pb-8">
               {gridItems.map((p) => (
                 <article key={p.slug || p.id} className="w-full">
-                  <Link href={`/blog/${p.slug || p.id}`} className="block rounded-lg overflow-hidden shadow-sm bg-white dark:bg-gray-900">
-                    <img src={p.image} alt={p.title} className="w-full h-44 object-cover" />
+                  <Link
+                    href={`/blog/${p.slug || p.id}`}
+                    className="block rounded-lg overflow-hidden shadow-sm bg-white dark:bg-gray-900"
+                  >
+                    <img
+                      src={p.image}
+                      alt={p.title}
+                      className="w-full h-44 object-cover"
+                    />
                     <div className="p-4">
-                      <div className="text-xs text-sky-600 font-medium mb-2">{p.category}</div>
-                      <h4 className="text-md font-semibold text-gray-900 dark:text-white">{p.title}</h4>
+                      <div className="text-xs text-sky-600 font-medium mb-2">
+                        {p.category}
+                      </div>
+                      <h4 className="text-md font-semibold text-gray-900 dark:text-white">
+                        {p.title}
+                      </h4>
                       <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
                         {p.shortDesc || p.excerpt}
                       </p>

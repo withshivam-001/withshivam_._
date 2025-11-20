@@ -271,3 +271,29 @@
   -ms-overflow-style: none; /* IE / Edge */
   scrollbar-width: none; /* Firefox */
 }
+
+
+/* =========================================================
+   🔁 BOT TEXT SMOOTH SCROLL (Next.js + Tailwind Ready)
+   ========================================================= */
+
+@keyframes botScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-20%); /* smooth looping */
+  }
+}
+
+.bot-scroll {
+  display: flex;
+  width: max-content;
+  animation: botScroll 20s linear infinite;
+  white-space: nowrap;
+}
+
+.bot-scroll-container {
+  overflow: hidden;
+  white-space: nowrap;
+}

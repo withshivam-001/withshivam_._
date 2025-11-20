@@ -96,13 +96,13 @@ export default function RampFeaturesSection({ className = "", items = defaultIte
                 </Link>
               </div>
 
-              <div className="w-full mt-6 rounded-[30px] bg-white border border-gray-200 dark:bg-slate-700 dark:border-slate-600 p-4">
+              <div className="w-full mt-6 rounded-[30px] bg-white border border-gray-200 dark:bg-slate-700 dark:border-slate-600">
                 <div className="relative w-full h-60 md:h-52 lg:h-56 xl:h-60">
                   <Image
                     src={item.image}
                     alt={item.title}
                     fill
-                    className="object-contain"
+                    className="object-contain rounded-2xl"
                   />
                 </div>
               </div>

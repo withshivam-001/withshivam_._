@@ -14,7 +14,10 @@ import { FlipWords } from "@/components/ui/flip-words";
 // Import Roboto font
 import { Poppins } from "next/font/google";
 
-const poppins = Poppins({ subsets: ["latin"], weight: ["300","400","500","600","700"] });
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+});
 
 export default function BlogPageResponsive() {
   const [query, setQuery] = useState("");
@@ -86,9 +89,14 @@ export default function BlogPageResponsive() {
         const bCat = norm(b.category);
         const matchesCategory =
           selectedCategory === "All" ||
-          (bCat && (bCat === selectedNorm || bCat.includes(selectedNorm) || selectedNorm.includes(bCat)));
+          (bCat &&
+            (bCat === selectedNorm ||
+              bCat.includes(selectedNorm) ||
+              selectedNorm.includes(bCat)));
 
-        const hay = `${b.title || ""} ${b.shortDesc || b.excerpt || ""}`.toLowerCase();
+        const hay = `${b.title || ""} ${
+          b.shortDesc || b.excerpt || ""
+        }`.toLowerCase();
         const matchesQuery = q === "" || hay.includes(q);
 
         return matchesCategory && matchesQuery;
@@ -97,26 +105,28 @@ export default function BlogPageResponsive() {
         // freeze originalCategory once so chunking won't change labels later
         ...item,
         __index: idx,
-        originalCategory: item.category ?? item.originalCategory ?? "Uncategorized",
+        originalCategory:
+          item.category ?? item.originalCategory ?? "Uncategorized",
       }));
   }, [query, selectedCategory]);
 
   // Build sequential sections from filtered posts — NO repeating/cycling
   const sections = useMemo(() => {
-    const perSection = 10; // 1 featured + 3 mid + 6 grid
-    if (!filtered || filtered.length === 0) return [];
+    // 🔥 If filtering or searching, show ALL blogs in ONE section
+    if (selectedCategory !== "All" || query !== "") {
+      return [filtered];
+    }
 
-    const numSections = Math.ceil(filtered.length / perSection);
+    // Normal chunking only when NO filter and NO search
+    const perSection = 10;
     const out = [];
 
-    for (let s = 0; s < numSections; s++) {
-      const start = s * perSection;
-      const chunk = filtered.slice(start, start + perSection);
-      out.push(chunk);
+    for (let i = 0; i < filtered.length; i += perSection) {
+      out.push(filtered.slice(i, i + perSection));
     }
 
     return out;
-  }, [filtered]);
+  }, [filtered, selectedCategory, query]);
 
   const hrefFor = (b) => `/blog/${b.slug || b.id}`;
 
@@ -177,7 +187,8 @@ export default function BlogPageResponsive() {
             <div
               className="absolute inset-x-0 bottom-0 h-40 pointer-events-none"
               style={{
-                background: "linear-gradient(to bottom, rgba(255,255,255,0) 0%,  100%)",
+                background:
+                  "linear-gradient(to bottom, rgba(255,255,255,0) 0%,  100%)",
               }}
             />
           </div>
@@ -186,14 +197,23 @@ export default function BlogPageResponsive() {
 
           <header className="relative z-10 w-full pt-20 pb-12 text-center">
             <div className="max-w-9xl mx-auto px-4">
-              <p className="text-xs font-semibold tracking-widest text-pink-600 dark:text-pink-400 mb-4">BLOGS</p>
+              <p className="text-xs font-semibold tracking-widest text-pink-600 dark:text-pink-400 mb-4">
+                BLOGS
+              </p>
 
-              <h1 className="mx-auto max-w-3xl text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold font-roboto leading-tight
-                            text-gray-900 dark:text-white drop-shadow-sm">
+              <h1
+                className="mx-auto max-w-3xl text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold font-roboto leading-tight
+                            text-gray-900 dark:text-white drop-shadow-sm"
+              >
                 Blogs on
                 <FlipWords
                   className="text-blue-700 dark:text-red-500 font-semibold font-montserrat"
-                  words={["UI/UX", "Artificial Intelligence", "Interview Preparation", "New Technologies"]}
+                  words={[
+                    "UI/UX",
+                    "Artificial Intelligence",
+                    "Interview Preparation",
+                    "New Technologies",
+                  ]}
                 />{" "}
                 <br />
                 Gain Your Experience <br className="hidden sm:block" />
@@ -205,7 +225,9 @@ export default function BlogPageResponsive() {
           <div className="relative z-10 max-w-6xl mx-auto px-4 pb-8">
             <div className="mb-6">
               <div className="flex items-end gap-6">
-                <h2 className="text-xs tracking-widest text-gray-700 dark:text-gray-300">READ BY CATEGORY</h2>
+                <h2 className="text-xs tracking-widest text-gray-700 dark:text-gray-300">
+                  READ BY CATEGORY
+                </h2>
               </div>
               <div className="mt-4 h-px bg-gray-200 dark:bg-gray-700" />
             </div>
@@ -216,10 +238,18 @@ export default function BlogPageResponsive() {
                   key={p.title}
                   onClick={() => setSelectedCategory(p.title)}
                   className={`relative block overflow-hidden rounded-2xl h-40 sm:h-48 lg:h-35 shadow-lg focus:outline-none
-                    ${norm(selectedCategory) === norm(p.title) ? "ring-2 ring-indigo-500" : ""}`}
+                    ${
+                      norm(selectedCategory) === norm(p.title)
+                        ? "ring-2 ring-indigo-500"
+                        : ""
+                    }`}
                   aria-label={`Select category ${p.title}`}
                 >
-                  <img src={p.img} alt={p.title} className="w-full h-full object-cover rounded-2xl" />
+                  <img
+                    src={p.img}
+                    alt={p.title}
+                    className="w-full h-full object-cover rounded-2xl"
+                  />
                   <div className="absolute left-6 bottom-6">
                     <span className="inline-block bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm text-gray-900">
                       {p.title}
@@ -266,8 +296,18 @@ export default function BlogPageResponsive() {
                 className="px-3 py-2 rounded-xl border bg-white text-sm shadow-sm flex items-center gap-2 w-auto
                            dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
               >
-                <svg className={`w-4 h-4`} viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M10 12h10M6 18h8" />
+                <svg
+                  className={`w-4 h-4`}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M4 6h16M10 12h10M6 18h8"
+                  />
                 </svg>
                 Filters
               </button>
@@ -312,11 +352,13 @@ export default function BlogPageResponsive() {
 
           {/* Render sequential sections (no repetition) */}
           {sections.length === 0 ? (
-            <div className="py-16 text-center text-gray-500 dark:text-gray-400">No posts found.</div>
+            <div className="py-16 text-center text-gray-500 dark:text-gray-400">
+              No posts found.
+            </div>
           ) : (
             sections.map((chunk, idx) => {
               const featured = chunk[0] || null;
-              const gridItems = chunk.slice(4, 10);
+              const gridItems = chunk.slice(1); // show all except featured
 
               return (
                 <section key={`section-${idx}`} className="mt-8 mb-12">
@@ -337,9 +379,13 @@ export default function BlogPageResponsive() {
                         <div className="pl-0 md:pl-6">
                           <div className="flex items-center gap-3 mb-3">
                             <span className="text-xs font-medium uppercase text-sky-600 bg-sky-100 px-3 py-1 rounded-full">
-                              {featured.originalCategory || featured.category || "Uncategorized"}
+                              {featured.originalCategory ||
+                                featured.category ||
+                                "Uncategorized"}
                             </span>
-                            <time className="text-xs text-gray-400">{featured.date}</time>
+                            <time className="text-xs text-gray-400">
+                              {featured.date}
+                            </time>
                           </div>
 
                           <Link href={hrefFor(featured)} legacyBehavior>
@@ -353,7 +399,8 @@ export default function BlogPageResponsive() {
                               </p>
 
                               <div className="mt-4 text-sm text-gray-500 dark:text-gray-400">
-                                {featured.date} • {featured.readTime || "— read"}
+                                {featured.date} •{" "}
+                                {featured.readTime || "— read"}
                               </div>
                             </a>
                           </Link>
@@ -364,10 +411,14 @@ export default function BlogPageResponsive() {
 
                   {/* Grid of 6 items below */}
                   <div className="mt-8">
-                    <h3 className="mb-4 text-lg font-semibold text-gray-900 dark:text-gray-100">RECENT POSTS</h3>
+                    <h3 className="mb-4 text-lg font-semibold text-gray-900 dark:text-gray-100">
+                      RECENT POSTS
+                    </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pb-8">
                       {gridItems.length === 0 ? (
-                        <div className="col-span-full text-center text-gray-500 dark:text-gray-400 py-12">No blogs found.</div>
+                        <div className="col-span-full text-center text-gray-500 dark:text-gray-400 py-12">
+                          No blogs found.
+                        </div>
                       ) : (
                         gridItems.map((blog) => (
                           <div key={blog.__index} className="w-full">

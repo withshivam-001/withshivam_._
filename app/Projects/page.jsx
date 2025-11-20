@@ -4,6 +4,7 @@ import React from "react";
 import dynamic from "next/dynamic";
 import { FeaturesSectionDemo } from "@/components/FeatureSections";
 import ScrollFloat from "../Component/ScrollFloat";
+import SmoothScroller from "../Component/SmoothScroller";
 
 // You can safely import it directly now — no need for ssr:false
 const BlurText = dynamic(() => import("../Component/Blurtext"));
@@ -15,6 +16,7 @@ export default function ProjectsPage() {
     <div className=" text-centre flex flex-col items-center justify-center bg-transparent">
       {/* <FeaturesSectionDemo /> */}
       <RampFeaturesSection />
+      <SmoothScroller/>
     </div>
   );
 }

@@ -23,7 +23,10 @@ export default async function BlogPage({ params }) {
         <p className="mt-2 text-sm text-gray-500">
           Check <code>app/data/blogs.json</code> and confirm the slug exists.
         </p>
-        <Link href="/" className="mt-6 inline-block text-blue-600 hover:underline">
+        <Link
+          href="/"
+          className="mt-6 inline-block text-blue-600 hover:underline"
+        >
           Go back home
         </Link>
       </div>
@@ -33,7 +36,13 @@ export default async function BlogPage({ params }) {
   // Helper: detect embed URL (youtube/vimeo/lottie.host)
   const isEmbedUrl = (url) => {
     if (!url || typeof url !== "string") return false;
-    const hosts = ["youtube.com", "youtu.be", "vimeo.com", "lottie.host", "player.vimeo.com"];
+    const hosts = [
+      "youtube.com",
+      "youtu.be",
+      "vimeo.com",
+      "lottie.host",
+      "player.vimeo.com",
+    ];
     try {
       const u = new URL(url);
       return hosts.some((h) => u.hostname.includes(h));
@@ -115,7 +124,8 @@ export default async function BlogPage({ params }) {
             {section.lottie && (
               <div className="my-6">
                 {/* if it's a simple URL (like lottie.host) render iframe */}
-                {typeof section.lottie === "string" && isEmbedUrl(section.lottie) ? (
+                {typeof section.lottie === "string" &&
+                isEmbedUrl(section.lottie) ? (
                   <div className="w-full rounded-lg overflow-hidden">
                     <iframe
                       src={section.lottie}
@@ -131,7 +141,9 @@ export default async function BlogPage({ params }) {
                   // you could render <LottiePlayer src={section.lottie} /> here.
                   // For now, if it's an object, show a small fallback box:
                   <div className="w-full h-48 flex items-center justify-center bg-gray-50 dark:bg-gray-900 rounded">
-                    <span className="text-sm text-gray-500">Lottie animation (provide URL or use a LottiePlayer)</span>
+                    <span className="text-sm text-gray-500">
+                      Lottie animation (provide URL or use a LottiePlayer)
+                    </span>
                   </div>
                 )}
               </div>
@@ -201,7 +213,13 @@ export default async function BlogPage({ params }) {
                       className="w-full rounded-lg"
                     >
                       {section.video.captions && (
-                        <track kind="captions" src={section.video.captions} srcLang="en" label="English" default />
+                        <track
+                          kind="captions"
+                          src={section.video.captions}
+                          srcLang="en"
+                          label="English"
+                          default
+                        />
                       )}
                       Your browser does not support the video tag.
                     </video>
@@ -214,7 +232,11 @@ export default async function BlogPage({ params }) {
             {section.image && (
               <div className="my-8">
                 <img
-                  src={section.image.startsWith("/") ? section.image : `/${section.image}`}
+                  src={
+                    section.image.startsWith("/")
+                      ? section.image
+                      : `/${section.image}`
+                  }
                   alt={section.heading || `section-image-${index}`}
                   className="w-full rounded-lg object-cover"
                 />
@@ -227,6 +249,15 @@ export default async function BlogPage({ params }) {
                 {section.text || ""}
               </ReactMarkdown>
             </div>
+
+            {/* Remarks bullet list */}
+            {section.remarks && Array.isArray(section.remarks) && (
+              <ul className="mt-4 list-disc list-inside text-gray-600 dark:text-gray-400 text-sm sm:text-base">
+                {section.remarks.map((remark, rIndex) => (
+                  <li key={rIndex}>{remark}</li>
+                ))}
+              </ul>
+            )}
           </div>
         ))}
       </div>

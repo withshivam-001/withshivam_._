@@ -46,9 +46,11 @@
         "heading": "8. Affordance",
         "text": "**Affordance** refers to visual cues that show how an element should be used. Buttons look clickable, sliders look draggable, and links look tappable. Good affordance reduces friction and helps users interact without confusion.\n\nKey Points:\n- Makes UI intuitive\n- Lowers learning time\n- Uses visual cues\n- Example: **Raised buttons suggest pressing**"
       },
+
       {
         "heading": "9. Visual Hierarchy",
-        "text": "**Visual Hierarchy** guides users to focus on the most important information first. Designers use size, color, spacing, and alignment to direct attention.\n\nKey Points:\n- Improves readability\n- Reduces cognitive load\n- Essential for clean UI design\n- Uses contrast + spacing to guide attention"
+        "text": "**Visual Hierarchy** guides users to focus on the most important information first. Designers use size, color, spacing, and alignment to direct attention.\n\nKey Points:\n- Improves readability\n- Reduces cognitive load\n- Essential for clean UI design\n- Uses contrast + spacing to guide attention",
+        "video": "https://www.youtube.com/embed/S-Ji7aayH3A?autoplay=1&mute=1&controls=0&loop=1&playlist=S-Ji7aayH3A"
       },
       {
         "heading": "10. Microinteractions",
@@ -66,35 +68,122 @@
     "id": 6,
     "title": "The Role of AI in Modern Product Management",
     "slug": "ai-in-product-management-2025",
-    "category": "Product Management",
+    "category": "UI/UX",
     "image": "/images/New.jpg",
     "date": "2025-03-12",
     "readTime": "10 min read",
     "shortDesc": "How AI is transforming the way product managers work.",
     "content": [
-      {
-        "heading": "AI-Powered Decision Making",
-        "text": "AI helps PMs with predictive analytics and trend forecasting..."
-      },
-      {
-        "heading": "Automation and Productivity",
-        "text": "Repetitive tasks are being automated, giving PMs more time..."
-      },
-      {
-        "heading": "Automation and Productivity",
-        "text": "Repetitive tasks are being automated, giving PMs more time..."
-      }
+       {
+    "heading": "Why Accessibility Matters",
+    "text": "Accessibility ensures people of all abilities can use digital products. It improves UX, supports legal compliance, and builds trust in inclusive brands.",
+    "remarks": [
+      "Over 1 billion people live with disabilities.",
+      "Accessibility benefits all users.",
+      "Inclusive design improves product reputation."
+    ]
+  },
+  {
+    "heading": "Follow WCAG Principles",
+    "text": "WCAG focuses on four principles—Perceivable, Operable, Understandable, Robust—to help designers create accessible and compatible interfaces.",
+    "remarks": [
+      "WCAG is a global guideline standard.",
+      "P.O.U.R. supports consistent accessibility.",
+      "Ensures compatibility with assistive tech."
+    ]
+  },
+  {
+    "heading": "Optimize Color Contrast",
+    "text": "Use sufficient contrast ratios, avoid relying on color alone, and test accessibility to support users with low vision or color blindness.",
+    "remarks": [
+      "Minimum 4.5:1 contrast for body text.",
+      "Color should not be used as the only indicator.",
+      "Use tools like contrast checkers."
+    ]
+  },
+  {
+    "heading": "Provide Meaningful Alt Text",
+    "text": "Describe the purpose and content of images clearly. Keep alt text concise and skip decorative images using empty alt attributes.",
+    "remarks": [
+      "Explain purpose, not unnecessary details.",
+      "Decorative images should have empty alt text.",
+      "Screen readers rely heavily on alt descriptions."
+    ]
+  },
+  {
+    "heading": "Make Typography Readable",
+    "text": "Choose legible fonts, maintain proper line spacing, and break long content into smaller chunks to support readability.",
+    "remarks": [
+      "Use 1.4–1.6 line height.",
+      "Avoid decorative fonts for body text.",
+      "Readable typography reduces cognitive load."
+    ]
+  },
+  {
+    "heading": "Design for Keyboard Navigation",
+    "text": "Ensure all interactive elements are reachable via keyboard, with clear focus states and full operability without a mouse.",
+    "remarks": [
+      "Keyboard navigation is vital for motor-impaired users.",
+      "Focus indicators must be easily visible.",
+      "Test using Tab, Shift+Tab, Enter, and Space."
+    ]
+  },
+  {
+    "heading": "Structure Content with Clear Hierarchy",
+    "text": "Use proper heading levels, group related elements, and maintain consistent layouts to help users understand information quickly.",
+    "remarks": [
+      "Semantic structure improves screen-reader flow.",
+      "Hierarchy guides visual scanning.",
+      "Consistency reduces user confusion."
+    ]
+  },
+  {
+    "heading": "Provide Captions and Transcripts",
+    "text": "Add captions for videos and transcripts for audio content to support users who are deaf or hard of hearing.",
+    "remarks": [
+      "Captions improve comprehension.",
+      "Transcripts help accessibility and SEO.",
+      "Auto-captions should be manually reviewed."
+    ]
+  },
+  {
+    "heading": "Ensure Forms Are Accessible",
+    "text": "Label fields clearly, avoid using placeholders as labels, provide helpful error messaging, and support autocomplete.",
+    "remarks": [
+      "Labels must always be visible.",
+      "Error messages should be descriptive.",
+      "Autocomplete improves speed and reduces errors."
+    ]
+  },
+  {
+    "heading": "Test with Real Users and Assistive Tools",
+    "text": "Conduct usability testing with people with disabilities and validate design using screen readers and accessibility tools.",
+    "remarks": [
+      "Screen reader testing is essential.",
+      "Keyboard-only tests reveal navigation issues.",
+      "User feedback identifies real barriers."
+    ]
+  },
+  {
+    "heading": "Build Accessibility Into Your Workflow",
+    "text": "Integrate accessibility from early design stages—wireframes, design systems, and QA—to make it a shared responsibility.",
+    "remarks": [
+      "Accessibility should start from the beginning.",
+      "Design systems must include accessible components.",
+      "Team alignment is crucial for long-term success."
+    ]
+  }
     ],
     "author": "Shivam Vishwakarma",
     "authorSlug": "shivam-vishwakarma"
   },
   {
-    "id": 7,
+    "id": 5,
     "title": "UX Trends Every Designer Should Know in 2025",
     "slug": "ux-trends-2025",
-    "category": "Product Designer",
+    "category": "UI/UX",
     "image": "/images/New.jpg",
-    "date": "2025-01-28",
+    "date": "2025-01-18",
     "readTime": "6 min read",
     "shortDesc": "Stay ahead with the latest UX and design trends for 2025.",
     "content": [
