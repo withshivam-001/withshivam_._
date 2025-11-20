@@ -193,7 +193,8 @@ export default function Hero5() {
     uppercase 
     font-semibold 
     mb-4
-    py-10
+    py-6
+    sm:py-10
     font-montserrat
     text-black
     dark:text-white

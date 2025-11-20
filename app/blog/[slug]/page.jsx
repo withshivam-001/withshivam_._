@@ -244,14 +244,78 @@ export default async function BlogPage({ params }) {
             )}
 
             {/* Markdown text */}
-            <div className="text-gray-600 dark:text-gray-400 text-sm sm:text-base markdown-body">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                {section.text || ""}
-              </ReactMarkdown>
-            </div>
+            {/* Section Text (Markdown support) */}
+            {section.text && (
+              <div className="text-gray-600 dark:text-gray-400 text-sm sm:text-base markdown-body">
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  {section.text}
+                </ReactMarkdown>
+              </div>
+            )}
 
-            {/* Remarks bullet list */}
-            {section.remarks && Array.isArray(section.remarks) && (
+            {/* Description */}
+            {section.description && (
+              <p className="mt-4 text-gray-700 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+                {section.description}
+              </p>
+            )}
+
+            {/* Bullet Points */}
+            {Array.isArray(section.bulletPoints) &&
+              section.bulletPoints.length > 0 && (
+                <ul className="mt-4 space-y-2 text-sm sm:text-base">
+                  {section.bulletPoints.map((item, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-2 text-gray-700 dark:text-gray-300"
+                    >
+                      <span className="text-green-500 font-bold">✓</span>
+                      <span>{item.replace(/^✓\s*/, "")}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+            {/* Tips */}
+            {Array.isArray(section.tips) && section.tips.length > 0 && (
+              <div className="mt-5">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-200 mb-2">
+                  Tips
+                </h3>
+                <ul className="space-y-2 text-sm sm:text-base">
+                  {section.tips.map((tip, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="text-blue-500 font-bold">•</span>
+                      <span className="text-gray-700 dark:text-gray-300">
+                        {tip}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Tools */}
+            {Array.isArray(section.tools) && section.tools.length > 0 && (
+              <div className="mt-5">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-200 mb-2">
+                  Tools
+                </h3>
+                <ul className="space-y-2 text-sm sm:text-base">
+                  {section.tools.map((tool, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="text-purple-500 font-bold">•</span>
+                      <span className="text-gray-700 dark:text-gray-300">
+                        {tool}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Remarks (already supported) */}
+            {Array.isArray(section.remarks) && section.remarks.length > 0 && (
               <ul className="mt-4 list-disc list-inside text-gray-600 dark:text-gray-400 text-sm sm:text-base">
                 {section.remarks.map((remark, rIndex) => (
                   <li key={rIndex}>{remark}</li>

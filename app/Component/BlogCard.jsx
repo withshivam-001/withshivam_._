@@ -4,24 +4,36 @@ export default function BlogCard({ blog }) {
   return (
     <Link
       href={`/blog/${blog.slug}`}
-      className="block rounded-2xl overflow-hidden shadow-lg hover:scale-[1.02] transition-all"
+      className="block rounded-3xl overflow-hidden bg-tranparent dark:bg-transparent hover:-translate-y-1 transition-all duration-300"
     >
-      {/* MAKE IMAGE CLICKABLE */}
-      <img
-        src={blog.image}
-        className="w-full h-48 object-cover cursor-pointer"
-      />
+      {/* IMAGE */}
+      <div className="w-full h-48 overflow-hidden rounded-3xl">
+        <img
+          src={blog.image}
+          alt={blog.title}
+          className="w-full h-full object-cover rounded-3xl"
+        />
+      </div>
 
-      <div className="p-4 bg-white dark:bg-transparent cursor-pointer">
-        <p className="text-xs text-purple-600 mb-1">{blog.category}</p>
+      {/* CONTENT */}
+      <div className="p-3">
+        {/* CATEGORY */}
+        <p className="text-xs uppercase tracking-wide bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full inline-block mb-3">
+          {blog.category}
+        </p>
 
-        <h2 className="font-semibold text-[1.2rem] group-hover:text-purple-600">
+        {/* TITLE */}
+        <h2 className="font-bold text-xl leading-snug text-gray-900 dark:text-gray-100 mb-2">
           {blog.title}
         </h2>
 
-        <p className="text-sm opacity-70 mt-2">{blog.shortDesc}</p>
+        {/* SHORT DESCRIPTION */}
+        <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2">
+          {blog.shortDesc}
+        </p>
 
-        <div className="text-xs opacity-60 mt-3">
+        {/* DATE & READ TIME */}
+        <div className="text-xs text-gray-500 dark:text-gray-500 mt-4">
           {blog.date} • {blog.readTime}
         </div>
       </div>

@@ -23,7 +23,7 @@ export const metadata = {
 const AboutMe = () => {
   return (
     <>
-      <HomeAbout />
+      {/* <HomeAbout /> */}
       {/* <FloatingDock /> */}
       {/* <div className="flex items-center justify-center text-center min-h-[200px] px-6 py-">
         <GlowingEffectDemo />
@@ -53,7 +53,7 @@ const AboutMe = () => {
         trusted by developers at
       </h2>
 
-      <InfiniteTechScroll />
+      {/* <InfiniteTechScroll /> */}
     </>
   );
 };

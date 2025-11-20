@@ -72,10 +72,8 @@ export default function Header() {
     <>
       {/* ───── MAIN HEADER ───────────────────────────── */}
       <header className="fixed top-0 left-0 w-full z-50 bg-white dark:bg-[#0a0a0a] shadow-md">
-
         {/* FIRST HEADER */}
         <div className="border-b border-gray-200 dark:border-gray-800 px-4 py-3 flex items-center">
-
           {/* left content */}
           <div className="flex items-center space-x-2">
             <iframe
@@ -149,35 +147,51 @@ export default function Header() {
       </header>
 
       {/* ───── SIDEBAR ───────────────────────────── */}
+      {/* ───── SIDEBAR (RIGHT SIDE) ───────────────────────────── */}
+      {/* ───── SIDEBAR (RIGHT SIDE) ───────────────────────────── */}
       <AnimatePresence>
         {isOpen && (
           <>
+            {/* Dark Blur Overlay */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
-            />
+              className="fixed inset-0 bg-black/30 backdrop-blur-md backdrop-saturate-150 z-40"
+            ></motion.div>
 
+            {/* Smooth & Fast Right Slide Menu */}
             <motion.aside
-              initial={{ x: "-100%", opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: "-100%", opacity: 0 }}
-              className="fixed top-0 left-0 h-full w-72 bg-black text-white p-6 z-50 rounded-r-2xl shadow-xl"
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{
+                duration: 0.28,
+                ease: [0.25, 0.8, 0.45, 1], // fast + smooth
+              }}
+              className="fixed top-0 right-0 h-full w-64 bg-black text-white p-6 z-50 rounded-l-2xl shadow-xl"
             >
-              <button onClick={() => setIsOpen(false)} className="text-2xl mb-6">
+              {/* Close Button */}
+              <button
+                onClick={() => setIsOpen(false)}
+                className="text-2xl mb-6 hover:opacity-80 transition"
+              >
                 ✕
               </button>
 
+              {/* Menu Items */}
               <div className="space-y-4">
                 {menuItems.map((item) => (
                   <Link
                     key={item.name}
-                    onClick={() => setIsOpen(false)}
                     href={item.path}
-                    className={`block px-3 py-2 rounded-md ${
-                      pathname === item.path ? "bg-white/10" : "hover:bg-white/10"
+                    onClick={() => setIsOpen(false)}
+                    className={`block px-3 py-2 rounded-md text-sm transition ${
+                      pathname === item.path
+                        ? "bg-white/10"
+                        : "hover:bg-white/10"
                     }`}
                   >
                     {item.name}
@@ -185,12 +199,14 @@ export default function Header() {
                 ))}
               </div>
 
+              {/* Social Icons */}
               <div className="flex space-x-4 mt-6 pt-4 border-t border-white/20">
                 {socialLinks.map((s, i) => (
                   <a
                     key={i}
                     href={s.href}
-                    className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center"
+                    target="_blank"
+                    className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition"
                   >
                     {s.icon}
                   </a>
@@ -203,7 +219,6 @@ export default function Header() {
 
       {/* ───── FLOATING LOTTIE BUTTON + SOCIAL ICONS ───────────────────────────── */}
       <div className="fixed bottom-6 right-6 z-50 flex flex-col items-center">
-
         <AnimatePresence>
           {isFloatingOpen && (
             <motion.div

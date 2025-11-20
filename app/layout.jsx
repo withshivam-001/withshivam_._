@@ -39,7 +39,7 @@ export default function RootLayout({ children }) {
       <body
         className={`${inter.className} bg-white text-black dark:bg-black dark:text-white transition-colors duration-500`}
       >
-        <ClientLayout>
+        {/* <ClientLayout> */}
           <Header />
 
           <div className="min-h-screen w-full relative">
@@ -52,7 +52,7 @@ export default function RootLayout({ children }) {
           {/* ⭐ FOOTER ADDED HERE — shows on all pages */}
           <Footer />
 
-        </ClientLayout>
+        {/* </ClientLayout> */}
 
         <CustomCursor />
       </body>
