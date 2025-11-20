@@ -61,7 +61,7 @@ export default function BlogPageResponsive() {
 
   const promo = useMemo(
     () => [
-      { title: "Customer feedback", img: "/images/bg1.jpg" },
+      { title: "UI/UX", img: "/images/bg1.jpg" },
       { title: "Product Management", img: "/images/bg2.jpg" },
       { title: "Roadmapping", img: "/images/bg3.jpg" },
     ],

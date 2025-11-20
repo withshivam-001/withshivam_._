@@ -15,7 +15,7 @@ export default function BlogCard({ blog }) {
       <div className="p-4 bg-white dark:bg-transparent cursor-pointer">
         <p className="text-xs text-purple-600 mb-1">{blog.category}</p>
 
-        <h2 className="font-semibold text-lg group-hover:text-purple-600">
+        <h2 className="font-semibold text-[1.2rem] group-hover:text-purple-600">
           {blog.title}
         </h2>
 
