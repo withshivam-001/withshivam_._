@@ -13,7 +13,7 @@
 
 //       {/* Top 3 Cards */}
 //       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
+
 //         {/* Small Card 1 */}
 //         <ProjectCard
 //           title="Project One"
@@ -40,7 +40,7 @@
 
 //       {/* Bottom Video Preview Section */}
 //       <div className="w-full mt-12 flex flex-col md:flex-row gap-6">
-        
+
 //         {/* Left: Video Image */}
 //         <div className="w-full md:w-2/3 h-52 md:h-64 bg-gray-200 rounded-xl shadow-md flex items-center justify-center">
 //           <p className="opacity-50">Video Preview Image</p>
@@ -105,14 +105,24 @@
 //   );
 // }
 
-import React from 'react'
+import TrueFocus from "./TrueFocus";
+
+import React from "react";
 
 const page = () => {
   return (
     <div>
       H<h1>Hey</h1>
+      <TrueFocus
+        sentence="True Focus"
+        manualMode={false}
+        blurAmount={5}
+        borderColor="red"
+        animationDuration={2}
+        pauseBetweenAnimations={1}
+      />
     </div>
-  )
-}
+  );
+};
 
-export default page
+export default page;
