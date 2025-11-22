@@ -5,7 +5,7 @@ import { HeroParallaxDemo } from '@/components/Parallex';
 const page = () => {
   return (
     <>
-       <HeroParallaxDemo/>
+       {/* <HeroParallaxDemo/> */}
     </>
   )
 }

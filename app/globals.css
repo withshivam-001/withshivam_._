@@ -297,3 +297,7 @@
   overflow: hidden;
   white-space: nowrap;
 }
+
+html {
+  scroll-behavior: smooth;
+}
