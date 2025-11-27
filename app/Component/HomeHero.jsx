@@ -171,10 +171,10 @@ export default function Hero5() {
           <h1 className="text-[1.8rem] text-center sm:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight text-montserrat">
             Hi, I’m Shivam {" "} <br />
             <span>
-            Your next
+            Your next 
               <FlipWords
                 className="text-blue-700 dark:text-red-500 font-semibold font-montserrat"
-                words={["UI/UX", "Website", "Cinematographer", "Flutter"]}
+                words={[" UI/UX", " Website", " Cinematographer", " Flutter"]}
               />
               designer. <br />
               Let’s create <br />

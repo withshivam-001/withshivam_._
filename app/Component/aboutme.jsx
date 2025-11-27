@@ -36,9 +36,6 @@ export default function InnovationSection() {
         viewport={{ once: true }}
         className="text-gray-700 dark:text-gray-300 text-lg md:text-xl max-w-5xl leading-relaxed mb-10 text-center"
       >
-        <span className="font-semibold dark:text-white">Solid Strategy</span>{" "}
-        aligned with business needs and robust data analysis are fundamental
-        ingredients to extract actionable insights.
       </motion.p>
 
       {/* SUBTITLE */}

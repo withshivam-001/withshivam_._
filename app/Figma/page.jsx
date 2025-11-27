@@ -1,128 +1,104 @@
-// "use client";
+"use client";
 
-// import { FiEye } from "react-icons/fi";
-// import { FiArrowRight } from "react-icons/fi";
+import Image from "next/image";
+import FundraisingSection from "../Component/FundraisingSection";
+import PortfolioConstruction from "../Component/PortfolioConstruction";
+import PortfolioReportSection from "../Component/PortfolioReportSection";
+import CustomersSection from "../Component/CustomersSection";
 
-// export default function ProjectsPage() {
-//   return (
-//     <div className="w-full px-6 py-12">
-//       {/* Heading */}
-//       <h1 className="text-3xl font-bold mb-6">
-//         Projects <span className="text-blue-500">on Clipboard</span>
-//       </h1>
 
-//       {/* Top 3 Cards */}
-//       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-//         {/* Small Card 1 */}
-//         <ProjectCard
-//           title="Project One"
-//           description="This is a short description of project one."
-//           image="/images/p1.jpg"
-//         />
-
-//         {/* Small Card 2 */}
-//         <ProjectCard
-//           title="Project Two"
-//           description="This is a short description of project two."
-//           image="/images/p2.jpg"
-//         />
-
-//         {/* Large Card */}
-//         <ProjectCard
-//           title="Big Featured Project"
-//           description="Detailed information about this project appears here."
-//           image="/images/p3.jpg"
-//           large
-//         />
-
-//       </div>
-
-//       {/* Bottom Video Preview Section */}
-//       <div className="w-full mt-12 flex flex-col md:flex-row gap-6">
-
-//         {/* Left: Video Image */}
-//         <div className="w-full md:w-2/3 h-52 md:h-64 bg-gray-200 rounded-xl shadow-md flex items-center justify-center">
-//           <p className="opacity-50">Video Preview Image</p>
-//         </div>
-
-//         {/* Right: Info + Buttons */}
-//         <div className="flex flex-col justify-between md:w-1/3">
-//           <div>
-//             <h2 className="text-xl font-semibold">Project Video Preview</h2>
-//             <p className="text-sm mt-3 opacity-75">
-//               This is a preview image for the project’s video clip.
-//             </p>
-//           </div>
-
-//           <div className="flex items-center gap-4 mt-4">
-//             <button className="px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-700">
-//               Previous
-//             </button>
-
-//             <button className="px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-700 flex items-center gap-2">
-//               Next <FiArrowRight />
-//             </button>
-//           </div>
-//         </div>
-
-//       </div>
-//     </div>
-//   );
-// }
-
-// /* ------------------ CARD COMPONENT ------------------ */
-
-// function ProjectCard({ title, description, image, large }) {
-//   return (
-//     <div
-//       className={`rounded-xl shadow-md bg-white p-4 flex flex-col ${
-//         large ? "h-72" : "h-60"
-//       }`}
-//     >
-//       {/* Image Box */}
-//       <div className="w-full h-32 bg-gray-200 rounded-lg mb-3 flex items-center justify-center">
-//         <p className="opacity-50">Image</p>
-//       </div>
-
-//       {/* Text */}
-//       <h3 className="text-lg font-semibold">{title}</h3>
-//       <p className="text-sm opacity-70 mt-1 flex-grow">{description}</p>
-
-//       {/* Buttons Row */}
-//       <div className="flex justify-between items-center mt-4">
-//         {/* Preview Button */}
-//         <button className="h-10 w-10 rounded-full bg-gray-900 text-white flex items-center justify-center">
-//           <FiEye size={20} />
-//         </button>
-
-//         {/* Details Arrow */}
-//         <button className="h-10 w-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100">
-//           <FiArrowRight size={20} />
-//         </button>
-//       </div>
-//     </div>
-//   );
-// }
-
-import TrueFocus from "./TrueFocus";
-
-import React from "react";
-
-const page = () => {
+export default function HeroSection() {
   return (
-    <div>
-      H<h1>Hey</h1>
-      <TrueFocus
-        sentence="True Focus"
-        manualMode={false}
-        blurAmount={5}
-        borderColor="red"
-        animationDuration={2}
-        pauseBetweenAnimations={1}
-      />
-    </div>
-  );
-};
+    <>
+      <FundraisingSection />
+      <PortfolioConstruction />
+            <CustomersSection />
 
-export default page;
+    </>
+    // <section className="relative w-full overflow-hidden bg-white dark:bg-black">
+    //   {/* Background */}
+    //   <div className="absolute inset-0 -z-10">
+    //     <Image
+    //       src="/hero-bg.jpg"
+    //       alt="cloud background"
+    //       fill
+    //       className="object-cover opacity-90"
+    //     />
+    //   </div>
+
+    //   {/* Content */}
+    //   <div className="max-w-6xl mx-auto py-24 text-center px-6">
+    //     <h1 className="text-4xl md:text-6xl font-bold text-gray-900">
+    //       Forecasting & Planning for <br /> Venture Funds
+    //     </h1>
+
+    //     <p className="mt-6 text-gray-700 max-w-2xl mx-auto text-lg">
+    //       A comprehensive, united platform designed for seamless portfolio
+    //       modeling, effective management, and detailed reporting, enabling users
+    //       to streamline and optimize their investment workflows in one place.
+    //     </p>
+
+    //     {/* CTA Button */}
+    //     <button className="mt-8 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-semibold shadow-lg transition-all">
+    //       Get Started →
+    //     </button>
+    //   </div>
+
+    //   {/* Bottom Cards Section */}
+    //   {/* Bottom Cards Section */}
+    //   <div className="relative w-full flex justify-center mt-10 pb-20">
+    //     <div className="flex flex-col md:flex-row gap-6 md:gap-8 px-4 opacity-95">
+    //       {/* Card 1 */}
+    //       <div className="relative w-[320px] h-[220px] rounded-2xl overflow-hidden shadow-xl">
+    //         <Image
+    //           src="/images/H9.png"
+    //           alt="card background"
+    //           fill
+    //           className="object-cover"
+    //         />
+    //         <div className="absolute bottom-4 left-4 text-white drop-shadow-xl">
+    //           <p className="font-semibold text-lg">Distribution</p>
+    //           <p className="text-sm opacity-90">Percentage of Deals</p>
+    //         </div>
+    //       </div>
+
+    //       {/* Card 2 */}
+    //       <div className="relative w-[340px] h-[220px] rounded-2xl overflow-hidden shadow-xl">
+    //         <Image
+    //           src="/images/H12.png"
+    //           alt="card background"
+    //           fill
+    //           className="object-cover"
+    //         />
+    //         <div className="absolute bottom-4 left-4 text-white drop-shadow-xl">
+    //           <p className="font-semibold text-lg">
+    //             Initial vs Follow-On Investments
+    //           </p>
+    //           <p className="text-sm opacity-90">Insights & Breakdown</p>
+    //         </div>
+    //       </div>
+
+    //       {/* Card 3 */}
+    //       <div className="relative w-[320px] h-[220px] rounded-2xl overflow-hidden shadow-xl">
+    //         <Image
+    //           src="/images/H11.png"
+    //           alt="card background"
+    //           fill
+    //           className="object-cover"
+    //         />
+    //         <div className="absolute bottom-4 left-4 text-white drop-shadow-xl">
+    //           <p className="font-semibold text-lg">Total Visitors</p>
+    //           <p className="text-sm opacity-90">$70,405,687</p>
+    //         </div>
+    //       </div>
+    //     </div>
+
+    //     {/* Fade bottom gradient */}
+    //     <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white to-transparent"></div>
+    //   </div>
+    //   <FundraisingSection />
+    //   <PortfolioConstruction />
+    //   {/* <PortfolioReportSection /> */}
+    // </section>
+  );
+}

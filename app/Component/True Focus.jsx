@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 
@@ -8,7 +10,7 @@ const TrueFocus = ({
   blurAmount = 5,
   borderColor = 'green',
   glowColor = 'rgba(0, 255, 0, 0.6)',
-  animationDuration = 0.5,
+  animationDuration = 1,
   pauseBetweenAnimations = 1
 }) => {
   const words = sentence.split(separator);
@@ -24,7 +26,7 @@ const TrueFocus = ({
         () => {
           setCurrentIndex(prev => (prev + 1) % words.length);
         },
-        (animationDuration + pauseBetweenAnimations) * 1000
+        (animationDuration + pauseBetweenAnimations) * 2000
       );
 
       return () => clearInterval(interval);
