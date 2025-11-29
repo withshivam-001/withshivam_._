@@ -237,7 +237,7 @@ export default function BlogPageResponsive() {
                 <button
                   key={p.title}
                   onClick={() => setSelectedCategory(p.title)}
-                  className={`relative block overflow-hidden rounded-2xl h-40 sm:h-48 lg:h-35 shadow-lg focus:outline-none
+                  className={`relative block overflow-hidden rounded-2xl h-30 sm:h-48 lg:h-35 shadow-lg focus:outline-none
                     ${
                       norm(selectedCategory) === norm(p.title)
                         ? "ring-2 ring-indigo-500"

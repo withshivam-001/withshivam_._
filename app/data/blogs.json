@@ -65,810 +65,1053 @@
     "authorSlug": "shivam-vishwakarma"
   },
 
-
-
   {
-  "id": 2,
-  "title": "Designing for Accessibility: A Practical Guide for UI/UX Designer",
-"slug": "designing-for-accessibility-a-practical-guide-for-ui-ux-designer",
-  "category": "UI/UX",
-  "image": "/images/H5.png",
-  "date": "2025-03-12",
-  "readTime": "10 min read",
-  "shortDesc": "How AI is transforming the way product managers work.",
-  "content": [
-    {
-      "heading": "Why Accessibility Matters",
-      "text": "Accessibility ensures people of all abilities can use digital products. It improves UX, supports legal compliance, and builds trust in inclusive brands.",
-      "remarks": [
-        "Over 1 billion people live with disabilities.",
-        "Accessibility benefits all users.",
-        "Inclusive design improves product reputation."
-      ]
-    },
-  {
-    "heading": "Follow WCAG Principles",
-    "text": "WCAG focuses on four principles—Perceivable, Operable, Understandable, Robust—to help designers create accessible and compatible interfaces.",
-    "remarks": [
-      "WCAG is a global guideline standard.",
-      "P.O.U.R. supports consistent accessibility.",
-      "Ensures compatibility with assistive tech."
-    ]
-  },
-  {
-    "heading": "Optimize Color Contrast",
-    "text": "Use sufficient contrast ratios, avoid relying on color alone, and test accessibility to support users with low vision or color blindness.",
-    "remarks": [
-      "Minimum 4.5:1 contrast for body text.",
-      "Color should not be used as the only indicator.",
-      "Use tools like contrast checkers."
-    ]
-  },
-  {
-    "heading": "Provide Meaningful Alt Text",
-    "text": "Describe the purpose and content of images clearly. Keep alt text concise and skip decorative images using empty alt attributes.",
-    "remarks": [
-      "Explain purpose, not unnecessary details.",
-      "Decorative images should have empty alt text.",
-      "Screen readers rely heavily on alt descriptions."
-    ]
-  },
-  {
-    "heading": "Make Typography Readable",
-    "text": "Choose legible fonts, maintain proper line spacing, and break long content into smaller chunks to support readability.",
-    "remarks": [
-      "Use 1.4–1.6 line height.",
-      "Avoid decorative fonts for body text.",
-      "Readable typography reduces cognitive load."
-    ]
-  },
-  {
-    "heading": "Design for Keyboard Navigation",
-    "text": "Ensure all interactive elements are reachable via keyboard, with clear focus states and full operability without a mouse.",
-    "remarks": [
-      "Keyboard navigation is vital for motor-impaired users.",
-      "Focus indicators must be easily visible.",
-      "Test using Tab, Shift+Tab, Enter, and Space."
-    ]
-  },
-  {
-    "heading": "Structure Content with Clear Hierarchy",
-    "text": "Use proper heading levels, group related elements, and maintain consistent layouts to help users understand information quickly.",
-    "remarks": [
-      "Semantic structure improves screen-reader flow.",
-      "Hierarchy guides visual scanning.",
-      "Consistency reduces user confusion."
-    ]
-  },
-  {
-    "heading": "Provide Captions and Transcripts",
-    "text": "Add captions for videos and transcripts for audio content to support users who are deaf or hard of hearing.",
-    "remarks": [
-      "Captions improve comprehension.",
-      "Transcripts help accessibility and SEO.",
-      "Auto-captions should be manually reviewed."
-    ]
-  },
-  {
-    "heading": "Ensure Forms Are Accessible",
-    "text": "Label fields clearly, avoid using placeholders as labels, provide helpful error messaging, and support autocomplete.",
-    "remarks": [
-      "Labels must always be visible.",
-      "Error messages should be descriptive.",
-      "Autocomplete improves speed and reduces errors."
-    ]
-  },
-  {
-    "heading": "Test with Real Users and Assistive Tools",
-    "text": "Conduct usability testing with people with disabilities and validate design using screen readers and accessibility tools.",
-    "remarks": [
-      "Screen reader testing is essential.",
-      "Keyboard-only tests reveal navigation issues.",
-      "User feedback identifies real barriers."
-    ]
-  },
-  {
-    "heading": "Build Accessibility Into Your Workflow",
-    "text": "Integrate accessibility from early design stages—wireframes, design systems, and QA—to make it a shared responsibility.",
-    "remarks": [
-      "Accessibility should start from the beginning.",
-      "Design systems must include accessible components.",
-      "Team alignment is crucial for long-term success."
-    ]
-  }
+    "id": 2,
+    "title": "Designing for Accessibility: A Practical Guide for UI/UX Designer",
+    "slug": "designing-for-accessibility-a-practical-guide-for-ui-ux-designer",
+    "category": "UI/UX",
+    "image": "/images/H5.png",
+    "date": "2025-03-12",
+    "readTime": "10 min read",
+    "shortDesc": "How AI is transforming the way product managers work.",
+    "content": [
+      {
+        "heading": "Why Accessibility Matters",
+        "text": "Accessibility ensures people of all abilities can use digital products. It improves UX, supports legal compliance, and builds trust in inclusive brands.",
+        "remarks": [
+          "Over 1 billion people live with disabilities.",
+          "Accessibility benefits all users.",
+          "Inclusive design improves product reputation."
+        ]
+      },
+      {
+        "heading": "Follow WCAG Principles",
+        "text": "WCAG focuses on four principles—Perceivable, Operable, Understandable, Robust—to help designers create accessible and compatible interfaces.",
+        "remarks": [
+          "WCAG is a global guideline standard.",
+          "P.O.U.R. supports consistent accessibility.",
+          "Ensures compatibility with assistive tech."
+        ]
+      },
+      {
+        "heading": "Optimize Color Contrast",
+        "text": "Use sufficient contrast ratios, avoid relying on color alone, and test accessibility to support users with low vision or color blindness.",
+        "remarks": [
+          "Minimum 4.5:1 contrast for body text.",
+          "Color should not be used as the only indicator.",
+          "Use tools like contrast checkers."
+        ]
+      },
+      {
+        "heading": "Provide Meaningful Alt Text",
+        "text": "Describe the purpose and content of images clearly. Keep alt text concise and skip decorative images using empty alt attributes.",
+        "remarks": [
+          "Explain purpose, not unnecessary details.",
+          "Decorative images should have empty alt text.",
+          "Screen readers rely heavily on alt descriptions."
+        ]
+      },
+      {
+        "heading": "Make Typography Readable",
+        "text": "Choose legible fonts, maintain proper line spacing, and break long content into smaller chunks to support readability.",
+        "remarks": [
+          "Use 1.4–1.6 line height.",
+          "Avoid decorative fonts for body text.",
+          "Readable typography reduces cognitive load."
+        ]
+      },
+      {
+        "heading": "Design for Keyboard Navigation",
+        "text": "Ensure all interactive elements are reachable via keyboard, with clear focus states and full operability without a mouse.",
+        "remarks": [
+          "Keyboard navigation is vital for motor-impaired users.",
+          "Focus indicators must be easily visible.",
+          "Test using Tab, Shift+Tab, Enter, and Space."
+        ]
+      },
+      {
+        "heading": "Structure Content with Clear Hierarchy",
+        "text": "Use proper heading levels, group related elements, and maintain consistent layouts to help users understand information quickly.",
+        "remarks": [
+          "Semantic structure improves screen-reader flow.",
+          "Hierarchy guides visual scanning.",
+          "Consistency reduces user confusion."
+        ]
+      },
+      {
+        "heading": "Provide Captions and Transcripts",
+        "text": "Add captions for videos and transcripts for audio content to support users who are deaf or hard of hearing.",
+        "remarks": [
+          "Captions improve comprehension.",
+          "Transcripts help accessibility and SEO.",
+          "Auto-captions should be manually reviewed."
+        ]
+      },
+      {
+        "heading": "Ensure Forms Are Accessible",
+        "text": "Label fields clearly, avoid using placeholders as labels, provide helpful error messaging, and support autocomplete.",
+        "remarks": [
+          "Labels must always be visible.",
+          "Error messages should be descriptive.",
+          "Autocomplete improves speed and reduces errors."
+        ]
+      },
+      {
+        "heading": "Test with Real Users and Assistive Tools",
+        "text": "Conduct usability testing with people with disabilities and validate design using screen readers and accessibility tools.",
+        "remarks": [
+          "Screen reader testing is essential.",
+          "Keyboard-only tests reveal navigation issues.",
+          "User feedback identifies real barriers."
+        ]
+      },
+      {
+        "heading": "Build Accessibility Into Your Workflow",
+        "text": "Integrate accessibility from early design stages—wireframes, design systems, and QA—to make it a shared responsibility.",
+        "remarks": [
+          "Accessibility should start from the beginning.",
+          "Design systems must include accessible components.",
+          "Team alignment is crucial for long-term success."
+        ]
+      }
     ],
     "author": "Shivam Vishwakarma",
     "authorSlug": "shivam-vishwakarma"
   },
 
-
-
+  {
+    "id": 3,
+    "title": "10 Practical Ways Anyone Can Use AI in Daily Life",
+    "slug": "10-practical-ways-to-use-ai-in-daily-life",
+    "category": "Artificial Intelligence",
+    "image": "/images/H7.png",
+    "date": "2025-01-20",
+    "readTime": "7 min read",
+    "shortDesc": "Explore how AI can simplify daily tasks, boost productivity, and make life easier for everyone.",
+    "content": [
+      {
+        "heading": "AI Assistants for Quick Help and Answers",
+        "text": "AI assistants like ChatGPT, Siri, Alexa, and Google Assistant help users get instant answers, reminders, explanations, and everyday assistance.",
+        "remarks": [
+          "Provides quick answers to questions.",
+          "Explains complex topics in simple language.",
+          "Helps with reminders, alarms, and schedules."
+        ]
+      },
+      {
+        "heading": "Writing and Editing Support",
+        "text": "AI writing tools improve clarity, fix grammar mistakes, and generate content ideas for emails, assignments, blogs, and social media posts.",
+        "remarks": [
+          "Corrects grammar and spelling errors.",
+          "Suggests better sentence structure.",
+          "Generates outlines, drafts, and ideas."
+        ]
+      },
+      {
+        "heading": "Instant Language Translation",
+        "text": "AI translation tools allow users to translate text, speech, and images instantly, breaking language barriers during travel, study, or communication.",
+        "remarks": [
+          "Real-time text and voice translation.",
+          "Useful for travel and international communication.",
+          "Helps in learning new languages."
+        ]
+      },
+      {
+        "heading": "Smart Daily Organization",
+        "text": "AI tools help manage tasks, create to-do lists, send reminders, and organize schedules for better productivity and time management.",
+        "remarks": [
+          "Helps set and manage reminders.",
+          "Organizes daily tasks and schedules.",
+          "Reduces stress by improving planning."
+        ]
+      },
+      {
+        "heading": "Health and Fitness Tracking",
+        "text": "AI fitness apps monitor physical activity, sleep quality, nutrition, and offer personalized workout or diet recommendations.",
+        "remarks": [
+          "Tracks steps, workouts, and calories.",
+          "Suggests personalized fitness plans.",
+          "Helps improve sleep and daily habits."
+        ]
+      },
+      {
+        "heading": "Smarter Shopping Decisions",
+        "text": "AI helps users compare prices, read summarized reviews, and get personalized product recommendations while shopping online.",
+        "remarks": [
+          "Finds the best deals and discounts.",
+          "Summarizes customer reviews.",
+          "Recommends products based on preferences."
+        ]
+      },
+      {
+        "heading": "Faster Learning and Study Assistance",
+        "text": "AI learning tools simplify difficult topics, generate study notes, and personalize learning paths for students and lifelong learners.",
+        "remarks": [
+          "Explains topics in simple words.",
+          "Creates quizzes, notes, and summaries.",
+          "Supports personalized learning styles."
+        ]
+      },
+      {
+        "heading": "Easy Photo and Video Editing",
+        "text": "AI editing platforms automatically enhance photos, remove backgrounds, adjust lighting, and create videos with minimal effort.",
+        "remarks": [
+          "Removes backgrounds instantly.",
+          "Improves image quality automatically.",
+          "Creates short videos quickly."
+        ]
+      },
+      {
+        "heading": "Online Safety and Protection",
+        "text": "AI security tools detect scams, block spam, and warn users about unsafe websites or suspicious online behavior.",
+        "remarks": [
+          "Warns about fraudulent messages.",
+          "Blocks spam emails and pop-ups.",
+          "Protects privacy and personal data."
+        ]
+      },
+      {
+        "heading": "Automating Routine Tasks",
+        "text": "AI automates repetitive tasks like sorting emails, converting speech to text, filling forms, and managing digital files.",
+        "remarks": [
+          "Sorts important and unimportant emails.",
+          "Converts voice into text instantly.",
+          "Saves time by automating small tasks."
+        ]
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
 
   {
-  "id": 3,
-  "title": "10 Practical Ways Anyone Can Use AI in Daily Life",
-  "slug": "10-practical-ways-to-use-ai-in-daily-life",
-  "category": "Artificial Intelligence",
-  "image": "/images/H7.png",
-  "date": "2025-01-20",
-  "readTime": "7 min read",
-  "shortDesc": "Explore how AI can simplify daily tasks, boost productivity, and make life easier for everyone.",
-  "content": [
-    {
-      "heading": "AI Assistants for Quick Help and Answers",
-      "text": "AI assistants like ChatGPT, Siri, Alexa, and Google Assistant help users get instant answers, reminders, explanations, and everyday assistance.",
-      "remarks": [
-        "Provides quick answers to questions.",
-        "Explains complex topics in simple language.",
-        "Helps with reminders, alarms, and schedules."
-      ]
-    },
-    {
-      "heading": "Writing and Editing Support",
-      "text": "AI writing tools improve clarity, fix grammar mistakes, and generate content ideas for emails, assignments, blogs, and social media posts.",
-      "remarks": [
-        "Corrects grammar and spelling errors.",
-        "Suggests better sentence structure.",
-        "Generates outlines, drafts, and ideas."
-      ]
-    },
-    {
-      "heading": "Instant Language Translation",
-      "text": "AI translation tools allow users to translate text, speech, and images instantly, breaking language barriers during travel, study, or communication.",
-      "remarks": [
-        "Real-time text and voice translation.",
-        "Useful for travel and international communication.",
-        "Helps in learning new languages."
-      ]
-    },
-    {
-      "heading": "Smart Daily Organization",
-      "text": "AI tools help manage tasks, create to-do lists, send reminders, and organize schedules for better productivity and time management.",
-      "remarks": [
-        "Helps set and manage reminders.",
-        "Organizes daily tasks and schedules.",
-        "Reduces stress by improving planning."
-      ]
-    },
-    {
-      "heading": "Health and Fitness Tracking",
-      "text": "AI fitness apps monitor physical activity, sleep quality, nutrition, and offer personalized workout or diet recommendations.",
-      "remarks": [
-        "Tracks steps, workouts, and calories.",
-        "Suggests personalized fitness plans.",
-        "Helps improve sleep and daily habits."
-      ]
-    },
-    {
-      "heading": "Smarter Shopping Decisions",
-      "text": "AI helps users compare prices, read summarized reviews, and get personalized product recommendations while shopping online.",
-      "remarks": [
-        "Finds the best deals and discounts.",
-        "Summarizes customer reviews.",
-        "Recommends products based on preferences."
-      ]
-    },
-    {
-      "heading": "Faster Learning and Study Assistance",
-      "text": "AI learning tools simplify difficult topics, generate study notes, and personalize learning paths for students and lifelong learners.",
-      "remarks": [
-        "Explains topics in simple words.",
-        "Creates quizzes, notes, and summaries.",
-        "Supports personalized learning styles."
-      ]
-    },
-    {
-      "heading": "Easy Photo and Video Editing",
-      "text": "AI editing platforms automatically enhance photos, remove backgrounds, adjust lighting, and create videos with minimal effort.",
-      "remarks": [
-        "Removes backgrounds instantly.",
-        "Improves image quality automatically.",
-        "Creates short videos quickly."
-      ]
-    },
-    {
-      "heading": "Online Safety and Protection",
-      "text": "AI security tools detect scams, block spam, and warn users about unsafe websites or suspicious online behavior.",
-      "remarks": [
-        "Warns about fraudulent messages.",
-        "Blocks spam emails and pop-ups.",
-        "Protects privacy and personal data."
-      ]
-    },
-    {
-      "heading": "Automating Routine Tasks",
-      "text": "AI automates repetitive tasks like sorting emails, converting speech to text, filling forms, and managing digital files.",
-      "remarks": [
-        "Sorts important and unimportant emails.",
-        "Converts voice into text instantly.",
-        "Saves time by automating small tasks."
-      ]
-    }
-  ],
-  "author": "Shivam Vishwakarma",
-  "authorSlug": "shivam-vishwakarma"
-},
-
-
-
-
-
-
-{
-  "id": 4,
-  "title": "How Small Businesses Can Integrate AI Affordably",
-  "slug": "how-small-businesses-can-integrate-ai-affordably",
-  "category": "Business & AI",
-  "image": "/images/H9.png",
-  "date": "2025-01-25",
-  "readTime": "8 min read",
-  "shortDesc": "Simple and budget-friendly ways small businesses can start using AI to improve operations, marketing, and productivity.",
-  "content": [
-    {
-      "heading": "Start With Free or Low-Cost AI Tools",
-      "text": "Small businesses can begin integrating AI using free or low-cost tools for writing, scheduling, customer service, automation, and analytics without heavy investment.",
-      "remarks": [
-        "Free AI tools like ChatGPT, Canva AI, and Notion AI are great starters.",
-        "No need for complex setup or technical expertise.",
-        "Helps test AI benefits before upgrading to paid plans."
-      ]
-    },
-    {
-      "heading": "Automate Repetitive Tasks",
-      "text": "AI automation tools help save time by handling routine tasks like emails, scheduling, invoicing, and reminders.",
-      "remarks": [
-        "Reduces workload by automating daily admin tasks.",
-        "Tools like Zapier and Make.com offer affordable plans.",
-        "Helps teams focus on more important business activities."
-      ]
-    },
-    {
-      "heading": "Improve Customer Support With AI Chatbots",
-      "text": "AI chatbots can answer common questions, book appointments, and offer instant support — improving customer service without hiring extra staff.",
-      "remarks": [
-        "Works 24/7 and reduces response time.",
-        "Tools like Tidio, Intercom, and ManyChat are budget-friendly.",
-        "Boosts customer satisfaction and increases conversions."
-      ]
-    },
-    {
-      "heading": "Use AI for Social Media & Marketing",
-      "text": "AI tools can create posts, design graphics, schedule content, and analyze audience behavior to improve marketing performance.",
-      "remarks": [
-        "Tools: Canva AI, Buffer, Hootsuite, Jasper.",
-        "Helps small teams maintain consistent marketing.",
-        "Saves money on graphic designers and content writers."
-      ]
-    },
-    {
-      "heading": "Enhance Sales With AI-Powered Insights",
-      "text": "AI can analyze customer behavior and provide insights that help businesses tailor their products or services to increase sales.",
-      "remarks": [
-        "Predicts what customers want.",
-        "Identifies best-selling products or services.",
-        "Affordable options include Zoho CRM, HubSpot, and Pipedrive."
-      ]
-    },
-    {
-      "heading": "Use AI for Financial Management",
-      "text": "AI accounting tools help small businesses manage expenses, track cash flow, and automate invoice generation.",
-      "remarks": [
-        "Tools like QuickBooks and Wave offer smart AI features.",
-        "Reduces errors in manual accounting.",
-        "Saves the cost of hiring an accountant for small tasks."
-      ]
-    },
-    {
-      "heading": "Boost Productivity With AI Assistants",
-      "text": "AI virtual assistants can help with reminders, writing emails, creating documents, and organizing work schedules.",
-      "remarks": [
-        "Useful for small teams and solo entrepreneurs.",
-        "AI assistants reduce workload and improve efficiency.",
-        "Affordable tools: Notion AI, ChatGPT, Microsoft Copilot."
-      ]
-    },
-    {
-      "heading": "Use AI for Smarter Hiring",
-      "text": "AI recruitment tools help businesses screen resumes, schedule interviews, and find the right candidates faster.",
-      "remarks": [
-        "Automates resume sorting and matching.",
-        "Reduces hiring time significantly.",
-        "Budget-friendly tools: Zoho Recruit, Workable AI."
-      ]
-    },
-    {
-      "heading": "Integrate AI Into Customer Experience",
-      "text": "AI can personalize recommendations, send targeted emails, and improve website experience to increase customer retention.",
-      "remarks": [
-        "Helps build better customer loyalty.",
-        "Improves shopping or service experience.",
-        "Tools like Mailchimp AI and Shopify Magic are affordable."
-      ]
-    },
-    {
-      "heading": "Start Small and Scale Gradually",
-      "text": "Small businesses don’t need to adopt AI everywhere at once — starting with small use cases makes integration easier and budget-friendly.",
-      "remarks": [
-        "Begin with 1–2 simple AI tools.",
-        "Measure results before scaling.",
-        "Helps avoid unnecessary expenses."
-      ]
-    }
-  ],
-  "author": "Shivam Vishwakarma",
-  "authorSlug": "shivam-vishwakarma"
-},
-
-
-
-
-
-{
-  "id": 5,
-  "title": "Figma for Beginners: Complete Guide",
-  "slug": "figma-for-beginners-complete-guide",
-  "category": "Figma",
-  "image": "/images/H11.png",
-  "date": "2025-02-01",
-  "readTime": "9 min read",
-  "shortDesc": "A simple beginner-friendly guide to help new designers get started with Figma and create their first UI design.",
-  "content": [
-    {
-      "heading": "What Is Figma?",
-      "text": "Figma is a cloud-based design tool used for UI/UX design, prototyping, and team collaboration. It works on any device and allows designers to create everything from wireframes to full interfaces.",
-      "remarks": [
-        "Figma runs in the browser—no installation needed.",
-        "Perfect for beginners and professionals.",
-        "Supports real-time collaboration."
-      ]
-    },
-    {
-      "heading": "Why Beginners Love Figma",
-      "text": "Figma is known for its easy interface, powerful tools, and beginner-friendly workflow. It helps new designers learn UI design quickly without complicated software.",
-      "remarks": [
-        "Simple and clean user interface.",
-        "Huge community with free templates.",
-        "No advanced skills needed to start."
-      ]
-    },
-    {
-      "heading": "Understanding the Figma Workspace",
-      "text": "The Figma workspace includes the canvas, layers panel, toolbar, properties panel, and assets. Knowing these basics helps you move faster as a beginner.",
-      "remarks": [
-        "Canvas is where you design everything.",
-        "Layers panel helps organize elements.",
-        "Properties panel controls size, colors, and layout."
-      ]
-    },
-    {
-      "heading": "Creating Frames and Layouts",
-      "text": "Frames are the foundation of design in Figma. They act like artboards where you create screens for websites or apps.",
-      "remarks": [
-        "Frames define screen size or device type.",
-        "Used for website pages, mobile screens, dashboards.",
-        "Helps maintain proper layout and structure."
-      ]
-    },
-    {
-      "heading": "Using Shapes, Text, and Tools",
-      "text": "Beginners can use Figma’s basic tools like rectangles, circles, lines, and text to build UI layouts and components.",
-      "remarks": [
-        "Shapes help create buttons, cards, and nav bars.",
-        "Text tool is used for headings, paragraphs, labels.",
-        "Easily adjust color, size, radius, and spacing."
-      ]
-    },
-    {
-      "heading": "Working With Auto Layout",
-      "text": "Auto Layout helps create responsive and flexible designs. It automatically adjusts spacing when you add or remove elements.",
-      "remarks": [
-        "Great for buttons, nav bars, cards, forms.",
-        "Keeps spacing consistent.",
-        "Saves time when updating designs."
-      ]
-    },
-    {
-      "heading": "Creating Components and Variants",
-      "text": "Components are reusable design elements. Variants help you create multiple versions of a component, like buttons with different states.",
-      "remarks": [
-        "Avoids repetitive work.",
-        "Useful for design systems.",
-        "Helps maintain consistency across screens."
-      ]
-    },
-    {
-      "heading": "Using Figma Plugins",
-      "text": "Figma offers thousands of plugins for icons, illustrations, accessibility checks, lorem ipsum text, and fast mockups.",
-      "remarks": [
-        "Plugins speed up the design workflow.",
-        "Most are free for beginners.",
-        "Community plugins add new features to Figma."
-      ]
-    },
-    {
-      "heading": "Prototyping Your Designs",
-      "text": "Prototyping allows beginners to turn static designs into clickable, interactive screens to simulate user flow.",
-      "remarks": [
-        "Add transitions between screens.",
-        "Useful for user testing and presentations.",
-        "Helps beginners understand UX flow."
-      ]
-    },
-    {
-      "heading": "Collaborating and Sharing Designs",
-      "text": "Figma lets you share your file with anyone using a link. Teammates can comment, view, or edit your work in real-time.",
-      "remarks": [
-        "Great for team projects.",
-        "Reduces file-sharing issues.",
-        "Supports real-time feedback."
-      ]
-    },
-    {
-      "heading": "Exporting Your Work",
-      "text": "Designs can be exported as PNG, JPG, SVG, or PDF. Developers can inspect elements and download assets directly from Figma.",
-      "remarks": [
-        "Export icons, images, and components easily.",
-        "Use multiple formats based on project needs.",
-        "Developers can copy CSS or layout details."
-      ]
-    }
-  ],
-  "author": "Shivam Vishwakarma",
-  "authorSlug": "shivam-vishwakarma"
-},
-
-
-
-
-
-
-
-{
-  "id": 6,
-  "title": "Roadmap to Becoming a Successful Freelancer",
-  "slug": "roadmap-to-becoming-a-successful-freelancer",
-  "category": "Career",
-  "image": "/images/H12.png",
-  "date": "2025-02-05",
-  "readTime": "8 min read",
-  "shortDesc": "A complete roadmap to help beginners start, grow, and succeed as freelancers in any field.",
-  "content": [
-    {
-      "heading": "Understand What Freelancing Is",
-      "description": "Freelancing means working independently for clients on projects rather than being tied to a full-time job. It gives flexibility, freedom, and unlimited earning potential.",
-      "bulletPoints": [
-        "✓ Work from anywhere",
-        "✓ Choose your own clients and projects",
-        "✓ Flexible work hours",
-        "✓ No fixed salary—earn based on skills and effort"
-      ],
-      "tips": [
-        "Start freelancing part-time before going full-time.",
-        "Identify why you want to freelance—freedom, money, skills, or experience."
-      ],
-      "tools": [
-        "YouTube, Coursera, Skillshare (for learning basics)",
-        "Notion or Google Keep (for notes)"
-      ]
-    },
-    {
-      "heading": "Choose Your Niche and Skill",
-      "description": "Pick a skill you enjoy and can provide value with. Specialization helps you stand out and get higher-paying clients.",
-      "bulletPoints": [
-        "✓ Graphic design",
-        "✓ Web development",
-        "✓ Content writing",
-        "✓ Video editing",
-        "✓ UI/UX design",
-        "✓ Social media management"
-      ],
-      "tips": [
-        "Pick one skill first and master it.",
-        "Check market demand before committing."
-      ],
-      "tools": [
-        "Google Trends (to check demand)",
-        "LinkedIn, Upwork, Fiverr (to study competition)"
-      ]
-    },
-    {
-      "heading": "Build Your Portfolio",
-      "description": "A portfolio shows your best work, skills, and style. It helps clients trust you even if you’re a beginner.",
-      "bulletPoints": [
-        "✓ Showcase 4–6 best sample works",
-        "✓ Add case studies if possible",
-        "✓ Use clean and simple layout",
-        "✓ Include a short introduction"
-      ],
-      "tips": [
-        "If you have no projects, create mock/sample work.",
-        "Focus on quality—not quantity."
-      ],
-      "tools": [
-        "Behance, Dribbble (design portfolio)",
-        "GitHub (developer portfolio)",
-        "Canva, Notion, Figma (portfolio building)"
-      ]
-    },
-    {
-      "heading": "Create Your Freelancer Profile",
-      "description": "Your profile is your online identity. It should clearly show who you are, what you do, and why clients should hire you.",
-      "bulletPoints": [
-        "✓ Professional photo",
-        "✓ Short and clear bio",
-        "✓ Highlight skills and services",
-        "✓ Add portfolio samples",
-        "✓ Mention past achievements"
-      ],
-      "tips": [
-        "Keep your profile friendly but professional.",
-        "Use keywords to appear in client searches."
-      ],
-      "tools": [
-        "Upwork, Fiverr, Freelancer",
-        "LinkedIn, Contra, Toptal"
-      ]
-    },
-    {
-      "heading": "Start Applying for Projects",
-      "description": "Once your profile and portfolio are ready, begin sending proposals. Start small, then slowly move to bigger projects.",
-      "bulletPoints": [
-        "✓ Apply to beginner-friendly jobs",
-        "✓ Personalize every proposal",
-        "✓ Show you understand client’s needs",
-        "✓ Offer simple solutions"
-      ],
-      "tips": [
-        "Avoid copy-paste proposals.",
-        "Read job descriptions carefully before applying."
-      ],
-      "tools": [
-        "Upwork, Fiverr, PeoplePerHour",
-        "LinkedIn Jobs, Indeed (for freelance opportunities)"
-      ]
-    },
-    {
-      "heading": "Communicate Professionally",
-      "description": "Good communication builds trust. Clients hire freelancers who respond clearly, politely, and consistently.",
-      "bulletPoints": [
-        "✓ Respond quickly",
-        "✓ Ask clear questions",
-        "✓ Give updates on work progress",
-        "✓ Send professional messages"
-      ],
-      "tips": [
-        "Use simple language.",
-        "Be honest about deadlines and expectations."
-      ],
-      "tools": [
-        "Slack, Zoom, Google Meet",
-        "Notion for communication notes"
-      ]
-    },
-    {
-      "heading": "Deliver High-Quality Work",
-      "description": "Your work quality decides your future projects. High-quality delivery leads to long-term clients, good reviews, and referrals.",
-      "bulletPoints": [
-        "✓ Follow instructions carefully",
-        "✓ Add your creative touch",
-        "✓ Double-check before submitting",
-        "✓ Ask for feedback"
-      ],
-      "tips": [
-        "Always meet deadlines.",
-        "Exceed client expectations when possible."
-      ],
-      "tools": [
-        "Figma, Canva, Photoshop (design)",
-        "VS Code, GitHub (developers)",
-        "Grammarly (writers)"
-      ]
-    },
-    {
-      "heading": "Set Your Pricing and Grow",
-      "description": "Start with reasonable pricing. As you gain reviews and experience, increase your rates slowly and strategically.",
-      "bulletPoints": [
-        "✓ Beginner pricing: low to medium",
-        "✓ Mid-level pricing: stable income",
-        "✓ Advanced pricing: premium clients",
-        "✓ Charge based on value, not time"
-      ],
-      "tips": [
-        "Increase rates after every 5–10 successful projects.",
-        "Don’t undercharge too much—know your value."
-      ],
-      "tools": [
-        "PayPal, Wise for payments",
-        "Notion & Google Sheets for tracking income"
-      ]
-    }
-  ],
-  "author": "Shivam Vishwakarma",
-  "authorSlug": "shivam-vishwakarma"
-},
-
-
-
-
-
-
-
-
-
-{
-  "id": 7,
-  "title": "The Rise of Short-Form Video Marketing",
-  "slug": "the-rise-of-short-form-video-marketing",
-  "category": "Marketing",
-  "image": "/images/H13.png",
-  "date": "2025-02-10",
-  "readTime": "7 min read",
-  "shortDesc": "Explore why short-form video content is dominating digital marketing and how brands can leverage it for massive reach.",
-  "content": [
-    {
-      "heading": "Why Short-Form Video Is Dominating",
-      "description": "Short-form video content has become the most consumed media online. With platforms like TikTok, Instagram Reels, and YouTube Shorts rapidly growing, users prefer fast, engaging, and easily digestible videos.",
-      "bulletPoints": [
-        "✓ Short attention span audiences prefer quick content",
-        "✓ Higher engagement than long-form posts",
-        "✓ Easy to create and distribute",
-        "✓ Works for both personal brands and businesses"
-      ],
-      "tips": [
-        "Focus on delivering value in the first 3 seconds.",
-        "Use trending audio and hashtags to boost visibility."
-      ],
-      "tools": [
-        "TikTok, Instagram Reels, YouTube Shorts",
-        "CapCut, InShot for editing"
-      ]
-    },
-    {
-      "heading": "Benefits of Short-Form Video for Businesses",
-      "description": "Short videos help brands communicate faster, connect emotionally, and boost conversions through engaging storytelling.",
-      "bulletPoints": [
-        "✓ Increases brand visibility",
-        "✓ Drives higher engagement rates",
-        "✓ Encourages user interaction and shares",
-        "✓ Helps simplify complex information"
-      ],
-      "tips": [
-        "Show your product or service within the first 5 seconds.",
-        "Use captions—most users watch videos on mute."
-      ],
-      "tools": [
-        "Canva (video templates)",
-        "Adobe Express (quick editing)"
-      ]
-    },
-    {
-      "heading": "Top Platforms Leading the Trend",
-      "description": "Several platforms have shifted their algorithms to prioritize short-form video, giving creators and businesses huge reach.",
-      "bulletPoints": [
-        "✓ TikTok: The trendsetter for short videos",
-        "✓ Instagram Reels: Great for brand visibility",
-        "✓ YouTube Shorts: Massive organic reach",
-        "✓ Facebook Reels: Growing fast among adults"
-      ],
-      "tips": [
-        "Repurpose the same video across multiple platforms.",
-        "Adjust aspect ratios if needed."
-      ],
-      "tools": [
-        "Meta Business Suite (for cross-posting)",
-        "TubeBuddy (for YouTube optimization)"
-      ]
-    },
-    {
-      "heading": "Examples of High-Performing Short Videos",
-      "description": "The most successful short videos focus on value, humor, emotion, or quick education. These formats consistently perform well across platforms.",
-      "bulletPoints": [
-        "✓ Quick tutorials",
-        "✓ Behind-the-scenes clips",
-        "✓ Product demos & unboxings",
-        "✓ Relatable skits or trends"
-      ],
-      "tips": [
-        "Keep videos between 7–12 seconds for fastest consumption.",
-        "Use storytelling: Hook → Problem → Solution."
-      ],
-      "tools": [
-        "CapCut AI templates",
-        "Luma AI for creative effects"
-      ]
-    },
-    {
-      "heading": "How Brands Can Use Short-Form Video",
-      "description": "Brands can leverage short-form videos for marketing, promotions, product launches, customer education, and building trust.",
-      "bulletPoints": [
-        "✓ Promote products in a fun, engaging way",
-        "✓ Share user testimonials",
-        "✓ Highlight features with short demos",
-        "✓ Use influencers for rapid reach"
-      ],
-      "tips": [
-        "Stay consistent—post at least 3–5 times a week.",
-        "Follow trends but add your brand’s personality."
-      ],
-      "tools": [
-        "Hootsuite or Buffer for scheduling",
-        "Mentionlytics (track brand mentions)"
-      ]
-    },
-    {
-      "heading": "Future of Short-Form Video Marketing",
-      "description": "Short-form video isn’t a temporary trend—it’s the future of digital communication. Brands that adapt today will stay ahead of their competitors.",
-      "bulletPoints": [
-        "✓ AI editing tools will simplify content creation",
-        "✓ Social media algorithms will continue prioritizing video",
-        "✓ More e-commerce integrations are coming",
-        "✓ Personal brands will gain massive influence"
-      ],
-      "tips": [
-        "Invest in basic video equipment as you grow.",
-        "Track analytics to understand what your audience likes."
-      ],
-      "tools": [
-        "VidIQ (analytics)",
-        "Meta Insights, TikTok Analytics"
-      ]
-    }
-  ],
-  "author": "Shivam Vishwakarma",
-  "authorSlug": "shivam-vishwakarma"
-},
-
-
-
-
-
-
-
+    "id": 4,
+    "title": "How Small Businesses Can Integrate AI Affordably",
+    "slug": "how-small-businesses-can-integrate-ai-affordably",
+    "category": "Business & AI",
+    "image": "/images/H9.png",
+    "date": "2025-01-25",
+    "readTime": "8 min read",
+    "shortDesc": "Simple and budget-friendly ways small businesses can start using AI to improve operations, marketing, and productivity.",
+    "content": [
+      {
+        "heading": "Start With Free or Low-Cost AI Tools",
+        "text": "Small businesses can begin integrating AI using free or low-cost tools for writing, scheduling, customer service, automation, and analytics without heavy investment.",
+        "remarks": [
+          "Free AI tools like ChatGPT, Canva AI, and Notion AI are great starters.",
+          "No need for complex setup or technical expertise.",
+          "Helps test AI benefits before upgrading to paid plans."
+        ]
+      },
+      {
+        "heading": "Automate Repetitive Tasks",
+        "text": "AI automation tools help save time by handling routine tasks like emails, scheduling, invoicing, and reminders.",
+        "remarks": [
+          "Reduces workload by automating daily admin tasks.",
+          "Tools like Zapier and Make.com offer affordable plans.",
+          "Helps teams focus on more important business activities."
+        ]
+      },
+      {
+        "heading": "Improve Customer Support With AI Chatbots",
+        "text": "AI chatbots can answer common questions, book appointments, and offer instant support — improving customer service without hiring extra staff.",
+        "remarks": [
+          "Works 24/7 and reduces response time.",
+          "Tools like Tidio, Intercom, and ManyChat are budget-friendly.",
+          "Boosts customer satisfaction and increases conversions."
+        ]
+      },
+      {
+        "heading": "Use AI for Social Media & Marketing",
+        "text": "AI tools can create posts, design graphics, schedule content, and analyze audience behavior to improve marketing performance.",
+        "remarks": [
+          "Tools: Canva AI, Buffer, Hootsuite, Jasper.",
+          "Helps small teams maintain consistent marketing.",
+          "Saves money on graphic designers and content writers."
+        ]
+      },
+      {
+        "heading": "Enhance Sales With AI-Powered Insights",
+        "text": "AI can analyze customer behavior and provide insights that help businesses tailor their products or services to increase sales.",
+        "remarks": [
+          "Predicts what customers want.",
+          "Identifies best-selling products or services.",
+          "Affordable options include Zoho CRM, HubSpot, and Pipedrive."
+        ]
+      },
+      {
+        "heading": "Use AI for Financial Management",
+        "text": "AI accounting tools help small businesses manage expenses, track cash flow, and automate invoice generation.",
+        "remarks": [
+          "Tools like QuickBooks and Wave offer smart AI features.",
+          "Reduces errors in manual accounting.",
+          "Saves the cost of hiring an accountant for small tasks."
+        ]
+      },
+      {
+        "heading": "Boost Productivity With AI Assistants",
+        "text": "AI virtual assistants can help with reminders, writing emails, creating documents, and organizing work schedules.",
+        "remarks": [
+          "Useful for small teams and solo entrepreneurs.",
+          "AI assistants reduce workload and improve efficiency.",
+          "Affordable tools: Notion AI, ChatGPT, Microsoft Copilot."
+        ]
+      },
+      {
+        "heading": "Use AI for Smarter Hiring",
+        "text": "AI recruitment tools help businesses screen resumes, schedule interviews, and find the right candidates faster.",
+        "remarks": [
+          "Automates resume sorting and matching.",
+          "Reduces hiring time significantly.",
+          "Budget-friendly tools: Zoho Recruit, Workable AI."
+        ]
+      },
+      {
+        "heading": "Integrate AI Into Customer Experience",
+        "text": "AI can personalize recommendations, send targeted emails, and improve website experience to increase customer retention.",
+        "remarks": [
+          "Helps build better customer loyalty.",
+          "Improves shopping or service experience.",
+          "Tools like Mailchimp AI and Shopify Magic are affordable."
+        ]
+      },
+      {
+        "heading": "Start Small and Scale Gradually",
+        "text": "Small businesses don’t need to adopt AI everywhere at once — starting with small use cases makes integration easier and budget-friendly.",
+        "remarks": [
+          "Begin with 1–2 simple AI tools.",
+          "Measure results before scaling.",
+          "Helps avoid unnecessary expenses."
+        ]
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
 
   {
-    "id": 12,
-    "title": "Top 10 AI Tools for Designers in 2025",
-    "slug": "top-ai-tools-for-designers-2025",
-    "category": "Product Designer",
-    "image": "/images/New.jpg",
+    "id": 5,
+    "title": "Figma for Beginners: Complete Guide",
+    "slug": "figma-for-beginners-complete-guide",
+    "category": "Figma",
+    "image": "/images/H11.png",
+    "date": "2025-02-01",
+    "readTime": "9 min read",
+    "shortDesc": "A simple beginner-friendly guide to help new designers get started with Figma and create their first UI design.",
+    "content": [
+      {
+        "heading": "What Is Figma?",
+        "text": "Figma is a cloud-based design tool used for UI/UX design, prototyping, and team collaboration. It works on any device and allows designers to create everything from wireframes to full interfaces.",
+        "remarks": [
+          "Figma runs in the browser—no installation needed.",
+          "Perfect for beginners and professionals.",
+          "Supports real-time collaboration."
+        ]
+      },
+      {
+        "heading": "Why Beginners Love Figma",
+        "text": "Figma is known for its easy interface, powerful tools, and beginner-friendly workflow. It helps new designers learn UI design quickly without complicated software.",
+        "remarks": [
+          "Simple and clean user interface.",
+          "Huge community with free templates.",
+          "No advanced skills needed to start."
+        ]
+      },
+      {
+        "heading": "Understanding the Figma Workspace",
+        "text": "The Figma workspace includes the canvas, layers panel, toolbar, properties panel, and assets. Knowing these basics helps you move faster as a beginner.",
+        "remarks": [
+          "Canvas is where you design everything.",
+          "Layers panel helps organize elements.",
+          "Properties panel controls size, colors, and layout."
+        ]
+      },
+      {
+        "heading": "Creating Frames and Layouts",
+        "text": "Frames are the foundation of design in Figma. They act like artboards where you create screens for websites or apps.",
+        "remarks": [
+          "Frames define screen size or device type.",
+          "Used for website pages, mobile screens, dashboards.",
+          "Helps maintain proper layout and structure."
+        ]
+      },
+      {
+        "heading": "Using Shapes, Text, and Tools",
+        "text": "Beginners can use Figma’s basic tools like rectangles, circles, lines, and text to build UI layouts and components.",
+        "remarks": [
+          "Shapes help create buttons, cards, and nav bars.",
+          "Text tool is used for headings, paragraphs, labels.",
+          "Easily adjust color, size, radius, and spacing."
+        ]
+      },
+      {
+        "heading": "Working With Auto Layout",
+        "text": "Auto Layout helps create responsive and flexible designs. It automatically adjusts spacing when you add or remove elements.",
+        "remarks": [
+          "Great for buttons, nav bars, cards, forms.",
+          "Keeps spacing consistent.",
+          "Saves time when updating designs."
+        ]
+      },
+      {
+        "heading": "Creating Components and Variants",
+        "text": "Components are reusable design elements. Variants help you create multiple versions of a component, like buttons with different states.",
+        "remarks": [
+          "Avoids repetitive work.",
+          "Useful for design systems.",
+          "Helps maintain consistency across screens."
+        ]
+      },
+      {
+        "heading": "Using Figma Plugins",
+        "text": "Figma offers thousands of plugins for icons, illustrations, accessibility checks, lorem ipsum text, and fast mockups.",
+        "remarks": [
+          "Plugins speed up the design workflow.",
+          "Most are free for beginners.",
+          "Community plugins add new features to Figma."
+        ]
+      },
+      {
+        "heading": "Prototyping Your Designs",
+        "text": "Prototyping allows beginners to turn static designs into clickable, interactive screens to simulate user flow.",
+        "remarks": [
+          "Add transitions between screens.",
+          "Useful for user testing and presentations.",
+          "Helps beginners understand UX flow."
+        ]
+      },
+      {
+        "heading": "Collaborating and Sharing Designs",
+        "text": "Figma lets you share your file with anyone using a link. Teammates can comment, view, or edit your work in real-time.",
+        "remarks": [
+          "Great for team projects.",
+          "Reduces file-sharing issues.",
+          "Supports real-time feedback."
+        ]
+      },
+      {
+        "heading": "Exporting Your Work",
+        "text": "Designs can be exported as PNG, JPG, SVG, or PDF. Developers can inspect elements and download assets directly from Figma.",
+        "remarks": [
+          "Export icons, images, and components easily.",
+          "Use multiple formats based on project needs.",
+          "Developers can copy CSS or layout details."
+        ]
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+
+  {
+    "id": 6,
+    "title": "Roadmap to Becoming a Successful Freelancer",
+    "slug": "roadmap-to-becoming-a-successful-freelancer",
+    "category": "Career",
+    "image": "/images/H12.png",
+    "date": "2025-02-05",
+    "readTime": "8 min read",
+    "shortDesc": "A complete roadmap to help beginners start, grow, and succeed as freelancers in any field.",
+    "content": [
+      {
+        "heading": "Understand What Freelancing Is",
+        "description": "Freelancing means working independently for clients on projects rather than being tied to a full-time job. It gives flexibility, freedom, and unlimited earning potential.",
+        "bulletPoints": [
+          "✓ Work from anywhere",
+          "✓ Choose your own clients and projects",
+          "✓ Flexible work hours",
+          "✓ No fixed salary—earn based on skills and effort"
+        ],
+        "tips": [
+          "Start freelancing part-time before going full-time.",
+          "Identify why you want to freelance—freedom, money, skills, or experience."
+        ],
+        "tools": [
+          "YouTube, Coursera, Skillshare (for learning basics)",
+          "Notion or Google Keep (for notes)"
+        ]
+      },
+      {
+        "heading": "Choose Your Niche and Skill",
+        "description": "Pick a skill you enjoy and can provide value with. Specialization helps you stand out and get higher-paying clients.",
+        "bulletPoints": [
+          "✓ Graphic design",
+          "✓ Web development",
+          "✓ Content writing",
+          "✓ Video editing",
+          "✓ UI/UX design",
+          "✓ Social media management"
+        ],
+        "tips": [
+          "Pick one skill first and master it.",
+          "Check market demand before committing."
+        ],
+        "tools": [
+          "Google Trends (to check demand)",
+          "LinkedIn, Upwork, Fiverr (to study competition)"
+        ]
+      },
+      {
+        "heading": "Build Your Portfolio",
+        "description": "A portfolio shows your best work, skills, and style. It helps clients trust you even if you’re a beginner.",
+        "bulletPoints": [
+          "✓ Showcase 4–6 best sample works",
+          "✓ Add case studies if possible",
+          "✓ Use clean and simple layout",
+          "✓ Include a short introduction"
+        ],
+        "tips": [
+          "If you have no projects, create mock/sample work.",
+          "Focus on quality—not quantity."
+        ],
+        "tools": [
+          "Behance, Dribbble (design portfolio)",
+          "GitHub (developer portfolio)",
+          "Canva, Notion, Figma (portfolio building)"
+        ]
+      },
+      {
+        "heading": "Create Your Freelancer Profile",
+        "description": "Your profile is your online identity. It should clearly show who you are, what you do, and why clients should hire you.",
+        "bulletPoints": [
+          "✓ Professional photo",
+          "✓ Short and clear bio",
+          "✓ Highlight skills and services",
+          "✓ Add portfolio samples",
+          "✓ Mention past achievements"
+        ],
+        "tips": [
+          "Keep your profile friendly but professional.",
+          "Use keywords to appear in client searches."
+        ],
+        "tools": ["Upwork, Fiverr, Freelancer", "LinkedIn, Contra, Toptal"]
+      },
+      {
+        "heading": "Start Applying for Projects",
+        "description": "Once your profile and portfolio are ready, begin sending proposals. Start small, then slowly move to bigger projects.",
+        "bulletPoints": [
+          "✓ Apply to beginner-friendly jobs",
+          "✓ Personalize every proposal",
+          "✓ Show you understand client’s needs",
+          "✓ Offer simple solutions"
+        ],
+        "tips": [
+          "Avoid copy-paste proposals.",
+          "Read job descriptions carefully before applying."
+        ],
+        "tools": [
+          "Upwork, Fiverr, PeoplePerHour",
+          "LinkedIn Jobs, Indeed (for freelance opportunities)"
+        ]
+      },
+      {
+        "heading": "Communicate Professionally",
+        "description": "Good communication builds trust. Clients hire freelancers who respond clearly, politely, and consistently.",
+        "bulletPoints": [
+          "✓ Respond quickly",
+          "✓ Ask clear questions",
+          "✓ Give updates on work progress",
+          "✓ Send professional messages"
+        ],
+        "tips": [
+          "Use simple language.",
+          "Be honest about deadlines and expectations."
+        ],
+        "tools": ["Slack, Zoom, Google Meet", "Notion for communication notes"]
+      },
+      {
+        "heading": "Deliver High-Quality Work",
+        "description": "Your work quality decides your future projects. High-quality delivery leads to long-term clients, good reviews, and referrals.",
+        "bulletPoints": [
+          "✓ Follow instructions carefully",
+          "✓ Add your creative touch",
+          "✓ Double-check before submitting",
+          "✓ Ask for feedback"
+        ],
+        "tips": [
+          "Always meet deadlines.",
+          "Exceed client expectations when possible."
+        ],
+        "tools": [
+          "Figma, Canva, Photoshop (design)",
+          "VS Code, GitHub (developers)",
+          "Grammarly (writers)"
+        ]
+      },
+      {
+        "heading": "Set Your Pricing and Grow",
+        "description": "Start with reasonable pricing. As you gain reviews and experience, increase your rates slowly and strategically.",
+        "bulletPoints": [
+          "✓ Beginner pricing: low to medium",
+          "✓ Mid-level pricing: stable income",
+          "✓ Advanced pricing: premium clients",
+          "✓ Charge based on value, not time"
+        ],
+        "tips": [
+          "Increase rates after every 5–10 successful projects.",
+          "Don’t undercharge too much—know your value."
+        ],
+        "tools": [
+          "PayPal, Wise for payments",
+          "Notion & Google Sheets for tracking income"
+        ]
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+
+  {
+    "id": 7,
+    "title": "The Rise of Short-Form Video Marketing",
+    "slug": "the-rise-of-short-form-video-marketing",
+    "category": "Marketing",
+    "image": "/images/H13.png",
+    "date": "2025-02-10",
+    "readTime": "7 min read",
+    "shortDesc": "Explore why short-form video content is dominating digital marketing and how brands can leverage it for massive reach.",
+    "content": [
+      {
+        "heading": "Why Short-Form Video Is Dominating",
+        "description": "Short-form video content has become the most consumed media online. With platforms like TikTok, Instagram Reels, and YouTube Shorts rapidly growing, users prefer fast, engaging, and easily digestible videos.",
+        "bulletPoints": [
+          "✓ Short attention span audiences prefer quick content",
+          "✓ Higher engagement than long-form posts",
+          "✓ Easy to create and distribute",
+          "✓ Works for both personal brands and businesses"
+        ],
+        "tips": [
+          "Focus on delivering value in the first 3 seconds.",
+          "Use trending audio and hashtags to boost visibility."
+        ],
+        "tools": [
+          "TikTok, Instagram Reels, YouTube Shorts",
+          "CapCut, InShot for editing"
+        ]
+      },
+      {
+        "heading": "Benefits of Short-Form Video for Businesses",
+        "description": "Short videos help brands communicate faster, connect emotionally, and boost conversions through engaging storytelling.",
+        "bulletPoints": [
+          "✓ Increases brand visibility",
+          "✓ Drives higher engagement rates",
+          "✓ Encourages user interaction and shares",
+          "✓ Helps simplify complex information"
+        ],
+        "tips": [
+          "Show your product or service within the first 5 seconds.",
+          "Use captions—most users watch videos on mute."
+        ],
+        "tools": ["Canva (video templates)", "Adobe Express (quick editing)"]
+      },
+      {
+        "heading": "Top Platforms Leading the Trend",
+        "description": "Several platforms have shifted their algorithms to prioritize short-form video, giving creators and businesses huge reach.",
+        "bulletPoints": [
+          "✓ TikTok: The trendsetter for short videos",
+          "✓ Instagram Reels: Great for brand visibility",
+          "✓ YouTube Shorts: Massive organic reach",
+          "✓ Facebook Reels: Growing fast among adults"
+        ],
+        "tips": [
+          "Repurpose the same video across multiple platforms.",
+          "Adjust aspect ratios if needed."
+        ],
+        "tools": [
+          "Meta Business Suite (for cross-posting)",
+          "TubeBuddy (for YouTube optimization)"
+        ]
+      },
+      {
+        "heading": "Examples of High-Performing Short Videos",
+        "description": "The most successful short videos focus on value, humor, emotion, or quick education. These formats consistently perform well across platforms.",
+        "bulletPoints": [
+          "✓ Quick tutorials",
+          "✓ Behind-the-scenes clips",
+          "✓ Product demos & unboxings",
+          "✓ Relatable skits or trends"
+        ],
+        "tips": [
+          "Keep videos between 7–12 seconds for fastest consumption.",
+          "Use storytelling: Hook → Problem → Solution."
+        ],
+        "tools": ["CapCut AI templates", "Luma AI for creative effects"]
+      },
+      {
+        "heading": "How Brands Can Use Short-Form Video",
+        "description": "Brands can leverage short-form videos for marketing, promotions, product launches, customer education, and building trust.",
+        "bulletPoints": [
+          "✓ Promote products in a fun, engaging way",
+          "✓ Share user testimonials",
+          "✓ Highlight features with short demos",
+          "✓ Use influencers for rapid reach"
+        ],
+        "tips": [
+          "Stay consistent—post at least 3–5 times a week.",
+          "Follow trends but add your brand’s personality."
+        ],
+        "tools": [
+          "Hootsuite or Buffer for scheduling",
+          "Mentionlytics (track brand mentions)"
+        ]
+      },
+      {
+        "heading": "Future of Short-Form Video Marketing",
+        "description": "Short-form video isn’t a temporary trend—it’s the future of digital communication. Brands that adapt today will stay ahead of their competitors.",
+        "bulletPoints": [
+          "✓ AI editing tools will simplify content creation",
+          "✓ Social media algorithms will continue prioritizing video",
+          "✓ More e-commerce integrations are coming",
+          "✓ Personal brands will gain massive influence"
+        ],
+        "tips": [
+          "Invest in basic video equipment as you grow.",
+          "Track analytics to understand what your audience likes."
+        ],
+        "tools": ["VidIQ (analytics)", "Meta Insights, TikTok Analytics"]
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+
+  {
+    "id": 8,
+    "title": "How to Start a Career in UI/UX Design with No Experience",
+    "slug": "how-to-start-career-in-ui-ux-design-with-no-experience",
+    "category": "Career",
+    "image": "/images/H15.png",
+    "date": "2025-02-15",
+    "readTime": "11 min read",
+    "shortDesc": "A step-by-step roadmap for beginners to enter the UI/UX industry with zero experience and build a professional design career.",
+    "content": [
+      {
+        "heading": "What is UI/UX Design?",
+        "description": "UI (User Interface) focuses on the visual design of apps and websites, while UX (User Experience) ensures usability and ease of interaction. Understanding these basics helps beginners differentiate between aesthetics and functionality.",
+        "bulletPoints": [
+          "✓ UI deals with visuals, colors, typography, layout",
+          "✓ UX deals with research, wireframing, user testing",
+          "✓ Both roles work together in product development",
+          "✓ High demand due to digital product growth"
+        ],
+        "tips": [
+          "Start by analyzing popular apps like Instagram or Spotify.",
+          "Practice observing how users interact with interfaces."
+        ],
+        "tools": [
+          "Google UX resources",
+          "Coursera & Interaction Design Foundation"
+        ]
+      },
+      {
+        "heading": "Learn the Fundamentals of Design",
+        "description": "Before jumping into tools, it’s important to learn foundational design principles such as contrast, hierarchy, spacing, grid systems, and visual balance.",
+        "bulletPoints": [
+          "✓ Typography & readability",
+          "✓ Color psychology",
+          "✓ Layout principles",
+          "✓ Consistency & design patterns"
+        ],
+        "tips": [
+          "Study Human Interface Guidelines (Apple) and Material Design (Google).",
+          "Recreate existing UI screens as practice."
+        ],
+        "tools": [
+          "Behance & Dribbble for inspiration",
+          "Material.io for design guidelines"
+        ]
+      },
+      {
+        "heading": "Learn UI/UX Tools",
+        "description": "Modern design relies on accessible software where you can create mockups, wireframes, prototypes, and collaborative design.",
+        "bulletPoints": [
+          "✓ Figma (most popular and free)",
+          "✓ Adobe XD",
+          "✓ Sketch (Mac only)",
+          "✓ Balsamiq for wireframes"
+        ],
+        "tips": [
+          "Start with Figma — it's beginner-friendly.",
+          "Practice daily by designing simple app screens."
+        ],
+        "tools": ["Figma Community", "Adobe XD Learn Hub"]
+      },
+      {
+        "heading": "Build Your First UI/UX Portfolio",
+        "description": "Recruiters care more about your portfolio than your degree. Showcase real-looking projects and design thinking.",
+        "bulletPoints": [
+          "✓ Create case studies",
+          "✓ Show before–after improvements",
+          "✓ Explain your reasoning",
+          "✓ Highlight problem-solving"
+        ],
+        "tips": [
+          "Focus on 3–5 strong projects rather than many weak ones.",
+          "Always include a UX process explanation, not just UI screens."
+        ],
+        "tools": [
+          "Notion (case study writing)",
+          "Webflow or Wix for portfolio hosting"
+        ]
+      },
+      {
+        "heading": "Do Practice Projects",
+        "description": "You don’t need real clients at first — create self-initiated projects and redesign popular apps or websites.",
+        "bulletPoints": [
+          "✓ Redesign Amazon checkout",
+          "✓ Improve Netflix homepage",
+          "✓ Create a fitness app concept",
+          "✓ Build a travel booking app UI"
+        ],
+        "tips": [
+          "Choose a real user problem and solve it.",
+          "Focus on usability improvements first."
+        ],
+        "tools": ["Figma Plugins", "Coolors (color palettes)"]
+      },
+      {
+        "heading": "Gain Experience Through Internships & Freelancing",
+        "description": "Freelance opportunities help you gain real-world experience, feedback, and confidence.",
+        "bulletPoints": [
+          "✓ Apply for internships",
+          "✓ Take small freelance gigs",
+          "✓ Join hackathons",
+          "✓ Collaborate with developers"
+        ],
+        "tips": [
+          "Offer free work initially to build credibility.",
+          "Join UI/UX communities on Discord, Slack, and LinkedIn."
+        ],
+        "tools": ["Upwork & Fiverr", "AngelList & Internshala"]
+      },
+      {
+        "heading": "Career Growth & Job Roles",
+        "description": "Once you enter the field, there are various roles you can advance into depending on your interest and expertise.",
+        "bulletPoints": [
+          "✓ Junior UI/UX Designer",
+          "✓ Product Designer",
+          "✓ UX Researcher",
+          "✓ Interaction Designer",
+          "✓ Design Lead / Creative Director"
+        ],
+        "tips": [
+          "Keep improving by learning new tools.",
+          "Stay updated with UI/UX trends."
+        ],
+        "tools": ["LinkedIn Learning", "Nielsen Norman Group articles"]
+      },
+      {
+        "heading": "Networking & Building Community",
+        "description": "Connections in the design industry matter. Many designers get jobs through referrals and community recommendations rather than job portals.",
+        "bulletPoints": [
+          "✓ Join design communities",
+          "✓ Engage in design discussions",
+          "✓ Follow experienced designers",
+          "✓ Share your work on social platforms"
+        ],
+        "tips": [
+          "Post weekly design progress updates.",
+          "Give feedback to other designers—build trust and visibility."
+        ],
+        "tools": [
+          "LinkedIn",
+          "Design Twitter / X",
+          "Reddit r/Design",
+          "Slack & Discord UI/UX groups"
+        ]
+      },
+      {
+        "heading": "Keep Learning & Stay Updated",
+        "description": "UI/UX is an evolving field. Staying updated ensures you remain relevant and competitive.",
+        "bulletPoints": [
+          "✓ Study new design trends",
+          "✓ Learn accessibility guidelines",
+          "✓ Practice design systems",
+          "✓ Understand responsive design"
+        ],
+        "tips": [
+          "Follow newsletters like UX Collective and Smashing Magazine.",
+          "Watch UI/UX breakdowns and tutorials on YouTube."
+        ],
+        "tools": ["UX Planet", "NNGroup", "Smashing Magazine"]
+      },
+      {
+        "heading": "Mistakes Beginners Should Avoid",
+        "description": "Most beginners make similar mistakes that slow their learning or hurt portfolio quality. Being aware of them gives you an advantage early on.",
+        "bulletPoints": [
+          "✓ Focusing only on visuals and ignoring UX",
+          "✓ Copying designs instead of solving problems",
+          "✓ Filling portfolio with Dribbble shots instead of real case studies",
+          "✓ Not performing user testing"
+        ],
+        "tips": [
+          "Always explain the reasoning behind design decisions.",
+          "Design with the user, not the designer, in mind."
+        ],
+        "tools": ["UserTesting", "Maze for usability feedback"]
+      },
+      {
+        "heading": "Sample Beginner Portfolio Structure",
+        "description": "A well-organized portfolio increases credibility and helps recruiters understand your thinking process.",
+        "bulletPoints": [
+          "✓ Introduction / About you",
+          "✓ 3–5 UX Case Studies",
+          "✓ Process explanations",
+          "✓ UI gallery design shots",
+          "✓ Contact & social links"
+        ],
+        "tips": [
+          "Write in a storytelling format—Problem → Research → Ideation → Design → Testing → Outcome.",
+          "Highlight measurable results whenever possible."
+        ],
+        "tools": ["Notion templates", "Case study frameworks from Bootcamps"]
+      }
+    ],
+    "author": "Shivam Vishwakarma",
+    "authorSlug": "shivam-vishwakarma"
+  },
+
+  {
+    "id": 9,
+    "title": "Best Free & Paid Tools for UI/UX Designers",
+    "slug": "best-free-and-paid-tools-for-ui-ux-designers",
+    "category": "UI/UX",
+    "image": "/images/H17.png",
     "date": "2025-02-18",
     "readTime": "7 min read",
-    "shortDesc": "AI tools that will change the way designers work.",
+    "shortDesc": "Explore the most powerful free and paid tools every UI/UX designer should use in 2025 for wireframing, prototyping, research, and design.",
     "content": [
       {
-        "heading": "1. Figma AI",
-        "text": "Auto-layouts, accessibility suggestions, and design ideas..."
+        "heading": "Why Tools Matter in UI/UX Design",
+        "description": "UI/UX design depends heavily on tools that help designers create wireframes, interactive prototypes, conduct research, and collaborate with teams. Choosing the right tool can speed up workflow and improve design quality.",
+        "bulletPoints": [
+          "✓ Helps streamline workflow",
+          "✓ Supports collaboration with developers",
+          "✓ Makes design presentations more effective",
+          "✓ Enhances creativity and experimentation"
+        ],
+        "tips": [
+          "Start with free tools before investing in paid ones.",
+          "Choose tools based on project needs, not trends."
+        ],
+        "tools": ["Figma", "Sketch", "Adobe XD"]
       },
       {
-        "heading": "2. Galileo AI",
-        "text": "Generates full UI screens from text prompts..."
+        "image": "/images/Sketch.png"
+      },
+      {
+        "heading": "Best Free Tools for UI/UX Designers",
+        "description": "These free tools are perfect for beginners and professionals. They offer powerful features like prototyping, wireframing, and design system creation.",
+        "bulletPoints": [
+          "✓ Figma — Best free tool for UI, UX & prototyping",
+          "✓ Lunacy — Offline Figma alternative",
+          "✓ Penpot — Open-source design platform",
+          "✓ Marvel — Simple prototyping tool"
+        ],
+        "tips": [
+          "Use Figma Community for free templates and UI kits.",
+          "Lunacy is great for low-end computers."
+        ],
+        "tools": ["Figma", "Lunacy", "Penpot", "Marvel App"]
+      },
+      {
+        "image": "/images/FigmaSample.png"
+      },
+      {
+        "heading": "Best Paid Tools for UI/UX Designers",
+        "description": "Paid tools offer advanced features and better performance for large-scale projects and teams.",
+        "bulletPoints": [
+          "✓ Sketch — Industry standard for Mac users",
+          "✓ Adobe XD — Great for Adobe ecosystem users",
+          "✓ Axure RP — Powerful for complex UX flows",
+          "✓ InVision — Popular for collaboration"
+        ],
+        "tips": [
+          "Use Sketch if you're designing for macOS systems.",
+          "Axure is best for enterprise-level UX design."
+        ],
+        "tools": ["Sketch", "Adobe XD", "Axure RP", "InVision"]
+      },
+      {
+        "image": "/images/XD.jpg"
+      },
+      {
+        "heading": "Tools for Wireframing",
+        "description": "Wireframing tools help designers create rough layouts before moving into full visual design.",
+        "bulletPoints": [
+          "✓ Balsamiq — Fast low-fidelity wireframes",
+          "✓ Whimsical — Simple flowcharts & wireframes",
+          "✓ MockFlow — Team-based wireframing"
+        ],
+        "tips": [
+          "Start with low-fidelity sketches before high-fidelity designs.",
+          "Use Whimsical for quick brainstorming."
+        ],
+        "tools": ["Balsamiq", "Whimsical", "MockFlow"]
+      },
+      {
+        "heading": "Tools for Prototyping",
+        "description": "These tools help simulate real app interactions to test user flows and usability.",
+        "bulletPoints": [
+          "✓ Figma — Best for interactive prototypes",
+          "✓ ProtoPie — Advanced interaction design",
+          "✓ Framer — High-fidelity responsive prototypes"
+        ],
+        "tips": [
+          "Use Figma for quick prototypes.",
+          "Use ProtoPie for micro-interactions."
+        ],
+        "tools": ["Figma", "ProtoPie", "Framer"]
+      },
+      {
+        "heading": "Tools for User Research",
+        "description": "User research tools help understand user behavior, gather insights, and validate design decisions.",
+        "bulletPoints": [
+          "✓ Maze — Rapid user testing",
+          "✓ Lookback — Live user feedback",
+          "✓ Hotjar — Heatmaps & analytics",
+          "✓ Google Forms — Simple surveys"
+        ],
+        "tips": [
+          "Use Maze with Figma prototypes for quick testing.",
+          "Use Hotjar for website behavior analysis."
+        ],
+        "tools": ["Maze", "Lookback", "Hotjar", "Google Forms"]
+      },
+      {
+        "heading": "Tools for Design Systems",
+        "description": "Design system tools help maintain brand consistency and ensure scalable UI creation.",
+        "bulletPoints": [
+          "✓ Figma — Best for component libraries",
+          "✓ Zeroheight — For documenting design systems",
+          "✓ Storybook — UI component development"
+        ],
+        "tips": [
+          "Organize components properly in Figma.",
+          "Use Zeroheight to document your design system for teams."
+        ],
+        "tools": ["Figma Libraries", "Zeroheight", "Storybook"]
+      },
+      {
+        "heading": "Final Tips for Choosing the Right Tools",
+        "description": "The best tool is the one that fits your workflow. You don’t need all tools — just the right combination.",
+        "bulletPoints": [
+          "✓ Start with free tools and upgrade later",
+          "✓ Use Figma as your primary design tool",
+          "✓ Select tools that align with your career goals",
+          "✓ Keep learning as tools evolve"
+        ],
+        "tips": [
+          "Create a practice project using 2–3 tools.",
+          "Focus on learning fundamentals—not tool switching."
+        ],
+        "tools": ["Figma", "Sketch", "ProtoPie", "Maze"]
       }
     ],
     "author": "Shivam Vishwakarma",
     "authorSlug": "shivam-vishwakarma"
   },
-  {
-    "id": 13,
-    "title": "Product Launch Checklist for 2025",
-    "slug": "product-launch-checklist-2025",
-    "category": "Marketing",
-    "image": "/images/New.jpg",
-    "date": "2025-04-15",
-    "readTime": "6 min read",
-    "shortDesc": "A step-by-step checklist to ensure successful product launches.",
-    "content": [
-      {
-        "heading": "Pre-Launch Steps",
-        "text": "User testing, messaging alignment, and stakeholder sync..."
-      },
-      {
-        "heading": "Post-Launch Tracking",
-        "text": "Key metrics include activation rate, NPS, and churn..."
-      }
-    ],
-    "author": "Shivam Vishwakarma",
-    "authorSlug": "shivam-vishwakarma"
-  },
+
   {
     "id": 14,
     "title": "Design Systems: Best Practices in 2025",

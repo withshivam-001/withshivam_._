@@ -16,12 +16,13 @@ import {
   SiMongodb,
   SiNodedotjs,
   SiExpress,
-  SiMysql,
+  SaMysql,
   SiPostgresql,
   SiPython,
   SiFlutter,
   SiHtml5,
   SiCss3,
+  SiMysql
 } from "react-icons/si";
 
 /* -----------------------------------------
@@ -40,7 +41,6 @@ const techItems = [
   { icon: SiFramer, name: "Framer" },
   { icon: SiVite, name: "Vite" },
   { icon: SiFlutter, name: "Flutter" },
-  // { icon: SaPython, name: "Python" },
   { icon: SiNodedotjs, name: "Node.js" },
   { icon: SiExpress, name: "Express" },
   { icon: SiMongodb, name: "MongoDB" },
@@ -54,30 +54,58 @@ const techItems = [
 const InfiniteTechScroll = () => {
   return (
     <div
-      className="relative w-full overflow-hidden bg-transparent dark:bg-transparent py-6"
+      className="
+        relative w-full overflow-hidden py-6
+        bg-transparent text-black                      /* Light mode */
+        dark:bg-transparent dark:text-white           /* Dark mode */
+      "
       style={{ "--gap": "90px" }}
     >
+    <h2
+            className="
+    text-center 
+    uppercase 
+    font-semibold 
+    mb-4
+    py-6
+    sm:py-10
+    font-montserrat
+    text-black
+    dark:text-white
+    tracking-[0.6em]         /* mobile */
+    sm:tracking-[0.8em]       /* tablet */
+    md:tracking-[1em]         /* medium screens */
+    lg:tracking-[1.2em]       /* large screens */
+
+    text-[10px]
+    sm:text-[12px]
+    md:text-[14px]
+    lg:text-[12px]
+  "
+          >
+            trusted by developers at
+          </h2>
       {/* Fade Left */}
       <div
         className="
-    absolute left-0 top-0 h-full w-40 pointer-events-none z-40
-    bg-gradient-to-r 
-    from-white/100 to-transparent         /* Light theme */
-    dark:from-black/80 dark:to-transparent  /* Dark theme */
-  "
+          absolute left-0 top-0 h-full w-40 pointer-events-none z-40
+          bg-gradient-to-r 
+          from-white to-transparent                /* Light */
+          dark:from-black dark:to-transparent      /* Dark */
+        "
       />
 
       {/* Fade Right */}
       <div
         className="
-    absolute right-0 top-0 h-full w-40 pointer-events-none z-40
-    bg-gradient-to-l 
-    from-white/100 to-transparent         /* Light theme */
-    dark:from-black/80 dark:to-transparent  /* Dark theme */
-  "
+          absolute right-0 top-0 h-full w-40 pointer-events-none z-40
+          bg-gradient-to-l 
+          from-white to-transparent 
+          dark:from-black dark:to-transparent
+        "
       />
 
-      {/* SCROLL ROW */}
+      {/* Scrolling row */}
       <div className="flex animate-scroll-left gap-[var(--gap)]">
         {[...techItems, ...techItems].map((item, i) => (
           <TechIcon key={i} item={item} />
@@ -94,23 +122,16 @@ const TechIcon = ({ item }) => {
     <div className="flex items-center gap-3 sm:gap-3 shrink-0 group cursor-pointer">
       <IconComponent
         className="
-          text-3xl        /* mobile */
-          sm:text-4xl     /* desktop */
-          text-black
-          dark:text-white 
+          text-3xl sm:text-4xl
+          text-black dark:text-white               /* Theme-based icon color */
           group-hover:scale-125 
-          transition-transform duration-300 
-          drop-shadow-[0_0_12px_rgba(255,255,255,0.3)]
+          transition-transform duration-300
         "
       />
       <p
         className="
-          text-base       /* mobile */
-          sm:text-xl      /* desktop */
-          font-medium 
-          text-black
-          dark:text-white
-          group-hover:text-white 
+          text-base sm:text-xl font-medium
+          text-black dark:text-white               /* Theme-based text color */
           transition
         "
       >

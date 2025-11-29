@@ -13,6 +13,10 @@ import HorizontalScrollGallery from "./HorizontalScrollGallery";
 import InfiniteTechScroll from "./InfiniteTechScroll";
 import { FlipWords } from "../../components/ui/flip-words";
 import InfiniteScroller from "./HorizontalScrollGallery";
+import { EncryptedText } from "../../components/ui/encrypted-text";
+import Newsection from "./newherosection"
+import FigmaProfile from "../Component/FigmaProfile"
+
 
 // 🎨 Icons
 const HtmlIcon = ({ className }) => (
@@ -156,22 +160,40 @@ export default function Hero5() {
   ];
 
   return (
-    <div className="font-sans min-h-screen bg-gray-50 dark:bg-black transition-colors duration-300 text-white">      
+<div className="relative font-sans min-h-screen text-white">
+
+  {/* Background Image */}
+  <div
+    className="
+      absolute inset-0 
+      bg-[url('/images/bg-light.jpg')] 
+      dark:bg-[url('/images/dark.jpg')]
+      bg-cover bg-center
+    "
+  />
+
+  {/* Blur Layer */}
+  <div className="absolute inset- dark:inset-0 backdrop-blur-xl bg-black/20" />
+
       {" "}
-      <div className="mx-auto px-4 py-12 sm:py-16">
+      <div className="mx-auto px-0 sm:px-0 py-0 sm:py-4">
         {/* Tagline */}
         <div
-          className={`text-center mb-8 transition-all duration-500 ${
+          className={`text-left mb-8 transition-all duration-500 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
           }`}
         >
-          <div className="inline-flex items-center px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 text-sm font-medium mb-6 ">
+        <Newsection />
+          {/* <div className="inline-flex items-center px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 text-sm font-medium mb-6 ">
             UI/UX DESIGNER & WEB DEVELOPER
           </div>
           <h1 className="text-[1.8rem] text-center sm:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight text-montserrat">
-            Hi, I’m Shivam {" "} <br />
+          <EncryptedText
+                  text="Hi, I’m Shivam"
+                  revealDelayMs={100}
+                /> <br />
             <span>
-            Your next 
+              Your next
               <FlipWords
                 className="text-blue-700 dark:text-red-500 font-semibold font-montserrat"
                 words={[" UI/UX", " Website", " Cinematographer", " Flutter"]}
@@ -184,35 +206,13 @@ export default function Hero5() {
           <p className="text-sm text-gray-700 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8">
             I design intuitive, modern, and visually engaging experiences. Let’s
             turn your ideas into powerful digital products together.
-          </p>
+          </p> */}
           {/* <Scrollnew /> */}
           {/* <Scroll /> */}
-          <h2
-            className="
-    text-center 
-    uppercase 
-    font-semibold 
-    mb-4
-    py-6
-    sm:py-10
-    font-montserrat
-    text-black
-    dark:text-white
-    tracking-[0.6em]         /* mobile */
-    sm:tracking-[0.8em]       /* tablet */
-    md:tracking-[1em]         /* medium screens */
-    lg:tracking-[1.2em]       /* large screens */
-
-    text-[10px]
-    sm:text-[12px]
-    md:text-[14px]
-    lg:text-[12px]
-  "
-          >
-            trusted by developers at
-          </h2>
+          
           {/* <HorizontalScrollGallery /> */}
           <InfiniteTechScroll />
+          <FigmaProfile />
         </div>
         {/* Testimonials & Effects */}
         {/* <Testimonial /> */}
@@ -242,14 +242,14 @@ export default function Hero5() {
           </ScrollFloat>
         </div> */}
         <GlowingEffect />
-        <InfiniteScroller
+        {/* <InfiniteScroller
           items={screens}
           itemWidth="min-w-[160px] sm:min-w-[220px] md:min-w-[260px]"
-        />
+        /> */}
       </div>
       <div className="mt-10">
-          <TextHoverEffect text="withshivam" />
-        </div>
+        <TextHoverEffect text="withshivam" />
+      </div>
     </div>
   );
 }
