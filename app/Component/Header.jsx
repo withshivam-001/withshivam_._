@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FaLinkedin, FaGithub, FaFigma } from "react-icons/fa";
@@ -8,29 +8,26 @@ import { motion, AnimatePresence } from "framer-motion";
 import "../globals.css";
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isFloatingOpen, setIsFloatingOpen] = useState(false);
-
-  // NEW STATES FOR SCROLL HEADER
-  const [showSecondHeader, setShowSecondHeader] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-
   const pathname = usePathname();
 
-  useEffect(() => {
-    document.documentElement.style.scrollBehavior = "smooth";
-  }, []);
+  const [showMenu, setShowMenu] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [isFloatingOpen, setIsFloatingOpen] = useState(false);
 
-  /* ------------- SCROLL LOGIC ------------- */
+  // 👉 MOBILE MENU REF (NEW)
+  const mobileMenuRef = useRef(null);
+
+  /* ───── SCROLL LOGIC (AUTO CLOSE MOBILE MENU) ───── */
   useEffect(() => {
     const handleScroll = () => {
       const current = window.scrollY;
 
-      if (current > lastScrollY + 20) {
-        setShowSecondHeader(false); // hide on scroll down
-      } else if (current < lastScrollY - 20) {
-        setShowSecondHeader(true); // show on scroll up
-      }
+      if (current > lastScrollY + 20) setShowMenu(false);
+      else if (current < lastScrollY - 20) setShowMenu(true);
+
+      // 🔴 ADD: close mobile menu on scroll
+      setMobileOpen(false);
 
       setLastScrollY(current);
     };
@@ -39,16 +36,30 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [lastScrollY]);
 
+  /* ───── OUTSIDE CLICK CLOSE (NEW) ───── */
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (
+        mobileMenuRef.current &&
+        !mobileMenuRef.current.contains(e.target)
+      ) {
+        setMobileOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () =>
+      document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   const menuItems = [
     { name: "Home", path: "/" },
     { name: "AboutMe", path: "/AboutMe" },
-    { name: "Social Profiles", path: "/SocialProfiles" },
     { name: "Projects", path: "/Projects" },
     { name: "Blogs", path: "/blog" },
-    { name: "Figma Designs", path: "/Figma" },
+    { name: "Figma", path: "/Figma" },
     { name: "For You", path: "/ForYou" },
-    { name: "Support", path: "/Support" },
-    { name: "ContactMe", path: "/ContactMe" },
+    { name: "Contact", path: "/ContactMe" },
   ];
 
   const socialLinks = [
@@ -57,201 +68,130 @@ export default function Header() {
     { href: "https://www.figma.com/@withshivam", icon: <FaFigma /> },
   ];
 
-  /* Floating icon animations remain unchanged */
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: { opacity: 1, transition: { staggerChildren: 0.2 } },
-  };
-
-  const iconVariants = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.35 } },
-  };
-
   return (
     <>
-      {/* ───── MAIN HEADER ───────────────────────────── */}
-      <header className="fixed top-0 left-0 w-full z-50 bg-white dark:bg-[#0a0a0a] shadow-md">
-        {/* FIRST HEADER */}
-        <div className="border-b border-gray-200 dark:border-gray-800 px-4 py-3 flex items-center">
-          {/* left content */}
-          <div className="flex items-center space-x-2">
+      {/* ───── HEADER BAR ───── */}
+      <header className="fixed top-4 left-4 right-4 z-50 flex items-start justify-between">
+        
+        {/* LOGO (ALWAYS VISIBLE) */}
+        <div className="relative bg-white dark:bg-[#0f0f0f] px-4 py-2 rounded-full shadow-md w-fit">
+          <div className="flex items-center gap-3">
             <iframe
               src="https://lottie.host/embed/0ab0d16e-2c61-4b28-b90b-5b1923c44d64/klOv8BWWw3.lottie"
-              className="w-8 h-8"
+              className="w-7 h-7"
             />
-
-            <span className="text-lg font-light">withshivam_._</span>
-
-            <span className="bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded-md text-xs">
-              Web Designer & Developer
+            <span className="text-sm font-medium">withshivam_._</span>
+            <span className="hidden sm:block bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded-md text-xs">
+              Web Designer
             </span>
           </div>
 
-          {/* ---- SHOW TOGGLE INSIDE FIRST HEADER WHEN SECOND HIDDEN ---- */}
-          {!showSecondHeader && (
-            <motion.button
-              onClick={() => setIsOpen(true)}
-              initial={{ opacity: 0, scale: 0.7 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.3 }}
-              className="ml-auto text-xl bg-black/10 dark:bg-white/10 px-3 py-1 rounded-lg"
-            >
-              ☰
-            </motion.button>
-          )}
-
-          {/* mobile menu icon (always visible on mobile) */}
-          {/* <button
-            onClick={() => setIsOpen(false)}
-            className="md:hidden ml-auto text-2xl"
-          >
-            😎
-          </button> */}
-        </div>
-
-        {/* SECOND HEADER */}
-        <AnimatePresence>
-          {showSecondHeader && (
-            <motion.div
-              initial={{ y: -40, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -40, opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="border-b border-gray-200 dark:border-gray-800 overflow-x-auto bg-white dark:bg-[#0a0a0a]"
-            >
-              <nav className="flex space-x-4 px-2 py-3 text-[0.8rem] overflow-x-auto no-scrollbar whitespace-nowrap">
+          {/* DESKTOP MENU */}
+          <AnimatePresence>
+            {showMenu && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+                className="absolute left-0 top-full mt-4 hidden md:flex flex-col gap-2"
+              >
                 {menuItems.map((item) => {
                   const active = pathname === item.path;
                   return (
                     <Link
                       key={item.name}
                       href={item.path}
-                      className={`relative px-4 py-1 ${
-                        active
-                          ? "text-black dark:text-white"
-                          : "text-gray-500 dark:text-gray-400"
-                      }`}
+                      className={`px-4 py-2 rounded-xl shadow-md text-sm transition
+                        ${
+                          active
+                            ? "bg-black text-white dark:bg-white dark:text-black"
+                            : "bg-white dark:bg-[#0f0f0f] text-gray-700 dark:text-gray-300 hover:scale-105"
+                        }`}
                     >
                       {item.name}
-                      {active && (
-                        <span className="absolute left-0 bottom-0 w-full h-0.5 bg-black dark:bg-white"></span>
-                      )}
                     </Link>
                   );
                 })}
-              </nav>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* MOBILE TOGGLE */}
+        <div className="md:hidden relative">
+          <button
+            onClick={() => setMobileOpen((v) => !v)}
+            className="bg-white dark:bg-[#0f0f0f] px-4 py-2 rounded-full shadow-md text-sm"
+          >
+            ☰
+          </button>
+
+          {/* MOBILE MENU */}
+          <AnimatePresence>
+            {mobileOpen && (
+              <motion.div
+                ref={mobileMenuRef}   // 👈 IMPORTANT
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+                className="absolute right-0 top-full mt-3 flex flex-col gap-2"
+              >
+                {menuItems.map((item) => {
+                  const active = pathname === item.path;
+                  return (
+                    <Link
+                      key={item.name}
+                      href={item.path}
+                      onClick={() => setMobileOpen(false)}
+                      className={`px-4 py-2 rounded-xl shadow-md text-sm w-fit
+                        ${
+                          active
+                            ? "bg-black text-white dark:bg-white dark:text-black"
+                            : "bg-white dark:bg-[#0f0f0f] text-gray-700 dark:text-gray-300"
+                        }`}
+                    >
+                      {item.name}
+                    </Link>
+                  );
+                })}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </header>
 
-      {/* ───── SIDEBAR ───────────────────────────── */}
-      {/* ───── SIDEBAR (RIGHT SIDE) ───────────────────────────── */}
-      {/* ───── SIDEBAR (RIGHT SIDE) ───────────────────────────── */}
-      <AnimatePresence>
-        {isOpen && (
-          <>
-            {/* Dark Blur Overlay */}
+      {/* ───── FLOATING SOCIAL BUTTON ───── */}
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-center">
+        {/* <AnimatePresence>
+          {isFloatingOpen && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={() => setIsOpen(false)}
-              className="fixed inset-0 bg-black/30 backdrop-blur-md backdrop-saturate-150 z-40"
-            ></motion.div>
-
-            {/* Smooth & Fast Right Slide Menu */}
-            <motion.aside
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{
-                duration: 0.28,
-                ease: [0.25, 0.8, 0.45, 1], // fast + smooth
-              }}
-              className="fixed top-0 right-0 h-full w-64 bg-black text-white p-6 z-50 rounded-l-2xl shadow-xl"
-            >
-              {/* Close Button */}
-              <button
-                onClick={() => setIsOpen(false)}
-                className="text-2xl mb-6 hover:opacity-80 transition"
-              >
-                ✕
-              </button>
-
-              {/* Menu Items */}
-              <div className="space-y-4">
-                {menuItems.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.path}
-                    onClick={() => setIsOpen(false)}
-                    className={`block px-3 py-2 rounded-md text-sm transition ${
-                      pathname === item.path
-                        ? "bg-white/10"
-                        : "hover:bg-white/10"
-                    }`}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-              </div>
-
-              {/* Social Icons */}
-              <div className="flex space-x-4 mt-6 pt-4 border-t border-white/20">
-                {socialLinks.map((s, i) => (
-                  <a
-                    key={i}
-                    href={s.href}
-                    target="_blank"
-                    className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition"
-                  >
-                    {s.icon}
-                  </a>
-                ))}
-              </div>
-            </motion.aside>
-          </>
-        )}
-      </AnimatePresence>
-
-      {/* ───── FLOATING LOTTIE BUTTON + SOCIAL ICONS ───────────────────────────── */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-center">
-        <AnimatePresence>
-          {isFloatingOpen && (
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              animate="show"
-              exit="hidden"
-              className="flex flex-col items-center space-y-3 mb-3"
+              className="flex flex-col space-y-3 mb-3"
             >
               {socialLinks.map((s, i) => (
-                <motion.a
+                <a
                   key={i}
-                  variants={iconVariants}
                   href={s.href}
                   target="_blank"
-                  className="w-12 h-12 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition"
+                  className="w-12 h-12 bg-white dark:bg-gray-900 rounded-full flex items-center justify-center shadow-lg"
                 >
                   {s.icon}
-                </motion.a>
+                </a>
               ))}
             </motion.div>
           )}
-        </AnimatePresence>
+        </AnimatePresence> */}
 
-        <div
-          onClick={() => setIsFloatingOpen((v) => !v)}
-          className="cursor-pointer"
-        >
+        {/* <div onClick={() => setIsFloatingOpen((v) => !v)}>
           <iframe
             src="https://lottie.host/embed/4270e00d-fb75-4909-8665-bc9151407801/y02JQghZPW.lottie"
-            className="w-20 h-[110px] pointer-events-none border-none"
+            className="w-20 h-[110px] pointer-events-none"
           />
-        </div>
+        </div> */}
       </div>
     </>
   );

@@ -1,37 +1,10 @@
 import "./globals.css";
 import Header from "./Component/Header";
-import Footer from "./Component/Footer";   // ⬅️ ADDED
+import Footer from "./Component/Footer";
 import { Inter } from "next/font/google";
-import ClientLayout from "./ClientLayout";
 import CustomCursor from "./Component/CustomCurser";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"] });
-
-export const metadata = {
-  title: "withshivam | Web Developer & UI/UX Designer Portfolio",
-  description:
-    "I'm Shivam, a modern Web Developer and UI/UX Designer. I build fast, responsive Next.js websites, creative UI designs, and professional web experiences. Explore my projects, blogs, and Figma designs.",
-  keywords: [
-    "web developer portfolio",
-    "frontend developer",
-    "nextjs developer",
-    "ui ux designer",
-    "figma designer",
-    "portfolio website",
-    "react developer",
-    "shivam developer",
-    "withshivam"
-  ],
-  authors: [{ name: "Shivam" }],
-  openGraph: {
-    title: "Shivam | Web Developer & UI/UX Designer",
-    description:
-      "Explore my developer portfolio, UI/UX designs, projects, and blogs. Built with Next.js.",
-    url: "https://www.withshivam.site",
-    siteName: "withshivam.site",
-    type: "website",
-  },
-};
 
 export default function RootLayout({ children }) {
   return (
@@ -39,20 +12,20 @@ export default function RootLayout({ children }) {
       <body
         className={`${inter.className} bg-white text-black dark:bg-black dark:text-white transition-colors duration-500`}
       >
-        {/* <ClientLayout> */}
+        {/* FULL SCREEN WRAPPER */}
+        <div className="min-h-screen w-full flex flex-col overflow-x-hidden">
+          
+          {/* HEADER (TOP) */}
           <Header />
 
-          <div className="min-h-screen w-full relative">
+          {/* MAIN CONTENT (NORMAL SCROLL) */}
+          <main className="w-full flex-1">
+            {children}
+          </main>
 
-            <main className="relative z-10 max-w-full py-22">
-              {children}
-            </main>
-          </div>
-
-          {/* ⭐ FOOTER ADDED HERE — shows on all pages */}
+          {/* FOOTER (BOTTOM) */}
           <Footer />
-
-        {/* </ClientLayout> */}
+        </div>
 
         <CustomCursor />
       </body>

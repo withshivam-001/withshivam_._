@@ -16,7 +16,8 @@ import InfiniteScroller from "./HorizontalScrollGallery";
 import { EncryptedText } from "../../components/ui/encrypted-text";
 import Newsection from "./newherosection"
 import FigmaProfile from "../Component/FigmaProfile"
-
+import Video from "../Component/video"
+  
 
 // 🎨 Icons
 const HtmlIcon = ({ className }) => (
@@ -160,96 +161,33 @@ export default function Hero5() {
   ];
 
   return (
-<div className="relative font-sans min-h-screen text-white">
+  <div className="relative font-sans h-screen text-white m-0 p-0">
+    {/* Background Image */}
+    <div
+      className="
+        absolute inset-0 
+        bg-[url('/images/BGBG.jpg')] 
+        dark:bg-[url('/images/BGBG.jpg')]
+        bg-cover bg-center
+      "
+    />
 
-  {/* Background Image */}
-  <div
-    className="
-      absolute inset-0 
-      bg-[url('/images/bg-light.jpg')] 
-      dark:bg-[url('/images/dark.jpg')]
-      bg-cover bg-center
-    "
-  />
+    {/* Blur Layer */}
+    {/* <div className="absolute inset-0 backdrop-blur-xl bg-black/20" /> */}
 
-  {/* Blur Layer */}
-  <div className="absolute inset- dark:inset-0 backdrop-blur-xl bg-black/20" />
-
-      {" "}
-      <div className="mx-auto px-0 sm:px-0 py-0 sm:py-4">
-        {/* Tagline */}
-        <div
-          className={`text-left mb-8 transition-all duration-500 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
-          }`}
-        >
+    {/* Content */}
+    <div className="mx-auto px-0 py-0 mt-0 pt-0 relative z-10">
+      <div
+        className={`text-left mb-0 mt-0 pt-0 transition-all duration-500 ${
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
+        }`}
+      >
         <Newsection />
-          {/* <div className="inline-flex items-center px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 text-sm font-medium mb-6 ">
-            UI/UX DESIGNER & WEB DEVELOPER
-          </div>
-          <h1 className="text-[1.8rem] text-center sm:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight text-montserrat">
-          <EncryptedText
-                  text="Hi, I’m Shivam"
-                  revealDelayMs={100}
-                /> <br />
-            <span>
-              Your next
-              <FlipWords
-                className="text-blue-700 dark:text-red-500 font-semibold font-montserrat"
-                words={[" UI/UX", " Website", " Cinematographer", " Flutter"]}
-              />
-              designer. <br />
-              Let’s create <br />
-              something amazing.
-            </span>
-          </h1>
-          <p className="text-sm text-gray-700 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8">
-            I design intuitive, modern, and visually engaging experiences. Let’s
-            turn your ideas into powerful digital products together.
-          </p> */}
-          {/* <Scrollnew /> */}
-          {/* <Scroll /> */}
-          
-          {/* <HorizontalScrollGallery /> */}
-          <InfiniteTechScroll />
-          <FigmaProfile />
-        </div>
-        {/* Testimonials & Effects */}
-        {/* <Testimonial /> */}
-        {/* <div className="flex flex-col items-center justify-center px-4 text-center">
-          <BlurText
-            text="Hi, I'm Shivam — Let's."
-            className="text-xl sm:text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-2"
-            animateBy="words"
-            direction="top"
-            delay={200}
-          />
-          <BlurText
-            text="build something amazing."
-            className="text-xl sm:text-3xl md:text-5xl lg:text-6xl font-bold leading-tight"
-            animateBy="words"
-            direction="top"
-            delay={250}
-          />
-          <ScrollFloat
-            animationDuration={1}
-            ease="back.inOut(2)"
-            scrollStart="center bottom+=50%"
-            scrollEnd="bottom bottom-=40%"
-            stagger={0.08}
-          >
-            React Bits
-          </ScrollFloat>
-        </div> */}
-        <GlowingEffect />
-        {/* <InfiniteScroller
-          items={screens}
-          itemWidth="min-w-[160px] sm:min-w-[220px] md:min-w-[260px]"
-        /> */}
-      </div>
-      <div className="mt-10">
-        <TextHoverEffect text="withshivam" />
+        <InfiniteTechScroll />
+        <FigmaProfile />
+        <Video />
       </div>
     </div>
-  );
+  </div>
+);
 }

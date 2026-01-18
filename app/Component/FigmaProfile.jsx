@@ -1,29 +1,26 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { FiArrowRight } from "react-icons/fi";
+import { AiOutlineStar } from "react-icons/ai";
+import { BsCreditCard, BsBagCheck } from "react-icons/bs";
+import { RxCountdownTimer } from "react-icons/rx";
+import { TbPlane } from "react-icons/tb";
+import { AiOutlineCamera } from "react-icons/ai";
 
 export default function ShowcasePage() {
-  // Auto-detect system theme
-  const [theme, setTheme] = useState("light");
+  const generateSlug = (text) =>
+    text.toLowerCase().replace(/\s+/g, "-").replace(/[^\w-]+/g, "");
 
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    setTheme(mq.matches ? "dark" : "light");
-    mq.addEventListener("change", (e) => setTheme(e.matches ? "dark" : "light"));
-  }, []);
-
-  // JSON Data inside same file
   const items = [
-    { title: "Sonos", category: "Composable Commerce", image: "/images/H12.png" },
-    { title: "Nike", category: "Composable Commerce", image: "/images/nike.jpg" },
-    { title: "OpenAI", category: "AI", image: "/images/openai.jpg" },
-    { title: "Claude", category: "AI", image: "/images/claude.jpg" },
-    { title: "NerdWallet", category: "Web Apps", image: "/images/nerdwallet.jpg" },
-    { title: "Netflix Jobs", category: "Web Apps", image: "/images/netflix.jpg" },
-    { title: "Netflix Jobs", category: "Web Apps", image: "/images/netflix.jpg" },
-    { title: "Netflix Jobs", category: "Web Apps", image: "/images/netflix.jpg" },
-    { title: "Netflix Jobs", category: "Web Apps", image: "/images/netflix.jpg" }
+    { title: "Landing Page", category: "Composable Commerce", image: "/images/H12.png", icon: <AiOutlineStar size={22} /> },
+    { title: "Nike", category: "Composable Commerce", image: "/images/nike.jpg", icon: <BsCreditCard size={22} /> },
+    { title: "OpenAI", category: "AI", image: "/images/openai.jpg", icon: <RxCountdownTimer size={22} /> },
+    { title: "Claude", category: "AI", image: "/images/claude.jpg", icon: <TbPlane size={22} /> },
+    { title: "NerdWallet", category: "Web Apps", image: "/images/nerdwallet.jpg", icon: <AiOutlineCamera size={22} /> },
+    { title: "Netflix Jobs", category: "Web Apps", image: "/images/netflix.jpg", icon: <BsBagCheck size={22} /> },
   ];
 
   const categories = [
@@ -38,24 +35,21 @@ export default function ShowcasePage() {
   const [active, setActive] = useState("All");
   const [visible, setVisible] = useState(6);
 
-  const filtered =
-    active === "All"
-      ? items
-      : items.filter((i) => i.category === active);
-
+  const filtered = active === "All" ? items : items.filter((i) => i.category === active);
   const visibleItems = filtered.slice(0, visible);
 
   return (
-    <div className={`${theme === "dark" ? "dark" : ""}`}>
-      <div className="min-h-screen py-14 px-4 sm:px-8 flex flex-col items-center bg-white dark:bg-black transition">
+    <section className="w-full bg-white">
+      {/* ❌ items-center removed */}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 flex flex-col">
 
-        {/* Heading */}
-        <h1 className="text-3xl sm:text-4xl font-bold text-center mb-10 text-black dark:text-white">
-          Meet thousands of beautiful <br /> websites built with Next.js by Vercel
+        {/* Heading (center only text, not section) */}
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-center mb-10 text-black max-w-3xl mx-auto">
+          Meet thousands of beautiful websites built with Next.js by Vercel
         </h1>
 
-        {/* Category Filters */}
-        <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-12">
+        {/* Categories */}
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
           {categories.map((cat) => (
             <button
               key={cat}
@@ -63,13 +57,8 @@ export default function ShowcasePage() {
                 setActive(cat);
                 setVisible(6);
               }}
-              className={`
-                px-4 sm:px-5 py-2 rounded-lg text-sm font-medium transition 
-                ${
-                  active === cat
-                    ? "bg-black text-white dark:bg-white dark:text-black"
-                    : "text-black dark:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800"
-                }
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition
+                ${active === cat ? "bg-black text-white" : "text-black hover:bg-neutral-100"}
               `}
             >
               {cat}
@@ -77,88 +66,71 @@ export default function ShowcasePage() {
           ))}
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 w-full max-w-7xl">
-          {visibleItems.map((item, idx) => (
-            <div
-              key={idx}
-              className="
-                bg-white dark:bg-black border border-neutral-200 dark:border-neutral-700
-                rounded-2xl shadow-sm p-3 sm:p-3 transition-all duration-300 
-                hover:-translate-y-4 hover:shadow-2xl group
-              "
-            >
-              {/* Image */}
-              <div className="relative w-full h-40 sm:h-48 rounded-xl overflow-hidden">
-                <Image src={item.image} alt={item.title} fill className="object-cover" />
-              </div>
+        {/* Desktop Grid */}
+        <div className="hidden sm:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 w-full">
+          {visibleItems.map((item, idx) => {
+            const slug = generateSlug(item.title);
 
-              {/* Title + Arrow */}
-              <div className="flex items-center justify-between mt-4">
-                <h2 className="text-lg font-semibold text-black dark:text-white">
-                  {item.title}
-                </h2>
+            return (
+              <Link key={idx} href={`/showcase/${slug}`} className="group">
+                <div className="bg-white border border-neutral-200 rounded-2xl p-3 transition-all duration-300 hover:-translate-y-3 hover:shadow-xl">
+                  <div className="relative w-full h-44 sm:h-48 rounded-xl overflow-hidden">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
 
-                {/* Perfect Arrow Button */}
-                <div
-  className="
-    w-10 h-10 flex items-center justify-center rounded-full border 
-    border-neutral-300 dark:border-neutral-600
-    transition-all duration-300
-    group-hover:bg-black dark:group-hover:bg-white
-    group-hover:border-black dark:group-hover:border-white
-    group-hover:scale-110
-  "
->
-  <svg
-    className="
-      w-4.5 h-4.5 text-black dark:text-white transition-all duration-300
+                  <div className="flex items-center justify-between mt-4">
+                    <h2 className="text-lg font-semibold text-black">{item.title}</h2>
+                    <div className="w-10 h-10 flex items-center justify-center rounded-full border border-neutral-300 group-hover:bg-black group-hover:border-black">
+                      <FiArrowRight className="text-black group-hover:text-white transition" />
+                    </div>
+                  </div>
 
-      /* 🎯 PERFECT CENTER FIX */
-      translate-x-[-1.5px] translate-y-[1.5px]
-
-      /* Hover movement */
-      group-hover:translate-x-[3px] group-hover:-translate-y-[3px]
-
-      group-hover:text-white dark:group-hover:text-black
-    "
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    viewBox="0 0 24 24"
-  >
-    <path d="M7 17L17 7" />
-    <path d="M10 7h7v7" />
-  </svg>
-</div>
-
-              </div>
-
-              <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
-                {item.category}
-              </p>
-            </div>
-          ))}
+                  <p className="text-sm text-neutral-500 mt-1">{item.category}</p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
 
-        {/* Load More Button */}
+        {/* Mobile List */}
+        <div className="flex sm:hidden flex-col gap-4 w-full max-w-md mx-auto">
+          {visibleItems.map((item, idx) => {
+            const slug = generateSlug(item.title);
+
+            return (
+              <Link key={idx} href={`/showcase/${slug}`}>
+                <div className="flex items-center justify-between w-full bg-white border border-neutral-200 rounded-xl p-4">
+                  <div className="flex items-center gap-4">
+                    <div className="w-11 h-11 flex items-center justify-center bg-neutral-100 rounded-xl">
+                      {item.icon}
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-semibold">{item.title}</h3>
+                      <p className="text-sm text-neutral-500">{item.category}</p>
+                    </div>
+                  </div>
+                  <FiArrowRight className="text-neutral-400" />
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+
         {visible < filtered.length && (
           <button
             onClick={() => setVisible(visible + 6)}
-            className="
-              mt-10 px-6 py-2 border rounded-xl text-sm font-medium 
-              hover:bg-neutral-100 dark:hover:bg-neutral-800
-              border-black dark:border-white text-black dark:text-white
-              transition
-            "
+            className="mt-12 mx-auto px-6 py-2 border border-black rounded-xl text-sm font-medium hover:bg-black hover:text-white transition"
           >
-            Load More...
+            Load More
           </button>
         )}
 
       </div>
-    </div>
+    </section>
   );
 }

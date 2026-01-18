@@ -16,13 +16,11 @@ import {
   SiMongodb,
   SiNodedotjs,
   SiExpress,
-  SaMysql,
   SiPostgresql,
-  SiPython,
   SiFlutter,
   SiHtml5,
   SiCss3,
-  SiMysql
+  SiMysql,
 } from "react-icons/si";
 
 /* -----------------------------------------
@@ -53,63 +51,43 @@ const techItems = [
 
 const InfiniteTechScroll = () => {
   return (
-    <div
-      className="
-        relative w-full overflow-hidden py-6
-        bg-transparent text-black                      /* Light mode */
-        dark:bg-transparent dark:text-white           /* Dark mode */
-      "
-      style={{ "--gap": "90px" }}
-    >
-    <h2
-            className="
-    text-center 
-    uppercase 
-    font-semibold 
-    mb-4
-    py-6
-    sm:py-10
-    font-montserrat
-    text-black
-    dark:text-white
-    tracking-[0.6em]         /* mobile */
-    sm:tracking-[0.8em]       /* tablet */
-    md:tracking-[1em]         /* medium screens */
-    lg:tracking-[1.2em]       /* large screens */
-
-    text-[10px]
-    sm:text-[12px]
-    md:text-[14px]
-    lg:text-[12px]
-  "
-          >
-            trusted by developers at
-          </h2>
-      {/* Fade Left */}
+    /* ================= STRIP POSITION ================= */
+    <div className="absolute left-0 right-0 bottom-[18%] z-20">
+      
+      {/* ================= GLASS STRIP ================= */}
       <div
         className="
-          absolute left-0 top-0 h-full w-40 pointer-events-none z-40
-          bg-gradient-to-r 
-          from-white to-transparent                /* Light */
-          dark:from-black dark:to-transparent      /* Dark */
+          relative w-full overflow-hidden
+          py-6
+          bg-black/45 backdrop-blur-xl
         "
-      />
+        style={{ "--gap": "90px" }}
+      >
+        {/* Heading */}
+        <h2
+          className="
+            text-center uppercase font-semibold
+            mb-6
+            tracking-[0.6em]
+            text-[11px] sm:text-[12px]
+            text-white
+          "
+        >
+          trusted by developers at
+        </h2>
 
-      {/* Fade Right */}
-      <div
-        className="
-          absolute right-0 top-0 h-full w-40 pointer-events-none z-40
-          bg-gradient-to-l 
-          from-white to-transparent 
-          dark:from-black dark:to-transparent
-        "
-      />
+        {/* Fade Left */}
+        <div className="absolute left-0 top-0 h-full w-40 bg-gradient-to-r from-black to-transparent z-10" />
 
-      {/* Scrolling row */}
-      <div className="flex animate-scroll-left gap-[var(--gap)]">
-        {[...techItems, ...techItems].map((item, i) => (
-          <TechIcon key={i} item={item} />
-        ))}
+        {/* Fade Right */}
+        <div className="absolute right-0 top-0 h-full w-40 bg-gradient-to-l from-black to-transparent z-10" />
+
+        {/* Scroll Row */}
+        <div className="flex animate-scroll-left gap-[var(--gap)] relative z-20">
+          {[...techItems, ...techItems].map((item, i) => (
+            <TechIcon key={i} item={item} />
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -119,22 +97,16 @@ const TechIcon = ({ item }) => {
   const IconComponent = item.icon;
 
   return (
-    <div className="flex items-center gap-3 sm:gap-3 shrink-0 group cursor-pointer">
+    <div className="flex items-center gap-3 shrink-0 group">
       <IconComponent
         className="
-          text-3xl sm:text-4xl
-          text-black dark:text-white               /* Theme-based icon color */
-          group-hover:scale-125 
+          text-2xl sm:text-3xl
+          text-white
+          group-hover:scale-125
           transition-transform duration-300
         "
       />
-      <p
-        className="
-          text-base sm:text-xl font-medium
-          text-black dark:text-white               /* Theme-based text color */
-          transition
-        "
-      >
+      <p className="text-sm sm:text-base font-medium text-white">
         {item.name}
       </p>
     </div>
