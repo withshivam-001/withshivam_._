@@ -18,16 +18,16 @@ export default function FloatingConnect() {
       <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3">
         
         {/* TEXT */}
-        <span className="hidden sm:block text-sm font-medium text-gray-700 bg-white px-3 py-1 rounded-full shadow animate-fade">
+        <span className="block text-sm font-medium text-gray-700 bg-white px-3 py-1 rounded-full shadow animate-fade">
           Connect with me
         </span>
 
         {/* DOT */}
         <button
           onClick={() => setOpen(!open)}
-          className="relative w-4 h-4 rounded-full bg-green-500"
+          className="relative w-7 h-7 rounded-full bg-red-500"
         >
-          <span className="absolute inset-0 rounded-full bg-green-500 animate-ping" />
+          <span className="absolute inset-0 rounded-full bg-red-500 animate-ping" />
         </button>
       </div>
 
@@ -61,10 +61,10 @@ export default function FloatingConnect() {
             {/* CONTENT */}
             <div className="px-5 pt-2 pb-5 text-center">
               <h3 className="text-base font-semibold text-gray-900">
-                Noah Thompson
+                Shivam Vishwakarma
               </h3>
               <p className="text-xs text-gray-500 mb-4">
-                Product Designer & UI Expert
+                UI/UX Designer & Web Developer
               </p>
 
               {/* SOCIAL ICONS */}

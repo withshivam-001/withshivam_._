@@ -17,6 +17,8 @@ import InfiniteTechScroll from "./Component/InfiniteTechScroll";
 // import Newsection from "./newherosection"
 import FigmaProfile from "./Component/FigmaProfile";
 import FloatingAboutCard from "./Component/FloatingAboutCard";
+import RGBAnimatedText from "./Component/RGBAnimatedText";
+// import CardStack from "../components/ui/sticky-scroll-reveal";
 
 // import Video from "../Component/video"
 
@@ -151,6 +153,9 @@ export default function Hero5() {
 
         {/* Floating Card */}
         <FloatingAboutCard />
+        <RGBAnimatedText />
+        {/* <CardStack /> */}
+
       </section>
 
       {/* ================= OVERLAP / SCROLL SECTION ================= */}

@@ -5,6 +5,8 @@ import Link from "next/link";
 import blogs from "../data/blogs.json";
 import BlogCard from "../Component/BlogCard";
 import { FlipWords } from "@/components/ui/flip-words";
+// import MorePosts from "../../Component/MorePosts";
+
 
 /**
  * BlogPageResponsive — without repeating layout
@@ -63,7 +65,7 @@ export default function BlogPageResponsive() {
     () => [
       { title: "UI/UX", img: "/images/bg1.jpg" },
       { title: "Product Management", img: "/images/bg2.jpg" },
-      { title: "Roadmapping", img: "/images/bg3.jpg" },
+      { title: "AI", img: "/images/bg3.jpg" },
     ],
     []
   );
@@ -437,6 +439,35 @@ export default function BlogPageResponsive() {
             })
           )}
         </main>
+      </div>
+      <div className="mt-20 rounded-2xl bg-gradient-to-br from-gray-900 to-gray-800 text-white px-6 py-12 sm:px-8 text-center">
+        <p className="text-xs uppercase tracking-wide text-gray-300">
+          Get started Learning withshivam for free
+        </p>
+
+        <h3 className="mt-3 text-2xl sm:text-2xl font-bold">
+          Stop wasting time & start collecting <br/> user feedback
+        </h3>
+
+        <p className="mt-3 text-gray-300 max-w-2xl mx-auto text-sm sm:text-base">
+          Keep track of feature requests and understand which feedback
+          carries the most impact and should be prioritized.
+        </p>
+
+        <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+          <Link
+            href="https://whatsapp.com/channel/0029VbAmqU94dTnI0nAUJV09"
+            className="px-6 py-3 rounded-lg bg-white text-gray-900 font-semibold hover:bg-gray-100"
+          >
+            Join Now
+          </Link>
+          <Link
+            href="/demo"
+            className="px-6 py-3 rounded-lg border border-gray-400 text-white hover:bg-white/10"
+          >
+            See New Blogs and Updates
+          </Link>
+        </div>
       </div>
     </div>
   );

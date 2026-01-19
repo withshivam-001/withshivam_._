@@ -50,7 +50,7 @@ export default function AuthorPage() {
     role: "Web Developer & UI/UX Designer",
     bio:
       "I'm Shivam — a modern Web Developer and UI/UX Designer. I build fast, responsive Next.js websites and thoughtful interfaces.",
-    avatar: "/images/Linkedin2.png",
+    avatar: "/images/BGBG1.png",
     coverGradient: isDark ? darkGradient : lightGradient,
   };
 
@@ -80,12 +80,11 @@ export default function AuthorPage() {
           }}
         />
 
-        <div className="relative z-10">
+        <div className="relative z-10 object-cover">
           <img
             src={author.avatar}
             alt={author.name}
-            className="w-28 h-28 rounded-full mx-auto shadow-xl border-4 border-white dark:border-black"
-            style={{ objectFit: "cover" }}
+           className="w-32 h-32 rounded-full p-1 bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 mx-auto shadow-xl object-cover"   
           />
         </div>
 

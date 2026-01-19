@@ -13,7 +13,7 @@ import RampFeaturesSection from "../Component/RampFeaturesSection";
 export default function ProjectsPage() {
 
   return (
-    <div className=" text-centre flex flex-col items-center justify-center bg-transparent">
+    <div className=" text-centre flex flex-col items-center justify-center bg-transparent mt-8.5 ml-4">
       {/* <FeaturesSectionDemo /> */}
       <RampFeaturesSection />
       <SmoothScroller/>

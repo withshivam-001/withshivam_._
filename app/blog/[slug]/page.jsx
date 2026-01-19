@@ -7,6 +7,8 @@ import remarkGfm from "remark-gfm";
 // If you created a client LottiePlayer earlier, you can import it dynamically:
 // import dynamic from "next/dynamic";
 // const LottiePlayer = dynamic(() => import("@/components/LottiePlayer"), { ssr: false });
+import MorePosts from "../../Component/MorePosts";
+
 
 export default async function BlogPage({ params }) {
   const { slug } = await params;
@@ -58,7 +60,7 @@ export default async function BlogPage({ params }) {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-10">
+    <div className="max-w-3xl mx-auto px-4 py-10 mt-10">
       {/* Category */}
       <div className="flex justify-center mb-3">
         <span className="text-[10px] sm:text-xs px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-full text-gray-600 dark:text-gray-300">
@@ -77,12 +79,12 @@ export default async function BlogPage({ params }) {
       </p>
 
       {/* Author */}
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
+      <div className="flex flex-col sm:flex-row items-center justify-center cover gap-3 mt-6">
         <img
-          src={blog.authorImg || "/images/Linkedin2.png"}
+          src={blog.authorImg || "/images/BGBG1.png"}
           width={40}
           height={40}
-          className="rounded-full"
+          className="rounded-full object-cover "
           alt={blog.author}
         />
         <div className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 text-center sm:text-left">
@@ -324,6 +326,7 @@ export default async function BlogPage({ params }) {
             )}
           </div>
         ))}
+              <MorePosts currentSlug={blog.slug} />
       </div>
     </div>
   );
