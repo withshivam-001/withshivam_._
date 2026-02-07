@@ -13,12 +13,12 @@ export default function PortfolioSection() {
     {
       title: "Market Benchmarks",
       desc: "Develop a construction strategy based on real-world datasets of round sizes & valuations.",
-      img: "/images/card2.png",
+      img: "/images/H13.png",
     },
     {
       title: "Flexible Waterfalls",
       desc: "Model European and American waterfalls with customizations in minutes.",
-      img: "/images/card3.png",
+      img: "/images/H15.png",
     },
   ];
 

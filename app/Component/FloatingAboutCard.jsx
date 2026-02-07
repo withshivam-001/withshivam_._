@@ -25,9 +25,9 @@ export default function FloatingConnect() {
         {/* DOT */}
         <button
           onClick={() => setOpen(!open)}
-          className="relative w-7 h-7 rounded-full bg-red-500"
+          className="relative w-7 h-7 rounded-full bg-white sm:bg-red-500"
         >
-          <span className="absolute inset-0 rounded-full bg-red-500 animate-ping" />
+          <span className="absolute inset-0 rounded-full bg-white sm:bg-red-500 animate-ping" />
         </button>
       </div>
 

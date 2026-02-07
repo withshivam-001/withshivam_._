@@ -26,7 +26,9 @@ export default function RampFeaturesSection({ className = "", items = defaultIte
         {/* Heading */}
         <div className="text-left mb-8">
           <h2 className="text-3xl sm:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-gray-100">
-            My Project <br/> on <FlipWords
+            My Project 
+              
+            <br/> on <FlipWords
                             className="text-blue-700 dark:text-blue-400 font-semibold font-montserrat"
                             words={["Authentication", "Expense Tracker", "Hindu Texts", "Task Management"]}
                           />

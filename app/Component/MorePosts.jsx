@@ -91,7 +91,7 @@ export default function MorePosts({ currentSlug }) {
             href="/demo"
             className="px-6 py-3 rounded-lg border border-gray-400 text-white hover:bg-white/10"
           >
-            See Supahub Demo
+            See Regular Blog 
           </Link>
         </div>
       </div>

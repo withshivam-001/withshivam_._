@@ -34,16 +34,14 @@ export default function BlogPageResponsive() {
 
   useEffect(() => {
     const darkGradient = `
-      radial-gradient(circle at 20% 80%, rgba(10,23,87,0.40) 0%, rgba(10,23,87,0.00) 60%),
-      radial-gradient(circle at 70% 20%, rgba(10,23,87,0.40) 0%, rgba(10,23,87,0.00) 70%),
-      linear-gradient(135deg, #000000, #000000)
+      #ffffff
     `;
 
     // Apply theme-based base background (runs once + on system theme change)
     if (typeof window !== "undefined" && window.matchMedia) {
       const mq = window.matchMedia("(prefers-color-scheme: dark)");
       const apply = (mql) => {
-        setBgStyle(mql.matches ? darkGradient : "#ffffff");
+        setBgStyle(mql.matches ? "#ffffff" : darkGradient);
       };
       apply(mq);
       const handler = (e) => apply(e);
@@ -195,7 +193,7 @@ export default function BlogPageResponsive() {
             />
           </div>
 
-          <div className="absolute inset-0 bg-white/10 dark:bg-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-white/5 dark:bg-transparent pointer-events-none" />
 
           <header className="relative z-10 w-full pt-20 pb-12 text-center">
             <div className="max-w-9xl mx-auto px-4">
@@ -231,7 +229,7 @@ export default function BlogPageResponsive() {
                   READ BY CATEGORY
                 </h2>
               </div>
-              <div className="mt-4 h-px bg-gray-200 dark:bg-gray-700" />
+              <div className="mt-4 h-px bg-gray-200 dark:bg-white" />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -274,11 +272,8 @@ export default function BlogPageResponsive() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search blogs..."
-                className="flex-1 w-full sm:w-[360px] px-4 py-3
-                           border-0 border-b border-gray-300 bg-transparent
-                           placeholder-gray-400 text-gray-800
-                           dark:border-gray-600 dark:text-gray-100 dark:placeholder-gray-500
-                           focus:outline-none focus:border-gray-500"
+                className="flex-1 w-full sm:w-[250px] px-4 py-3
+                            "
               />
               <button
                 onClick={() => {

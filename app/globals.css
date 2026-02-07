@@ -2,9 +2,9 @@
 @import "tw-animate-css";
 
 
-/* @custom-variant dark (&:is(.dark *)); */
+@custom-variant dark (&:is(.dark *));
 
-@custom-variant light (&:is(.light *));
+/* @custom-variant light (&:is(.light *)); */
 
 @theme inline {
   --animate-scroll: scroll var(--animation-duration, 40s)
