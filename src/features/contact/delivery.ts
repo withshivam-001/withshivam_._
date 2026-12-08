@@ -41,5 +41,11 @@ export async function deliverContact(input: ContactInput, mode: "email" | "outbo
     }),
     signal: AbortSignal.timeout(8500),
   });
-  if (!result.ok) throw new Error("Email provider rejected the request", { cause: result.status });
+  if (!result.ok) {
+    const body = await result.json().catch(() => null);
+    const category = typeof body?.name === "string" && /^[a-z_]{2,64}$/.test(body.name)
+      ? body.name : "unknown";
+    console.error("Contact email rejected by Resend", { status: result.status, category });
+    throw new Error("Email provider rejected the request", { cause: result.status });
+  }
 }

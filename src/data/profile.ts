@@ -5,7 +5,7 @@ export const profile = {
   shortRole: "Full-stack developer",
   summary: "I design interfaces and build the web apps behind them, from the first prototype to the final implementation.",
   about: "I work across interface design, frontend development, and APIs. I prototype in Figma and build with TypeScript, React, and Node.js.",
-  email: "arjunvishwkarma001@gmail.com",
+  email: "contact@withshivam.online",
   portrait: "/images/profile/shivam.webp",
   heroPortrait: "/images/profile/hero-portrait.webp",
   resume: "/documents/shivam-vishwakarma-resume.pdf",

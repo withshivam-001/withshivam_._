@@ -118,7 +118,7 @@ export function HomeServices() {
           <figcaption className="home-service-caption">
             <span aria-hidden="true">0{selected + 1} / 05</span>
             <Link
-              href={`/services/${service.slug}`}
+              href={service.slug === "website-optimization" ? "/services#care" : `/services/${service.slug}`}
               aria-label={`Service details for ${service.title}`}
             >
               Service details <ArrowUpRight size={16} aria-hidden="true" />
@@ -129,3 +129,4 @@ export function HomeServices() {
     </section>
   );
 }
+

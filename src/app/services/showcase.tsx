@@ -1,0 +1,14 @@
+"use client";
+import {useEffect,useState} from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {offers} from "@/data/offers";
+
+export function Showcase(){
+ const [active,setActive]=useState(0);
+ useEffect(()=>{let frame=0;function measure(){frame=0;let index=0;offers.forEach((o,i)=>{const el=document.getElementById(o.id);if(el && el.getBoundingClientRect().top<=window.innerHeight*.45)index=i});setActive(index)}function onScroll(){if(!frame)frame=requestAnimationFrame(measure)}measure();window.addEventListener("scroll",onScroll,{passive:true});window.addEventListener("resize",onScroll);return()=>{window.removeEventListener("scroll",onScroll);window.removeEventListener("resize",onScroll);cancelAnimationFrame(frame)}},[]);
+ return <div className="offer-spread"><figure className="offer-preview">{offers.map((o,i)=><Image key={o.id} src={'/images/projects/'+o.image+'.webp'} fill sizes="42vw" alt={active===i?o.title+" project preview":""} data-active={i===active}/>)}
+ <div className="offer-rail" aria-hidden>{offers.map((o,i)=><i key={o.id} data-current={i<=active}/>)}</div><figcaption>0{active+1} / 05　·　{offers[active].image.replaceAll('-',' ')}</figcaption></figure><div>{offers.map((o,i)=><section id={o.id} className="offer-panel" key={o.id}><small>0{i+1} / 05</small><h2>{o.title}</h2><p>{o.lead}</p><Image className="offer-mobile" src={'/images/projects/'+o.image+'.webp'} width={800} height={560} alt={o.title+' project preview'}/><dl className="offer-facts"><div><dt>Timing</dt><dd>{o.timing}</dd></div><div><dt>Built on</dt><dd>{o.stack}</dd></div></dl><ul>{o.items.map(s=><li key={s}>{s}</li>)}</ul><Link className="offer-action" href={'/contact?service='+o.id}>Ask about {o.title.toLowerCase()} <b aria-hidden>↗</b></Link></section>)}</div></div>
+}
+const tools=[["Figma","Marketing sites","Page layouts and interactive prototypes"],["Next.js","Marketing sites","Responsive sites with searchable content"],["React","Stores","Product browsing and shopping interfaces"],["Node.js","Stores","Checkout and order integrations"],["TypeScript","Custom apps","Maintainable application code"],["PostgreSQL","Custom apps","Structured data for web applications"]];
+export function Platforms(){const [filter,set]=useState("All");return <section className="offer-block"><small>TOOLKIT</small><h2>Platforms and tools</h2><div className="offer-filters">{["All","Marketing sites","Stores","Custom apps"].map(x=><button key={x} aria-pressed={filter===x} onClick={()=>set(x)}>{x}</button>)}</div><div className="offer-tiles">{tools.filter(x=>filter==="All"||x[1]===filter).map(([name,group,detail])=><article key={name}><small>{group}</small><h3>{name}</h3><p>{detail}</p></article>)}</div></section>}

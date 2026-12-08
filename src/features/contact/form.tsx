@@ -1,119 +1,28 @@
 "use client";
-
-import { ArrowUpRight } from "lucide-react";
-import { useRef, useState, type FormEvent } from "react";
-import { services } from "@/data/services";
-import { emptyFields, type Field, type FieldErrors, type ContactInput, validateContact } from "./fields";
-
-type Response = { message: string; errors?: FieldErrors };
-
-export function ContactForm({ initialService }: { initialService: string }) {
-  const [values, setValues] = useState({ ...emptyFields, service: initialService });
-  const [errors, setErrors] = useState<FieldErrors>({});
-  const [pending, setPending] = useState(false);
-  const [notice, setNotice] = useState<{ success: boolean; message: string }>();
-  const form = useRef<HTMLFormElement>(null);
-  const previous = useRef<{ payload: string; id: string }>(null);
-  const inFlight = useRef(false);
-
-  function update(field: Field, value: string) {
-    setValues((current) => ({ ...current, [field]: value }));
-    setErrors((current) => ({ ...current, [field]: undefined }));
-    setNotice(undefined);
-  }
-
-  function showErrors(next: FieldErrors) {
-    setErrors(next);
-    const first = Object.keys(next)[0];
-    if (first) {
-      const control = form.current?.elements.namedItem(first);
-      if (control instanceof HTMLElement) control.focus();
-    }
-  }
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (inFlight.current) return;
-
-    const trap = new FormData(event.currentTarget).get("website");
-    const data = {
-      name: values.name.trim(),
-      email: values.email.trim(),
-      service: values.service,
-      message: values.message.trim(),
-      website: String(trap ?? ""),
-    };
-    const payload = JSON.stringify(data);
-    if (previous.current?.payload !== payload) previous.current = { payload, id: crypto.randomUUID() };
-    const input: ContactInput = { ...data, id: previous.current.id };
-
-    setNotice(undefined);
-    const validation = validateContact(input);
-    if (Object.keys(validation).length) {
-      showErrors(validation);
-      return;
-    }
-
-    inFlight.current = true;
-    setPending(true);
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(input),
-      });
-      const result: Response = await response.json();
-      if (response.ok) {
-        setValues({ ...emptyFields, service: initialService });
-        setErrors({});
-        previous.current = null;
-      }
-      setNotice({ success: response.ok, message: result.message });
-      if (result.errors) showErrors(result.errors);
-    } catch {
-      setNotice({ success: false, message: "The connection failed. Try again or email me directly." });
-    } finally {
-      setPending(false);
-      inFlight.current = false;
-    }
-  }
-
-  function fieldError(field: Field) {
-    return <span className="field-error" id={field + "-error"} aria-live="polite">{errors[field]}</span>;
-  }
-
-  return (
-    <form className="contact-form" onSubmit={submit} noValidate ref={form} aria-busy={pending}>
-      <div className="contact-inline">
-        <div className="field">
-          <label htmlFor="name">Your name</label>
-          <input autoComplete="name" id="name" name="name" value={values.name} required maxLength={100} readOnly={pending} onChange={(event) => update("name", event.target.value)} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "name-error" : undefined} />
-          {fieldError("name")}
-        </div>
-        <div className="field">
-          <label htmlFor="email">Email address</label>
-          <input autoComplete="email" id="email" type="email" name="email" value={values.email} required maxLength={254} readOnly={pending} onChange={(event) => update("email", event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined} />
-          {fieldError("email")}
-        </div>
-      </div>
-      <div className="field">
-        <label htmlFor="service">What do you need? <span>(optional)</span></label>
-        <select id="service" name="service" value={values.service} disabled={pending} onChange={(event) => update("service", event.target.value)} aria-invalid={Boolean(errors.service)} aria-describedby={errors.service ? "service-error" : undefined}>
-          <option value="">Select a service</option>
-          {services.map(({ slug, title }) => <option key={slug} value={slug}>{title}</option>)}
-        </select>
-        {fieldError("service")}
-      </div>
-      <div className="field">
-        <label htmlFor="message">Tell me about your project</label>
-        <textarea id="message" name="message" rows={6} value={values.message} required maxLength={3000} readOnly={pending} onChange={(event) => update("message", event.target.value)} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "message-error" : "message-hint"} />
-        <span className="field-hint" id="message-hint">Include a short overview, useful links, and any timing you have in mind.</span>
-        {fieldError("message")}
-      </div>
-      <div className="contact-trap" aria-hidden="true"><label htmlFor="website">Leave this field empty</label><input id="website" name="website" tabIndex={-1} autoComplete="off" /></div>
-      <div className="actions"><button type="submit" className="button button-dark" disabled={pending}>{pending ? "Sending…" : "Send message"} <ArrowUpRight size={17} aria-hidden="true" /></button></div>
-      <p className="form-status" role="status" data-success={notice?.success}>{notice?.message}</p>
-    </form>
-  );
+import {useRef,useState,type FormEvent} from "react";
+import {offers} from "@/data/offers";
+import {profile} from "@/data/profile";
+const stages=["Services","Scope","Your details","Review"];
+const groups=[
+ ["Project type","Landing page","Business website","Web application","Online store","Not sure yet"],
+ ["Budget (USD)","$350–800","$800–1,500","$1,500–3,000","Over $3,000","Let’s discuss"],
+ ["Ideal launch","As soon as possible","1–3 months","3–6 months","Just planning"]
+];
+export function ContactForm({initialService,mode}:{initialService:string;mode:"email"|"outbox"|"disabled"}){
+ const [step,setStep]=useState(0),[selected,select]=useState<string[]>(initialService?[initialService]:[]),[scope,setScope]=useState(["","",""]),[person,setPerson]=useState({name:"",email:"",location:"",url:"",brief:""}),[notice,say]=useState(""),[pending,busy]=useState(false),[sent,done]=useState(false);
+ const trap=useRef<HTMLInputElement>(null),heading=useRef<HTMLHeadingElement>(null),lock=useRef(false),previous=useRef({key:"",id:""});
+ const services=offers.filter(x=>selected.includes(x.id)),serviceNames=services.map(x=>x.title).join(", ")||"Advice on where to start";
+ const sections=[["Services",serviceNames],["Project scope",groups.map(([label],i)=>label+": "+(scope[i]||"To discuss")).join("\n")],["Contact details",[person.name,person.email,person.location,person.url,person.brief].filter(Boolean).join("\n")]];
+ const message=sections.map(([title,value])=>title+"\n"+value).join("\n\n");
+ const draft="mailto:"+profile.email+"?subject="+encodeURIComponent("Project enquiry · "+serviceNames)+"&body="+encodeURIComponent(message);
+ function go(n:number){setStep(n);say("");requestAnimationFrame(()=>heading.current?.focus())}
+ async function submit(e:FormEvent){e.preventDefault();if(lock.current)return;if(step<3){go(step+1);return}if(mode==="disabled"){window.location.assign(draft);return}
+ lock.current=true;busy(true);say("");try{const key=JSON.stringify([person.name,person.email,message]);if(previous.current.key!==key){const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,"0")).join("").replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,"$1-$2-$3-$4-$5");previous.current={key,id}}const r=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:person.name.trim(),email:person.email.trim(),service:services[0]?.slug||"",message,website:trap.current?.value||"",id:previous.current.id})});const result=await r.json();say(result.message);if(r.ok)done(true)}catch{say("The connection failed. Try again or open the email draft below.")}finally{lock.current=false;busy(false)}}
+ if(sent)return <section className="brief-card" role="status"><small>ENQUIRY COMPLETE</small><h2>{mode==="outbox"?"Test enquiry saved.":"Thank you for getting in touch."}</h2><p>{notice}</p></section>;
+ return <form className="brief-card" onSubmit={submit} aria-busy={pending}><div className="brief-progress" aria-hidden>{stages.map((s,i)=><span key={s} data-done={i<=step}/>)}</div><small>STEP 0{step+1} / 04　·　{stages[step]}</small><div key={step} className="brief-stage"><h2 ref={heading} tabIndex={-1}>{["What can I help with?","Tell me about the scope.","Where can I reach you?","Review your enquiry."][step]}</h2>
+ {step===0&&<><p>Choose all the services you need, or continue if you’d like some guidance.</p><div className="brief-options">{offers.map(o=><button key={o.id} type="button" aria-pressed={selected.includes(o.id)} onClick={()=>select(s=>s.includes(o.id)?s.filter(x=>x!==o.id):[...s,o.id])}>{selected.includes(o.id)?"✓ ":"+ "}{o.title}</button>)}</div></>}
+ {step===1&&groups.map(([label,...options],i)=><fieldset key={label}><legend>{label}</legend><div className="brief-options">{options.map(o=><button key={o} type="button" aria-pressed={scope[i]===o} onClick={()=>setScope(s=>s.map((x,j)=>i===j?o:x))}>{o}</button>)}</div></fieldset>)}
+ {step===2&&<>{([["name","Your name","name",100],["email","Email address","email",254],["location","Location (optional)","country-name",100],["url","Current website (optional)","url",200]] as const).map(([key,label,ac,max])=><div className="field" key={key}><label htmlFor={'brief-'+key}>{label}</label><input id={'brief-'+key} value={person[key]} autoComplete={ac} type={key==="email"?"email":"text"} required={key==="name"||key==="email"} pattern={key==="name"?".*\\S.*\\S.*":key==="email"?"[^\\s@]+@[^\\s@]+\\.[^\\s@]+":undefined} maxLength={max} onChange={e=>setPerson({...person,[key]:e.target.value})}/></div>)}<div className="field"><label htmlFor="brief-message">Anything else I should know? (optional)</label><textarea id="brief-message" rows={4} maxLength={1600} value={person.brief} onChange={e=>setPerson({...person,brief:e.target.value})}/></div></>}
+ {step===3&&<>{sections.map(([title,value],i)=><div className="brief-review" key={title}><button type="button" disabled={pending} onClick={()=>go(i)} aria-label={'Edit '+title}>Edit</button><strong>{title}</strong><p>{value}</p></div>)}{mode==="disabled"&&<p>Your enquiry will open as an addressed email draft. Press Send in your email app to deliver it to Shivam.</p>}</>}</div>
+ <div className="contact-trap" aria-hidden><label>Leave empty<input ref={trap} name="website" tabIndex={-1} autoComplete="off"/></label></div><div className="brief-controls">{step>0&&<button type="button" className="brief-back" disabled={pending} onClick={()=>go(step-1)}>← Back</button>}<button className="offer-action" disabled={pending} type="submit">{step<3?"Continue":pending?"Sending…":mode==="disabled"?"Open email draft":mode==="outbox"?"Save test enquiry":"Send enquiry"} <b aria-hidden>↗</b></button></div><p role="status">{notice}</p>{notice&&<a href={draft}>Open this enquiry in your email app</a>}</form>
 }
