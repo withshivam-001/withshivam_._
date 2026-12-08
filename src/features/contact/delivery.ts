@@ -1,0 +1,45 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { profile } from "@/data/profile";
+import { services } from "@/data/services";
+import type { ContactInput } from "./fields";
+
+export function contactMode() {
+  if (process.env.RESEND_API_KEY && process.env.CONTACT_FROM) return "email";
+  if (process.env.NODE_ENV === "development" && process.env.CONTACT_DEV_OUTBOX === "1") return "outbox";
+  return "disabled";
+}
+
+export async function deliverContact(input: ContactInput, mode: "email" | "outbox") {
+  const service = services.find(({ slug }) => slug === input.service)?.title ?? "General inquiry";
+  const text = "From: " + input.name + " <" + input.email + ">\nService: " + service + "\n\n" + input.message;
+
+  if (mode === "outbox") {
+    const directory = join(process.cwd(), ".contact-outbox");
+    await mkdir(directory, { recursive: true });
+    try {
+      await writeFile(join(directory, input.id + ".txt"), text, { flag: "wx" });
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+    }
+    return;
+  }
+
+  const result = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer " + process.env.RESEND_API_KEY,
+      "Content-Type": "application/json",
+      "Idempotency-Key": "portfolio/" + input.id,
+    },
+    body: JSON.stringify({
+      from: process.env.CONTACT_FROM,
+      to: [process.env.CONTACT_TO || profile.email],
+      reply_to: input.email,
+      subject: "Portfolio inquiry · " + service,
+      text,
+    }),
+    signal: AbortSignal.timeout(8500),
+  });
+  if (!result.ok) throw new Error("Email provider rejected the request", { cause: result.status });
+}

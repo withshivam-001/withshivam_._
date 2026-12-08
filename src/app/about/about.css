@@ -1,0 +1,413 @@
+
+.about-page {
+  max-width: 83rem;
+  padding-block: clamp(2.8rem, 6vw, 6rem) var(--section-space);
+}
+
+.about-page section {
+  margin-top: var(--section-space);
+}
+
+.about-page h1,
+.about-page h2,
+.about-principles h3 {
+  font-family: var(--body);
+  font-weight: 800;
+  letter-spacing: -.068em;
+  line-height: 1.03;
+}
+
+.about-page h1 {
+  max-width: 15ch;
+  font-size: clamp(2.9rem, 6.8vw, 6.4rem);
+}
+
+.about-page h2 {
+  font-size: clamp(2.1rem, 4.7vw, 4.7rem);
+  text-wrap: balance;
+}
+
+.about-intro,
+.about-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(1rem, 6vw, 7rem);
+  align-items: end;
+}
+
+.about-intro p,
+.about-story p {
+  max-width: 45ch;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  color: var(--muted);
+}
+
+.about-intro .button,
+.about-story p + p {
+  margin-top: 1rem;
+}
+
+/* =========================================
+   PROFILE IMAGE SCROLL ANIMATION
+========================================= */
+
+.about-stage {
+  position: relative;
+  display: block;
+  margin-top: clamp(1.75rem, 4vw, 3.75rem);
+  border-block: 1px solid var(--rule);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Profile information */
+.about-stage figcaption {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: 1.75rem;
+
+  display: grid;
+  gap: .35rem;
+
+  max-width: 26%;
+  will-change: opacity, transform;
+}
+
+.about-stage figcaption strong {
+  font-size: 1.4rem;
+}
+
+.about-stage figcaption span {
+  color: var(--muted);
+}
+
+.about-stage figcaption .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+/* Image container */
+.about-frame {
+  position: relative;
+  z-index: 2;
+  width: 65%;
+  height: clamp(20rem, 37vw, 33rem);
+  margin-left: auto;
+  overflow: hidden;
+
+  background: var(--surface, #f5f2eb);
+
+  border-radius: 24px;
+
+  will-change: width, border-radius;
+}
+
+.about-frame img {
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: center 35%;
+} 
+/* Scroll-driven animation */
+@media (min-width: 56.25rem) and (prefers-reduced-motion: no-preference) {
+
+  @supports (animation-timeline: view()) {
+
+    .about-stage {
+      view-timeline-name: --about-stage;
+      view-timeline-axis: block;
+    }
+
+    /* Image expands */
+    .about-frame {
+      animation: about-expand linear both;
+      animation-timeline: --about-stage;
+      animation-range: entry 0% cover 55%;
+    }
+
+    /* Portrait scales smoothly */
+    .about-frame img {
+      animation: about-portrait-scale linear both;
+      animation-timeline: --about-stage;
+      animation-range: entry 0% cover 55%;
+    }
+
+    /* Profile text fades out */
+    .about-stage figcaption {
+      animation: about-text-fade linear both;
+      animation-timeline: --about-stage;
+      animation-range: entry 0% cover 45%;
+    }
+
+    @keyframes about-expand {
+      from {
+        width: 65%;
+      }
+
+      to {
+        width: 100%;
+      }
+    }
+
+    @keyframes about-portrait-scale {
+      from {
+        transform: scale(.88);
+      }
+
+      to {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes about-text-fade {
+      0% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      60% {
+        opacity: .3;
+        transform: translateX(-20px);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateX(-45px);
+      }
+    }
+  }
+}
+
+/* =========================================
+   ABOUT STORY
+========================================= */
+
+.about-story {
+  align-items: start;
+}
+
+.about-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-top: 2.25rem;
+  padding-block: 1.1rem;
+  border-block: 1px solid var(--rule);
+}
+
+.about-tools h3,
+.about-principle-label {
+  font: 650 .75rem/1.4 var(--mono);
+}
+
+.about-tools p {
+  margin-top: .3rem;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.about-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.25rem;
+  margin-bottom: clamp(1.4rem, 3vw, 2.6rem);
+}
+
+.about-section-heading > p {
+  max-width: 31ch;
+  color: var(--muted);
+}
+
+/* =========================================
+   PRINCIPLES
+========================================= */
+
+.about-principles ol {
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.about-principles li {
+  display: grid;
+  grid-template-columns: minmax(6rem, .48fr) minmax(0, 1.55fr) minmax(0, .85fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  align-items: start;
+
+  padding-block: clamp(1.8rem, 4.7vw, 4.8rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.about-principle-label {
+  display: grid;
+  gap: .6rem;
+  color: var(--accent-dark);
+}
+
+.about-principle-label span {
+  color: var(--muted);
+}
+
+.about-principles h3 {
+  font-size: clamp(1.7rem, 3.35vw, 3.25rem);
+}
+
+.about-principles li > p:last-child,
+.about-gallery figcaption p {
+  color: var(--muted);
+}
+
+/* =========================================
+   PROJECT GALLERY
+========================================= */
+
+.about-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.85rem, 2vw, 1.75rem);
+}
+
+.about-gallery figure > div {
+  position: relative;
+  aspect-ratio: 1.2;
+  border-radius: var(--media-radius);
+  overflow: hidden;
+}
+
+.about-gallery img,
+.about-contact img {
+  object-fit: cover;
+}
+
+.about-gallery img {
+  transition: transform .55s var(--ease);
+}
+
+.about-gallery figure:hover img {
+  transform: scale(1.045);
+}
+
+.about-gallery figcaption {
+  padding-block: .85rem;
+}
+
+/* =========================================
+   CONTACT SECTION
+========================================= */
+
+.about-contact {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: .8rem;
+}
+
+.about-contact > div,
+.about-contact figure {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--media-radius);
+}
+
+.about-contact > div {
+  padding: clamp(1.6rem, 4vw, 4.5rem);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.about-contact h2 {
+  max-width: 11ch;
+  margin-bottom: 2rem;
+}
+
+.about-contact em {
+  font-style: normal;
+  color: #ff9779;
+}
+
+.about-contact .status {
+  display: flex;
+  margin-top: 1rem;
+}
+
+main:has(.about-contact) + .site-footer .footer-main {
+  display: none;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 47.5rem) {
+
+  .about-intro,
+  .about-story,
+  .about-gallery,
+  .about-contact,
+  .about-principles li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-stage {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .about-stage figcaption {
+    position: static;
+    padding-bottom: .75rem;
+    max-width: none;
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .about-frame {
+    width: 100%;
+    height: clamp(20rem, 75vw, 30rem);
+    margin-left: 0;
+    animation: none;
+  }
+
+  .about-frame img {
+    object-fit: cover;
+    transform: none;
+    animation: none;
+  }
+
+  .about-principle-label {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .about-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .about-contact figure {
+    aspect-ratio: 1.6;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-frame,
+  .about-frame img,
+  .about-stage figcaption {
+    animation: none !important;
+    transform: none;
+    opacity: 1;
+  }
+
+  .about-frame {
+    width: 100%;
+  }
+}
