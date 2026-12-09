@@ -7,7 +7,6 @@ export const profile = {
   about: "I work across interface design, frontend development, and APIs. I prototype in Figma and build with TypeScript, React, and Node.js.",
   email: "contact@withshivam.online",
   portrait: "/images/profile/shivam.webp",
-  heroPortrait: "/images/profile/hero-portrait.webp",
   resume: "/documents/shivam-vishwakarma-resume.pdf",
   social: [
     { label: "GitHub", href: "https://github.com/withshivam-001" },

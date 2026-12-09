@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -16,12 +16,12 @@ export function Journal({ articles }: { articles: ArticleSummary[] }) {
 
   return (
     <>
-      <div className="journal-toolbar">
-        <div className="field search-field"><label htmlFor="journal-search">Search posts</label><div><Search size={17} aria-hidden="true" /><input type="search" id="journal-search" value={search} onChange={(event) => { setSearch(event.target.value); setLimit(9); }} placeholder="Search posts" /></div></div>
-        <div className="field"><label htmlFor="journal-category">Topic</label><select id="journal-category" value={category} onChange={(event) => { setCategory(event.target.value); setLimit(9); }}><option value="">All topics</option>{categories.map((item) => <option key={item}>{item}</option>)}</select></div>
+      <div className="journal-tools" role="search" aria-label="Journal articles">
+        <div className="journal-query"><Search size={19} aria-hidden/><input aria-label="Search articles" type="search" value={search} onChange={e=>{setSearch(e.target.value);setLimit(9)}} placeholder="Search the journal…" /></div>
+        <label className="journal-topic"><SlidersHorizontal size={16} aria-hidden/><select aria-label="Filter by topic" value={category} onChange={e=>{setCategory(e.target.value);setLimit(9)}}><option value="">All topics</option>{categories.map(item=><option key={item}>{item}</option>)}</select><ChevronDown size={15} aria-hidden/></label>
       </div>
-      <p className="eyebrow journal-count" role="status">{filtered.length} {filtered.length === 1 ? "article" : "articles"}</p>
-      {filtered.length ? <div className="journal-grid">{filtered.slice(0, limit).map((item) => <JournalCard key={item.slug} article={item} />)}</div> : <p className="empty-state">No articles match your filters.</p>}
+      <div className="journal-summary"><p className="eyebrow" role="status">{filtered.length} {filtered.length === 1 ? "article" : "articles"}</p>{(search||category)&&<button type="button" onClick={()=>{setSearch("");setCategory("");setLimit(9)}}><X size={14} aria-hidden/>Reset filters</button>}</div>
+      {filtered.length ? <div key={category} className="journal-grid journal-results">{filtered.slice(0, limit).map((item) => <JournalCard key={item.slug} article={item} />)}</div> : <p className="empty-state">No matching articles. Try another keyword or reset the filters.</p>}
       {filtered.length > limit && <div className="actions"><button type="button" className="button button-outline" onClick={() => setLimit(limit + 9)}>Load more articles</button></div>}
     </>
   );

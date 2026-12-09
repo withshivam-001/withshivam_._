@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import heroPortrait from "../../../public/images/profile/hero-portrait.webp";
 import Link from "next/link";
 import { Faq } from "@/components/motion/faq";
 import { HomeServices } from "@/components/sections/home-services";
@@ -41,7 +42,7 @@ export function HomeSections({ status }: { status: ReturnType<typeof availabilit
 
       <section className="home-about" id="about" aria-labelledby="about-home-heading">
         <figure className="about-photo" data-reveal>
-          <Image src={profile.heroPortrait} alt="Illustrated portrait of Shivam" fill sizes="(max-width: 760px) 80vw, (max-width: 1350px) 38vw, 500px" />
+          <Image src="/images/profile/NewProfilePic.png" alt="Portrait of Shivam" fill sizes="(max-width: 760px) 80vw, (max-width: 1350px) 38vw, 500px" />
         </figure>
         <div data-reveal>
           <h2 className="home-editorial-title" id="about-home-heading">I’m {profile.displayName}. <em>I make websites that feel easy to use.</em></h2>
@@ -75,7 +76,7 @@ export function HomeSections({ status }: { status: ReturnType<typeof availabilit
         <div data-reveal>
           <h2 className="home-editorial-title" id="faq-heading">Questions, answered</h2>
           <div className="home-faq-note">
-            <Image src={profile.heroPortrait} alt="" width={56} height={56} />
+            <Image src={heroPortrait} alt="" width={56} height={56} />
             <div><p>Have another question about your project?</p><Link href="/contact">Write to me <ArrowUpRight size={14} aria-hidden="true" /></Link></div>
           </div>
         </div>
@@ -91,7 +92,7 @@ export function HomeSections({ status }: { status: ReturnType<typeof availabilit
           </div>
         </div>
         <figure className="home-contact-portrait" data-reveal>
-          <Image src={profile.heroPortrait} alt="Illustrated portrait of Shivam" fill sizes="(max-width: 760px) 93vw, (max-width: 1350px) 44vw, 600px" />
+          <Image src={heroPortrait} alt="Portrait of Shivam" fill sizes="(max-width: 760px) 93vw, (max-width: 1350px) 44vw, 600px" />
         </figure>
       </section>
     </div>

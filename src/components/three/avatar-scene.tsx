@@ -1,15 +1,30 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useGLTF } from "@react-three/drei";
+import { useTexture } from "@react-three/drei";
 import { Suspense, useEffect, useRef, type RefObject } from "react";
-import { MathUtils, type Group } from "three";
+import { MathUtils, SRGBColorSpace, type Group, type PlaneGeometry } from "three";
+import heroPortrait from "../../../public/images/profile/hero-portrait.webp";
 
 type Pointer = { x: number; y: number };
-const model = "/models/shivam-relief.glb";
+const longest = Math.max(heroPortrait.width, heroPortrait.height);
+
+function shapeRelief(geometry: PlaneGeometry) {
+  const positions = geometry.attributes.position;
+  const uv = geometry.attributes.uv;
+  for (let i = 0; i < positions.count; i++) {
+    const x = uv.getX(i) * 2 - 1, y = uv.getY(i) * 2 - 1;
+    const z = .14 * Math.exp(-((x / .33) ** 2 + ((y - .41) / .36) ** 2))
+      + .085 * Math.exp(-((x / .71) ** 2 + ((y + .48) / .48) ** 2));
+    const scale = 1 - z / 3.48;
+    positions.setXYZ(i, x * scale * heroPortrait.width / longest, y * scale * heroPortrait.height / longest, z);
+  }
+  positions.needsUpdate = true;
+  geometry.computeBoundingSphere();
+}
 
 function Relief({ pointer, onReady }: { pointer: RefObject<Pointer>; onReady: () => void }) {
-  const { scene } = useGLTF(model);
+  const texture = useTexture(heroPortrait.src);
   const ref = useRef<Group>(null);
   const ready = useRef(false);
 
@@ -26,7 +41,10 @@ function Relief({ pointer, onReady }: { pointer: RefObject<Pointer>; onReady: ()
     }
   });
 
-  return <group ref={ref}><primitive object={scene} /></group>;
+  return <group ref={ref}><mesh>
+    <planeGeometry args={[2, 2, 48, 48]} onUpdate={shapeRelief} />
+    <meshBasicMaterial map={texture} map-colorSpace={SRGBColorSpace} transparent toneMapped={false} />
+  </mesh></group>;
 }
 
 export default function AvatarScene({ visible, pointer, onReady, onUnavailable }: {

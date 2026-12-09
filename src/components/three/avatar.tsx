@@ -2,9 +2,10 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import heroPortrait from "../../../public/images/profile/hero-portrait.webp";
 import { Box } from "lucide-react";
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { profile } from "@/data/profile";
+
 
 const AvatarScene = dynamic(() => import("./avatar-scene"), { ssr: false });
 
@@ -89,7 +90,7 @@ export function Avatar() {
       <div className="avatar-stage" ref={stage} data-model-ready={show3D && loaded}>
         <div className="portrait-grid" aria-hidden="true" />
         <div className="avatar-art">
-          <Image src={profile.heroPortrait} alt="Illustrated portrait of Shivam" fill sizes="(max-width: 640px) 122vw, (max-width: 896px) 624px, (max-width: 1450px) 72vw, 1056px" loading="eager" fetchPriority="high" />
+          <Image src={heroPortrait} alt="Portrait of Shivam" fill sizes="(max-width: 640px) 122vw, (max-width: 896px) 624px, (max-width: 1450px) 72vw, 1056px" loading="eager" fetchPriority="high" />
           {show3D && <AvatarBoundary onError={onUnavailable}><AvatarScene visible={visible} pointer={pointer} onReady={onReady} onUnavailable={onUnavailable} /></AvatarBoundary>}
         </div>
       </div>
