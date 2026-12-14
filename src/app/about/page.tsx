@@ -1,92 +1,34 @@
-
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatedWords } from "@/components/motion/title";
 import { ResumeDownload } from "@/components/sections/portfolio";
 import { availability, profile } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { getPortfolio } from "@/lib/portfolio-content";
+
 import { skills } from "@/data/services";
 import { pageMetadata } from "@/lib/metadata";
 import "./about.css";
 
-const PROFILE_IMAGE = "/images/profile/profilepic.webp";
-
-export const metadata = pageMetadata(
-  "About",
-  profile.about,
-  "/about",
-  PROFILE_IMAGE,
-);
-
-const principles = [
-  {
-    label: "Clarity",
-    title: "Give every screen a clear next step.",
-    detail:
-      "I start with the task someone came to do, then shape the content and navigation around it.",
-  },
-  {
-    label: "Accessibility",
-    title: "Make room for different ways of using the web.",
-    detail:
-      "I check keyboard paths, focus states, contrast, and touch targets as the interface takes shape.",
-  },
-  {
-    label: "Craft",
-    title: "Work through the states between the screens.",
-    detail:
-      "Loading, empty results, and errors deserve the same attention as the first impression.",
-  },
-  {
-    label: "Performance",
-    title: "Keep the experience quick on everyday devices.",
-    detail:
-      "I check image sizes, page weight, and responsiveness before handing over a build.",
-  },
-];
-
-const gallery = [
-  {
-    image: "/images/process/discover.webp",
-    alt: "Two people reviewing interface sketches at a table",
-    caption: "Sketch the flow",
-    description: "Start with the decisions a visitor needs to make.",
-  },
-  {
-    image: "/images/projects/fieldnotes.webp",
-    alt: "The Fieldnotes interface on a desktop monitor",
-    caption: "Prototype the interface",
-    description:
-      "Explore how the content, layout, and interactions fit together.",
-  },
-  {
-    image: "/images/process/launch.webp",
-    alt: "A website displayed on a laptop and a phone",
-    caption: "Check the real experience",
-    description:
-      "Walk through the same task on a phone and a larger screen.",
-  },
-];
-
-export default function AboutPage() {
+export async function generateMetadata() {
+  const { aboutPage } = await getPortfolio();
+  return pageMetadata("About", aboutPage.intro, "/about", aboutPage.portrait);
+}
+export default async function AboutPage() {
+  const { projects, site, aboutPage: a } = await getPortfolio();
+  const { principles, gallery } = a;
   const status = availability();
 
   return (
     <article className="shell about-page">
-
       {/* About Introduction */}
       <header className="about-intro">
         <h1>
-          <AnimatedWords text="I design interfaces and build the apps behind them." />
+          <AnimatedWords text={a.heading} />
         </h1>
 
         <div>
-          <p>
-            I’m {profile.displayName}, a full-stack developer and UI/UX
-            designer. I work from the first Figma prototype through the details
-            of a working release.
-          </p>
+          <p>{a.intro}</p>
 
           <Link href="/contact" className="button button-dark">
             Start a project
@@ -100,7 +42,7 @@ export default function AboutPage() {
         <figcaption>
           <strong>{profile.displayName}</strong>
 
-          <span>{profile.role}</span>
+          <span>{site.role}</span>
 
           <Link className="text-link" href="/works">
             {projects.length} selected projects
@@ -110,7 +52,8 @@ export default function AboutPage() {
 
         <div className="about-frame">
           <Image
-            src={PROFILE_IMAGE}
+            unoptimized
+            src={a.portrait}
             alt={`Portrait of ${profile.displayName}`}
             fill
             preload
@@ -122,17 +65,13 @@ export default function AboutPage() {
       {/* About Story */}
       <section className="about-story" aria-labelledby="about-story-title">
         <h2 id="about-story-title" data-reveal>
-          From prototype to production
+          {a.storyTitle}
         </h2>
 
         <div data-reveal>
-          <p>{profile.about}</p>
+          <p>{site.about}</p>
 
-          <p>
-            I like being involved on both sides of a project. A design decision
-            about a form, a filter, or a loading state often changes how the
-            data and code need to work.
-          </p>
+          <p>{a.story}</p>
 
           <div className="actions">
             <Link className="text-link" href="/resume">
@@ -161,17 +100,15 @@ export default function AboutPage() {
         aria-labelledby="about-principles-title"
       >
         <div className="about-section-heading" data-reveal>
-          <h2 id="about-principles-title">What guides my work</h2>
-          <p>Four checks I return to before a project goes live.</p>
+          <h2 id="about-principles-title">{a.principlesTitle}</h2>
+          <p>{a.principlesIntro}</p>
         </div>
 
         <ol>
           {principles.map(({ label, title, detail }, index) => (
-            <li key={label} data-about-principle>
+            <li key={index} data-about-principle>
               <p className="about-principle-label">
-                <span aria-hidden="true">
-                  0{index + 1} / 04
-                </span>
+                <span aria-hidden="true">0{index + 1} / 04</span>
                 {label}
               </p>
 
@@ -196,7 +133,7 @@ export default function AboutPage() {
       {/* Project Gallery */}
       <section aria-labelledby="about-gallery-title">
         <div className="about-section-heading" data-reveal>
-          <h2 id="about-gallery-title">Inside the process</h2>
+          <h2 id="about-gallery-title">{a.galleryTitle}</h2>
 
           <Link className="text-link" href="/works">
             Explore my work
@@ -204,41 +141,34 @@ export default function AboutPage() {
           </Link>
         </div>
 
-        <div className="about-gallery">
-          {gallery.map(
-            ({ image, alt, caption, description }, i) => (
-              <figure
-                key={image}
-                data-reveal
-                data-reveal-delay={i * 0.07}
-              >
-                <div>
-                  <Image
-                    src={image}
-                    alt={alt}
-                    fill
-                    sizes="(max-width: 760px) 93vw, 31vw"
-                  />
-                </div>
+        <div className="about-gallery" data-layout={a.layout}>
+          {gallery.map(({ image, alt, caption, description }, i) => (
+            <figure key={i} data-reveal data-reveal-delay={i * 0.07}>
+              <div>
+                <Image
+                  unoptimized
+                  src={image}
+                  alt={alt}
+                  fill
+                  sizes="(max-width: 760px) 93vw, 31vw"
+                />
+              </div>
 
-                <figcaption>
-                  <strong>{caption}</strong>
-                  <p>{description}</p>
-                </figcaption>
-              </figure>
-            ),
-          )}
+              <figcaption>
+                <strong>{caption}</strong>
+                <p>{description}</p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
       {/* Contact Section */}
-      <section
-        className="about-contact"
-        aria-labelledby="about-contact-title"
-      >
+      <section className="about-contact" aria-labelledby="about-contact-title">
         <div data-reveal>
           <h2 id="about-contact-title">
-            What would you like to <em>build?</em>
+            {a.contactTitle.split(" ").slice(0, -1).join(" ")}{" "}
+            <em>{a.contactTitle.split(" ").at(-1)}</em>
           </h2>
 
           <Link className="button button-light" href="/contact">
@@ -253,14 +183,14 @@ export default function AboutPage() {
 
         <figure data-image-reveal>
           <Image
-            src="/images/process/launch.webp"
-            alt="Reviewing a responsive website before launch"
+            unoptimized
+            src={a.contactImage}
+            alt=""
             fill
             sizes="(max-width: 760px) 93vw, 43vw"
           />
         </figure>
       </section>
-
     </article>
   );
 }

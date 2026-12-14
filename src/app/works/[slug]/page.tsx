@@ -1,59 +1,155 @@
-import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PageHeading } from "@/components/motion/title";
-import { ProjectCover, Tags } from "@/components/work/project-showcase";
-import { allProjects } from "@/data/demo-projects";
-import { pageMetadata } from "@/lib/metadata";
-
+import { getPortfolio } from "@/lib/portfolio-content";
+import { pageMetadata, siteUrl } from "@/lib/metadata";
+import "../works.css";
 type Context = { params: Promise<{ slug: string }> };
-
-export const dynamicParams = false;
-export function generateStaticParams() { return allProjects.map(({ slug }) => ({ slug })); }
-
-export async function generateMetadata({ params }: Context): Promise<Metadata> {
+export async function generateMetadata({ params }: Context) {
   const { slug } = await params;
-  const project = allProjects.find((item) => item.slug === slug);
-  if (!project) notFound();
-  return pageMetadata(project.title, project.description, "/works/" + slug, project.cover);
+  const { projects } = await getPortfolio();
+  const p = projects.find((item) => item.slug === slug);
+  if (!p) notFound();
+  return pageMetadata(
+    p.title + " — " + p.category,
+    p.description,
+    "/works/" + slug,
+    p.cover,
+  );
 }
-
+function Picture({
+  src,
+  alt,
+  priority = false,
+}: {
+  src: string;
+  alt: string;
+  priority?: boolean;
+}) {
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      width={1600}
+      height={1000}
+      sizes="(max-width: 800px) 94vw, 80vw"
+      preload={priority}
+      unoptimized={src.startsWith("https://")}
+    />
+  );
+}
 export default async function ProjectPage({ params }: Context) {
   const { slug } = await params;
-  const index = allProjects.findIndex((item) => item.slug === slug);
-  const project = allProjects[index];
-  if (!project) notFound();
-  const next = allProjects[(index + 1) % allProjects.length];
-  const isDemo = project.kind === "demo";
-
+  const { projects } = await getPortfolio();
+  const index = projects.findIndex((p) => p.slug === slug);
+  if (index < 0) notFound();
+  const p = projects[index],
+    next = projects[(index + 1) % projects.length];
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: p.title,
+    description: p.description,
+    url: new URL("/works/" + p.slug, siteUrl).href,
+    image: new URL(p.cover, siteUrl).href,
+    creator: { "@type": "Person", name: "Shivam" },
+  };
   return (
-    <article className="shell inner-page work-detail">
-      <Link href={isDemo ? "/works#demo-projects" : "/works"} className="back-link">← {isDemo ? "All demos" : "All projects"}</Link>
-      <PageHeading label={isDemo ? "Demo project · " + project.category : project.category} title={project.title}><p>{project.description}</p></PageHeading>
-      <figure className="detail-cover">
-        <ProjectCover project={project} priority />
-        <figcaption>{isDemo ? "Illustrated interface concept" : "Illustrated project cover"}</figcaption>
+    <article className="shell inner-page project-story">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+        }}
+      />
+      <header>
+        <Link className="text-link" href="/works">
+          ← All work
+        </Link>
+        <h1>{p.title}</h1>
+        <p>{p.description}</p>
+      </header>
+      <figure className="story-hero">
+        <Picture src={p.cover} alt={p.coverAlt} priority />
       </figure>
-      <div className="detail-layout">
-        <aside className="detail-meta" aria-label="Project details">
-          <h2 className="eyebrow">{isDemo ? "Proposed technologies" : "Technologies"}</h2>
-          <Tags items={project.technologies} />
-          {(project.repository || project.live) && <div className="actions">
-            {project.repository && <a className="button button-dark" href={project.repository} target="_blank" rel="noreferrer">GitHub repository <ArrowUpRight size={17} aria-hidden="true" /></a>}
-            {project.live && <a className="button button-outline" href={project.live} target="_blank" rel="noreferrer">Live preview <ArrowUpRight size={17} aria-hidden="true" /></a>}
-          </div>}
-        </aside>
-        <div className="detail-prose">
-          <section data-reveal><h2>The problem</h2><p>{project.problem}</p></section>
-          <section data-reveal><h2>The objective</h2><p>{project.objective}</p></section>
-          <section data-reveal><h2>Features</h2><ul>{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></section>
-          <section data-reveal><h2>Development approach</h2><p>{project.approach}</p></section>
-          {project.screenshots?.length ? <section><h2>Application screenshots</h2>{project.screenshots.map(({ src, alt }) => <figure className="article-image" key={src}><Image src={src} alt={alt} fill sizes="(max-width: 760px) 94vw, 55vw" /></figure>)}</section> : null}
+      <dl className="story-facts">
+        <div>
+          <dt>Project type</dt>
+          <dd>{p.category}</dd>
         </div>
+        <div>
+          <dt>Platform</dt>
+          <dd>{p.technologies[0]}</dd>
+        </div>
+        <div>
+          <dt>Tools</dt>
+          <dd>{p.technologies.join(" · ")}</dd>
+        </div>
+      </dl>
+      <div className="story-columns">
+        <section data-reveal>
+          <h2>The brief</h2>
+          <p>{p.problem}</p>
+          <p>{p.objective}</p>
+        </section>
+        <section data-reveal>
+          <h2>My approach</h2>
+          <p>{p.approach}</p>
+        </section>
       </div>
-      <Link className="next-link" href={"/works/" + next.slug}><div><span className="eyebrow">Next project</span><span>{next.title}</span></div><ArrowUpRight size={32} aria-hidden="true" /></Link>
+      <section className="story-preview" data-reveal>
+        <h2>{p.live ? "The live site" : "Interface preview"}</h2>
+        {p.live && (
+          <a
+            className="text-link"
+            href={p.live}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Visit website ↗
+          </a>
+        )}
+        <div className="story-window">
+          <div aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
+          <Picture
+            src={p.screenshots?.[0]?.src || p.cover}
+            alt={p.screenshots?.[0]?.alt || p.coverAlt}
+          />
+        </div>
+      </section>
+      <section className="story-result" data-reveal>
+        <h2>The result</h2>
+        <div>
+          <p>{p.result || p.description}</p>
+          <ul>
+            {p.features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      {!!p.screenshots?.length && (
+        <section className="story-gallery" data-reveal>
+          <h2>More of the site</h2>
+          <div>
+            {p.screenshots.map((img, i) => (
+              <figure key={i}>
+                <Picture {...img} />
+                <figcaption>{img.alt}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+      <Link className="story-next" href={"/works/" + next.slug}>
+        <span>Next project</span>
+        <strong>{next.title} ↗</strong>
+        <Picture src={next.cover} alt={next.coverAlt} />
+      </Link>
     </article>
   );
 }

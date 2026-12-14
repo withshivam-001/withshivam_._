@@ -47,7 +47,7 @@ The Next.js build generated 55 pages and endpoints. All 47 sitemap routes return
 
 Measured the local production homepage with Lighthouse and headless Chrome after reserving the viewport for the loading state.
 
-| Profile | Performance | Accessibility | Best practices | SEO | LCP | CLS |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mobile | 92 | 100 | 100 | 100 | 3.3 s | 0.013 |
-| Desktop | 100 | 100 | 100 | 100 | 0.7 s | 0.002 |
+| Profile | Performance | Accessibility | Best practices | SEO |   LCP |   CLS |
+| ------- | ----------: | ------------: | -------------: | --: | ----: | ----: |
+| Mobile  |          92 |           100 |            100 | 100 | 3.3 s | 0.013 |
+| Desktop |         100 |           100 |            100 | 100 | 0.7 s | 0.002 |

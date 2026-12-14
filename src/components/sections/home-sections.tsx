@@ -1,12 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import heroPortrait from "../../../public/images/profile/hero-portrait.webp";
 import Link from "next/link";
 import { Faq } from "@/components/motion/faq";
 import { HomeServices } from "@/components/sections/home-services";
 import { ResumeDownload } from "@/components/sections/portfolio";
 import { availability, profile } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { getPortfolio } from "@/lib/portfolio-content";
+
 import { skills } from "@/data/services";
 import "./home-sections.css";
 
@@ -17,12 +17,13 @@ const stages = [
   { title: "Launch & grow", time: "Week 6", description: "Check the live site, hand over what you need, and agree on support after launch.", photo: "/images/process/launch.webp", tone: "photo" },
 ];
 
-export function HomeSections({ status }: { status: ReturnType<typeof availability> }) {
+export async function HomeSections({ status }: { status: ReturnType<typeof availability> }) {
   const tools = skills.flatMap(({ items }) => items).filter((item) => ["Figma", "TypeScript", "React", "Next.js", "Node.js", "GitHub"].includes(item));
 
+  const {projects,site,panels,aboutPage,media}=await getPortfolio();
   return (
     <div className="home-editorial">
-      <HomeServices />
+      <HomeServices panels={panels} />
 
       <section aria-labelledby="home-process-heading">
         <div className="home-section-heading" data-reveal>
@@ -32,7 +33,7 @@ export function HomeSections({ status }: { status: ReturnType<typeof availabilit
         <ol className="home-process-grid">
           {stages.map(({ title, time, description, photo, tone }, index) => (
             <li className="home-process-card" data-tone={tone} key={title} data-reveal data-reveal-delay={index % 2 * 0.08}>
-              {photo && <div className="home-process-photo"><Image src={photo} alt="" fill sizes="(max-width: 620px) 93vw, (max-width: 1350px) 56vw, 760px" /></div>}
+              {photo && <div className="home-process-photo"><Image unoptimized src={index===0?media.discoverImage:media.launchImage} alt="" fill sizes="(max-width: 620px) 93vw, (max-width: 1350px) 56vw, 760px" /></div>}
               <div className="home-process-meta"><span aria-hidden="true">0{index + 1}</span><span>{time}</span></div>
               <div className="home-process-copy"><h3>{title}</h3><p>{description}</p></div>
             </li>
@@ -42,11 +43,11 @@ export function HomeSections({ status }: { status: ReturnType<typeof availabilit
 
       <section className="home-about" id="about" aria-labelledby="about-home-heading">
         <figure className="about-photo" data-reveal>
-          <Image src="/images/profile/NewProfilePic.png" alt="Portrait of Shivam" fill sizes="(max-width: 760px) 80vw, (max-width: 1350px) 38vw, 500px" />
+          <Image unoptimized src={aboutPage.homeImage} alt="Portrait of Shivam" fill sizes="(max-width: 760px) 80vw, (max-width: 1350px) 38vw, 500px" />
         </figure>
         <div data-reveal>
-          <h2 className="home-editorial-title" id="about-home-heading">I’m {profile.displayName}. <em>I make websites that feel easy to use.</em></h2>
-          <p>{profile.about}</p>
+          <h2 className="home-editorial-title" id="about-home-heading">{aboutPage.homeTitle} <em>{aboutPage.homeSubtitle}</em></h2>
+          <p>{site.about}</p>
           <Link className="text-link" href="/about">More about me <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
       </section>
@@ -59,12 +60,12 @@ export function HomeSections({ status }: { status: ReturnType<typeof availabilit
         <div className="home-resume-layout">
           <div className="home-resume-card" data-reveal>
             <p>{profile.displayName}</p>
-            <h3>{profile.role}</h3>
+            <h3>{site.role}</h3>
             <div className="actions"><ResumeDownload className="button home-primary-button" /><Link className="home-text-link" href="/resume">View résumé <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
           </div>
           <dl className="home-resume-list" data-reveal>
-            <div><dt>Focus</dt><dd><strong>Design and full-stack development</strong><p>{profile.summary}</p></dd></div>
-            {projects.map(({ slug, title, description, category }) => (
+            <div><dt>Focus</dt><dd><strong>Design and full-stack development</strong><p>{site.summary}</p></dd></div>
+            {projects.slice(0,2).map(({ slug, title, description, category }) => (
               <div key={slug}><dt>{category}</dt><dd><Link href={`/works/${slug}`}>{title} <ArrowUpRight size={14} aria-hidden="true" /></Link><p>{description}</p></dd></div>
             ))}
             <div><dt>Tools</dt><dd><ul className="tag-list">{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul></dd></div>
@@ -76,7 +77,7 @@ export function HomeSections({ status }: { status: ReturnType<typeof availabilit
         <div data-reveal>
           <h2 className="home-editorial-title" id="faq-heading">Questions, answered</h2>
           <div className="home-faq-note">
-            <Image src={heroPortrait} alt="" width={56} height={56} />
+            <Image unoptimized src={media.heroImage} alt="" width={56} height={56} />
             <div><p>Have another question about your project?</p><Link href="/contact">Write to me <ArrowUpRight size={14} aria-hidden="true" /></Link></div>
           </div>
         </div>
@@ -88,11 +89,11 @@ export function HomeSections({ status }: { status: ReturnType<typeof availabilit
           <h2 id="home-contact-heading">Your next website starts with <em>a short email.</em></h2>
           <div className="home-contact-actions">
             <Link href="/contact" className="button home-primary-button" data-magnetic>Write to me <ArrowUpRight size={18} aria-hidden="true" /></Link>
-            <div><span className="status" data-status={status.status}>{status.label}</span><a href={`mailto:${profile.email}`}>{profile.email}</a></div>
+            <div><span className="status" data-status={status.status}>{status.label}</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
           </div>
         </div>
         <figure className="home-contact-portrait" data-reveal>
-          <Image src={heroPortrait} alt="Portrait of Shivam" fill sizes="(max-width: 760px) 93vw, (max-width: 1350px) 44vw, 600px" />
+          <Image unoptimized src={media.heroImage} alt="Portrait of Shivam" fill sizes="(max-width: 760px) 93vw, (max-width: 1350px) 44vw, 600px" />
         </figure>
       </section>
     </div>

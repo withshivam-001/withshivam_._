@@ -31,7 +31,7 @@ function JournalCard({ article }: { article: ArticleSummary }) {
   return (
     <article className="journal-card">
       <Link href={"/blog/" + article.slug} prefetch={false}>
-        <div className="journal-card-image"><Image src={article.image} alt="" fill sizes="(max-width: 650px) 94vw, (max-width: 1000px) 46vw, 31vw" /></div>
+        <div className="journal-card-image"><Image unoptimized src={article.image} alt={article.imageAlt||""} fill sizes="(max-width: 650px) 94vw, (max-width: 1000px) 46vw, 31vw" /></div>
         <p className="eyebrow">{article.category} <span>·</span> {article.readTime}</p>
         <h2>{article.title} <ArrowUpRight size={18} aria-hidden="true" /></h2>
         <p>{article.shortDesc}</p>

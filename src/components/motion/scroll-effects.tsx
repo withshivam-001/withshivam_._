@@ -7,6 +7,7 @@ export function ScrollEffects() {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (pathname === "/admin") return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointer = window.matchMedia("(pointer: fine) and (hover: hover)");
     const cursor = document.querySelector<HTMLElement>("[data-cursor]");
@@ -86,14 +87,45 @@ export function ScrollEffects() {
 
         const signature = document.querySelector<HTMLElement>("[data-footer-signature]");
         if (signature) {
-          gsap.from(signature.querySelectorAll("[data-footer-letter]"), {
-            yPercent: 110, duration: 0.85, stagger: 0.055, ease: "power4.out", immediateRender: false,
-            scrollTrigger: { trigger: signature, start: "top 91%", once: true },
+          const content = signature.closest<HTMLElement>("[data-footer-content]");
+          if (content) gsap.fromTo(content, { yPercent: -28 }, {
+            yPercent: 0, ease: "none",
+            scrollTrigger: { trigger: content.parentElement, start: "top bottom", end: "bottom bottom", scrub: true },
+          });
+          gsap.fromTo(signature.querySelectorAll("[data-footer-letter]"), { yPercent: 108 }, {
+            yPercent: 0, duration: 1.3, stagger: 0.07, ease: "expo.out",
+            scrollTrigger: { trigger: signature, start: "top 95%", toggleActions: "play none none reverse" },
           });
         }
       });
 
       const magnetic = fine ? Array.from(document.querySelectorAll<HTMLElement>("[data-magnetic]")) : [];
+      const footer = document.querySelector<HTMLElement>(".portfolio-footer");
+      const topLink = footer?.querySelector<HTMLAnchorElement>('a[href="#top"]');
+      const returnToTop = (event: MouseEvent) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (lenis) lenis.scrollTo(0, { duration: 1.6 });
+        else window.scrollTo({ top: 0, behavior: "smooth" });
+        document.querySelector<HTMLElement>(".skip-link")?.focus({ preventScroll: true });
+      };
+      topLink?.addEventListener("click", returnToTop);
+      const word = footer?.querySelector<HTMLElement>("[data-footer-signature]");
+      const letters = Array.from(word?.querySelectorAll<HTMLElement>("[data-footer-letter]") ?? []);
+      const resetLetters = () => letters.forEach(letter => letter.style.removeProperty("--letter-weight"));
+      const weightLetters = (event: PointerEvent) => {
+        if (!word || !letters.length || event.pointerType !== "mouse") return;
+        const bounds = word.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width;
+        letters.forEach((letter, index) => {
+          const distance = x - (index + 0.5) / letters.length;
+          letter.style.setProperty("--letter-weight", String(Math.round(400 + 400 * Math.exp(-distance * distance / 0.05))));
+        });
+      };
+      if (fine) {
+        footer?.addEventListener("pointermove", weightLetters);
+        footer?.addEventListener("pointerleave", resetLetters);
+      }
       const magnets = magnetic.map((button) => {
         const move = (event: PointerEvent) => {
           if (event.pointerType !== "mouse") return;
@@ -114,6 +146,10 @@ export function ScrollEffects() {
         };
       });
       cleanup = () => {
+        topLink?.removeEventListener("click", returnToTop);
+        footer?.removeEventListener("pointermove", weightLetters);
+        footer?.removeEventListener("pointerleave", resetLetters);
+        resetLetters();
         context.revert();
         gsap.ticker.remove(tick);
         lenis?.destroy();

@@ -1,16 +1,32 @@
 import { Journal } from "@/components/journal/journal";
 import { PageHeading } from "@/components/motion/title";
-import { articleSummaries } from "@/data/articles";
+import { getJournal, getPortfolio } from "@/lib/portfolio-content";
 import { profile } from "@/data/profile";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata(`Articles by ${profile.displayName}`, profile.about, "/author/shivam-vishwakarma", profile.portrait);
+export async function generateMetadata() {
+  const { site, media } = await getPortfolio();
+  return pageMetadata(
+    "Articles by Shivam",
+    site.about,
+    "/author/shivam-vishwakarma",
+    media.heroImage,
+  );
+}
 
-export default function AuthorPage() {
+export default async function AuthorPage() {
+  const { summaries: articleSummaries } = await getJournal();
+  const { site } = await getPortfolio();
   return (
     <section className="shell inner-page">
-      <PageHeading label="Author" title={profile.displayName}><p>{profile.about}</p></PageHeading>
-      <Journal articles={articleSummaries.filter((item) => item.authorSlug === "shivam-vishwakarma")} />
+      <PageHeading label="Author" title={profile.displayName}>
+        <p>{site.about}</p>
+      </PageHeading>
+      <Journal
+        articles={articleSummaries.filter(
+          (item) => item.authorSlug === "shivam-vishwakarma",
+        )}
+      />
     </section>
   );
 }

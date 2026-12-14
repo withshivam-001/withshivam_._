@@ -1,5 +1,5 @@
 export const profile = {
-  name: "Shivam Vishwakarma",
+  name: "Shivam",
   displayName: "Shivam",
   role: "Full-stack developer & UI/UX designer",
   shortRole: "Full-stack developer",

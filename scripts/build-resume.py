@@ -72,14 +72,14 @@ def build():
     y = section(pdf, "Profile", page_height - 207, width)
     y = paragraph(pdf, profile["summary"] + " " + profile["about"], y, width)
     y = section(pdf, "Selected projects", y - 24, width)
-    for project in data["projects"]:
+    for project in data["projects"][:2]:
         pdf.setFillColor(INK)
         pdf.setFont("Helvetica-Bold", 14)
         pdf.drawString(MARGIN, y - 10, project["title"])
         y = paragraph(pdf, project["description"], y - 18, width)
         y = paragraph(pdf, " · ".join(project["technologies"]), y - 3, width, 10)
-        y = paragraph(pdf, "GitHub repository", y - 3, width, 10, BLUE)
-        pdf.linkURL(project["repository"], (MARGIN, y - 1, MARGIN + 95, y + 13), relative=0)
+        y = paragraph(pdf, "View case study", y - 3, width, 10, BLUE)
+        pdf.linkURL("https://www.withshivam.online/works/" + project["slug"], (MARGIN, y - 1, MARGIN + 95, y + 13), relative=0)
         y -= 15
 
     y = section(pdf, "Technical skills", y - 7, width)

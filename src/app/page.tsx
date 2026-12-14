@@ -1,14 +1,14 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import Image from "next/image";
+import { getPortfolio } from "@/lib/portfolio-content";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { HomeSections } from "@/components/sections/home-sections";
-import { ResumeDownload } from "@/components/sections/portfolio";
 import { Avatar } from "@/components/three/avatar";
 import { ProjectShowcase } from "@/components/work/project-showcase";
-import { featuredProjects } from "@/data/demo-projects";
+
 import { availability, profile } from "@/data/profile";
 
-export default function Home() {
+export default async function Home() {
+  const {projects,site,media}=await getPortfolio();
   const status = availability();
 
   return (
@@ -20,9 +20,9 @@ export default function Home() {
               <span>{profile.displayName}</span>
             </h1>
           </div>
-          <Avatar />
+          <Avatar src={media.heroImage} key={media.heroImage} />
           <div className="hero-actions">
-            <p className="eyebrow hero-role"><span className="eyebrow-line" />{profile.role}</p>
+            <p className="eyebrow hero-role"><span className="eyebrow-line" />{site.role}</p>
             <div className="actions">
               <a href="#selected-work" className="button hero-work-button" data-magnetic>
                 View my work <span className="hero-button-icon"><ArrowUpRight size={20} aria-hidden="true" /></span>
@@ -31,29 +31,34 @@ export default function Home() {
             </div>
           </div>
           <aside className="hero-panel" aria-label="Introduction and résumé">
+            <nav className="hero-panel-nav" aria-label="Explore the portfolio">
+              <Link href="/works">Work</Link>
+              <Link href="/about">About</Link>
+              <Link href="/services">Services</Link>
+              <Link href="/contact">Contact</Link>
+            </nav>
             <div className="hero-intro">
-              <p className="hero-summary">Hi, I’m <strong>{profile.displayName}</strong>. I design <strong>clear interfaces</strong> and build the web apps behind them.</p>
+              <p className="hero-summary">Hi, I’m <strong>{profile.displayName}</strong>.{" "}
+                {site.hero.split("**").map((text,index)=>index % 2 ? <strong key={index}>{text}</strong> : text)}
+              </p>
               <ul className="hero-strengths">
-                <li>Accessible interfaces</li>
-                <li>Responsive layouts</li>
-                <li>Full-stack development</li>
+                {site.strengths.split(/\r?\n/).filter(Boolean).map((line,index)=><li key={index}>{line}</li>)}
               </ul>
             </div>
             <div className="hero-panel-bottom">
               <div className="hero-cv">
-                <p className="eyebrow"><span className="eyebrow-line" />Résumé</p>
+                <p className="eyebrow">Résumé</p>
                 <div className="hero-cv-card">
                   <div className="hero-cv-profile">
-                    <Image src={profile.portrait} alt="" width={48} height={48} />
-                    <div><strong>{profile.displayName}</strong><p>{profile.shortRole}</p></div>
+                    <div><strong>{profile.displayName}</strong><p>{site.role}</p></div>
                   </div>
-                  <ResumeDownload className="button button-dark hero-resume-download" />
+                  <a className="hero-resume-download" href={media.cv} download>Download CV <span><ArrowRight size={18} aria-hidden /></span></a>
                 </div>
-                <Link href="/resume" className="hero-resume" prefetch={false}>View résumé</Link>
+                <a href={media.cv} className="hero-resume">View PDF</a>
               </div>
               <div className="hero-panel-meta">
                 <span className="status hero-status" data-status={status.status}>{status.label}</span>
-                <a href="#intro" className="scroll-link"><ArrowDown size={16} aria-hidden="true" /> Explore below</a>
+                <Link href="/contact">Freelance enquiries</Link>
               </div>
             </div>
           </aside>
@@ -64,7 +69,7 @@ export default function Home() {
         <p className="eyebrow"><span className="eyebrow-line" />Introduction</p>
         <div>
           <h2 className="statement-heading" id="intro-heading" data-reveal>Thoughtful interfaces.<br /><em>Solid engineering.</em></h2>
-          <p className="section-lead" data-reveal>I like solving problems where the design and the code inform each other. My focus is on clear user flows, useful interfaces, and software that’s easy to work on after it ships.</p>
+          <p className="section-lead" data-reveal>{site.intro}</p>
         </div>
       </section>
 
@@ -73,7 +78,7 @@ export default function Home() {
           <div><p className="eyebrow"><span className="eyebrow-line" />Portfolio</p><h2 className="work-heading" id="works-heading">Selected work.</h2></div>
           <Link className="text-link" href="/works">All projects <ArrowUpRight size={18} aria-hidden="true" /></Link>
         </div>
-        <ProjectShowcase items={featuredProjects} stacked />
+        <ProjectShowcase items={projects.slice(0,4)} stacked />
       </section>
 
       <HomeSections status={status} />

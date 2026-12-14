@@ -1,6 +1,6 @@
 import { ArrowUpRight, Download } from "lucide-react";
 import Link from "next/link";
-import { profile } from "@/data/profile";
+import {getPortfolio} from "@/lib/portfolio-content";
 import { processSteps, services, skills } from "@/data/services";
 
 export function ServiceList({ archive = false }: { archive?: boolean }) {
@@ -56,7 +56,8 @@ export function Process() {
   );
 }
 
-export function ResumeDownload({ className = "button button-outline" }: { className?: string }) {
-  return <a className={className} href={profile.resume} download><Download size={17} aria-hidden="true" /> Download résumé</a>;
+export async function ResumeDownload({ className = "button button-outline" }: { className?: string }) {
+  const {media}=await getPortfolio();
+  return <a className={className} href={media.cv} download><Download size={17} aria-hidden="true" /> Download résumé</a>;
 }
 

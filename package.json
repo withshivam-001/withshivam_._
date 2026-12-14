@@ -26,6 +26,7 @@
     "react-dom": "19.3.1",
     "react-markdown": "latest",
     "remark-gfm": "latest",
+    "sharp": "0.35.6",
     "three": "0.187.0"
   },
   "devDependencies": {

@@ -411,3 +411,12 @@ main:has(.about-contact) + .site-footer .footer-main {
     width: 100%;
   }
 }
+
+.about-gallery[data-layout="stacked"] { grid-template-columns:minmax(0,1fr);gap:clamp(2rem,5vw,5rem) }
+.about-gallery[data-layout="stacked"] figure > div {aspect-ratio:16/9}
+@media(min-width:761px){
+.about-gallery[data-layout="feature"] {grid-template-columns:repeat(2,minmax(0,1fr))}
+.about-gallery[data-layout="feature"] figure:first-child {grid-column:1/-1}
+.about-gallery[data-layout="feature"] figure:first-child > div {aspect-ratio:2/1}
+}
+.about-page :is(h1,h2,h3,p,figcaption) {overflow-wrap:anywhere}
