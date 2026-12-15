@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatedWords } from "@/components/motion/title";
-import { ResumeDownload } from "@/components/sections/portfolio";
+import { GuideDownload } from "@/components/sections/portfolio";
 import { availability, profile } from "@/data/profile";
 import { getPortfolio } from "@/lib/portfolio-content";
 
@@ -74,13 +74,13 @@ export default async function AboutPage() {
           <p>{a.story}</p>
 
           <div className="actions">
-            <Link className="text-link" href="/resume">
-              View résumé
+            <Link className="text-link" href="/services">
+              Explore services
               <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
 
             <Link className="text-link" href="/works/tempo-room">View the booking concept ↗</Link>
-            <ResumeDownload />
+            <GuideDownload />
           </div>
         </div>
       </section>

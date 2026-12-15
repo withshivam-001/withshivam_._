@@ -139,7 +139,7 @@ export default async function ProjectPage({ params }: Context) {
           </div>
         </div>
       </section>
-      <Link className="story-next" href={"/works/" + next.slug}>
+      <Link className="story-next" data-cursor-area="Next case" href={"/works/" + next.slug}>
         <span>Next project</span>
         <strong>{next.title} ↗</strong>
         <Picture src={next.cover} alt={next.coverAlt} />

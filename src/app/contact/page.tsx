@@ -1,4 +1,5 @@
 import { getPortfolio } from "@/lib/portfolio-content";
+import Image from "next/image";
 import Link from "next/link";
 import { SocialLinks } from "@/components/site/footer";
 import { ContactForm } from "@/features/contact/form";
@@ -17,7 +18,7 @@ export default async function ContactPage({
 }: {
   searchParams: Promise<{ service?: string | string[] }>;
 }) {
-  const { site, panels } = await getPortfolio();
+  const { site, panels, media } = await getPortfolio();
   const offers = panels.services.map(({ id, title, slug, help }) => ({
     id,
     title,
@@ -48,6 +49,7 @@ export default async function ContactPage({
             <summary>What if I choose the wrong service?</summary>
             <p>Select more than one, or continue without choosing. Describe the problem in the notes and we can decide where to start.</p>
           </details>
+          <a className="brief-guide" href={media.guide} download>Services &amp; pricing (PDF) ↓</a>
           <Link className="brief-guide" href="/blog/website-project-brief">What should I include in my brief? ↗</Link>
           <Link href="/privacy-policy">How I handle your enquiry</Link>
         </header>
@@ -59,30 +61,31 @@ export default async function ContactPage({
           mode={contactMode()}
         />
       </div>
-      <section className="offer-block">
-        <small>AFTER YOUR ENQUIRY</small>
-        <h2>What happens after you send the brief?</h2>
-        <div className="offer-tiles">
-          {[
-  [
-    "I read your message",
-    "I’ll email you if I need more detail."
-  ],
-  [
-    "We agree on priorities",
-    "We’ll discuss the pages or features needed for the first release."
-  ],
-  [
-    "You review the scope",
-    "If the project is a fit, we’ll agree on deliverables, timing and cost before work begins."
-  ]
-].map(([t, d], i) => (
-            <article key={t}>
-              <small>0{i + 1}</small>
-              <h3>{t}</h3>
-              <p>{d}</p>
-            </article>
-          ))}
+      <section className="brief-next" aria-labelledby="next-heading">
+        <div className="brief-next-photo" data-image-reveal>
+          <Image unoptimized src={media.discoverImage} alt="" fill sizes="(max-width: 800px) 94vw, 45vw" data-parallax />
+        </div>
+        <div>
+          <h2 id="next-heading" data-reveal>What happens next</h2>
+          <div className="brief-next-steps" data-timeline>
+            <span aria-hidden="true"><i data-timeline-fill /></span>
+            <ol>
+              {[
+                ["After your enquiry", "A personal reply", "I read your brief and email you with any questions about your business, audience and goals."],
+                ["Once we have the basics", "A short call", "We walk through your current site, what customers need to do and which features matter most for launch."],
+                ["After our call", "A written quote", "You get a breakdown of the pages, features, timeline and price. You can review the scope and ask for changes before we start."],
+              ].map(([when, title, copy]) => (
+                <li key={title}>
+                  <span aria-hidden="true" data-timeline-dot />
+                  <div data-reveal>
+                    <small>{when}</small>
+                    <h3>{title}</h3>
+                    <p>{copy}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
     </section>

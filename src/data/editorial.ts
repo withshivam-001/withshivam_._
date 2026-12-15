@@ -2,7 +2,7 @@ import { offers } from "./offers";
 import { profile } from "./profile";
 export const defaultMedia = {
   heroImage: "/images/profile/hero-portrait.webp",
-  cv: profile.resume,
+  guide: profile.guide,
   discoverImage: "/images/process/discover.webp",
   launchImage: "/images/process/launch.webp",
 };

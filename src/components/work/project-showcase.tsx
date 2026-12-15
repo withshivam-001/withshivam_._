@@ -68,7 +68,7 @@ export function ProjectShowcase({
           >
             <Link
               className="work-visual"
-              data-cursor-area
+              data-cursor-area="View case"
               href={href}
               prefetch={false}
               aria-label={"View " + project.title + " case study"}

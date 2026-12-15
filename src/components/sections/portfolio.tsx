@@ -38,7 +38,7 @@ export function Process() {
   );
 }
 
-export async function ResumeDownload({ className = "button button-outline" }: { className?: string }) {
+export async function GuideDownload({ className = "button button-outline" }: { className?: string }) {
   const {media}=await getPortfolio();
-  return <a className={className} href={media.cv} download><Download size={17} aria-hidden="true" /> Download CV (PDF)</a>;
+  return <a className={className} href={media.guide} download><Download size={17} aria-hidden="true" /> Services & pricing (PDF)</a>;
 }

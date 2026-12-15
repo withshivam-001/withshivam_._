@@ -12,7 +12,7 @@ test -f .env.local || cp .env.example .env.local
 npm run dev
 ```
 
-On Windows PowerShell, use `Copy-Item .env.example .env.local` only when `.env.local` does not exist. Open http://localhost:3000. The site and its résumé are usable with the default environment. To test a successful form submission locally without sending email, set `CONTACT_DEV_OUTBOX=1` in `.env.local`, restart the dev server, and submit the form. Check the ignored `.contact-outbox/` directory for the saved test message.
+On Windows PowerShell, use `Copy-Item .env.example .env.local` only when `.env.local` does not exist. Open http://localhost:3000. The site and its services and pricing guide are usable with the default environment. To test a successful form submission locally without sending email, set `CONTACT_DEV_OUTBOX=1` in `.env.local`, restart the dev server, and submit the form. Check the ignored `.contact-outbox/` directory for the saved test message.
 
 ## Owner panel
 
@@ -24,11 +24,11 @@ On Windows PowerShell, use `Copy-Item .env.example .env.local` only when `.env.l
 ### Editing the portfolio
 
 - **Enquiries** shows new contact form submissions. Search by name, email or message, mark them read or unread, and use **Reply by email** to open your mail app. The inbox stores messages separately from public pages. Older emails are not imported. When email delivery fails after storage succeeds, the submission stays in the inbox.
-- **Photos & CV** changes the homepage portrait, process photos and downloadable résumé. A single public PDF is used throughout the site. The online résumé text is maintained separately.
+- **Photos & guide** changes the homepage portrait, process photos and downloadable services and pricing guide. A single public PDF is used throughout the site.
 - **Services** controls the homepage preview, Services page, and corresponding navigation and enquiry labels. Expand a service to change the image, title, introduction and list of deliverables.
 - **About** changes the short homepage introduction, biography, headings, principles, portraits, and the three-image gallery. Choose a grid, a featured photo, or a full-width stack.
 - **Journal** lists all published posts. Select an existing post to edit or choose **Add article**. Fill in the title, URL slug, summary, date and cover. Add or rearrange sections with headings, subheadings, Markdown paragraphs, optional images and one bullet per line. **Publish article** makes it public immediately. The article date controls sorting.
-- Uploads are public files. Upload JPG, PNG or WebP images and PDF résumés up to 4 MB each. To use a file you already put in `public/images` or `public/documents`, type its path without `public`, such as `/images/profile/hero-portrait.webp`. On a hosted site deploy new local files first. Uploads get a new address when their contents change, even when the filename stays the same.
+- Uploads are public files. Upload JPG, PNG or WebP images and PDF guides up to 4 MB each. To use a file you already put in `public/images` or `public/documents`, type its path without `public`, such as `/images/profile/hero-portrait.webp`. On a hosted site deploy new local files first. Uploads get a new address when their contents change, even when the filename stays the same.
 
 On a fresh installation, generate a random 64-character key using a password manager, set it as `PORTFOLIO_ADMIN_KEY` and restart the server. Login is disabled if the value is missing or shorter than 32 characters. Keep it private. Replacing it and restarting invalidates existing sessions.
 
@@ -55,7 +55,7 @@ Set `PORTFOLIO_AVAILABILITY` to `available`, `limited`, or `unavailable` and reb
 
 ```text
 public/
-  documents/            Downloadable résumé
+  documents/            Downloadable services and pricing guide
   icons/                Site and manifest icons
   images/
     profile/            Original portrait derivative and hero artwork
@@ -63,7 +63,7 @@ public/
     …                     Article images at their existing URLs
   models/               Optimized portrait-relief GLB
   sw.js                 Retires the previous service-worker registration
-scripts/                Résumé and relief asset generation
+scripts/                Business guide and relief asset generation
 src/
   app/                  App Router pages, API, metadata, and global styles
     about/
@@ -74,7 +74,6 @@ src/
     contact/
     portfolio-media/      Published image responses
     privacy-policy/
-    resume/
     services/[slug]/
     terms/
     works/[slug]/
@@ -93,8 +92,8 @@ src/
 ## Content and visuals
 
 - Edit the profile, project entries, services, or skills in `src/data/`. The 20 article records were migrated byte for byte, with their existing slugs and image URLs. The author page and searchable journal remain available. The old portfolio URLs redirect through `next.config.ts`.
-- The résumé PDF uses the same profile, projects, and skills as the website. Regenerate it with `python scripts/build-resume.py` after installing ReportLab and Node.js. Add education and experience after those details are verified.
-- The Works archive starts with ten concept projects. Each has interface mockups and a case study. The owner panel saves overrides separately from the starting data in `src/data/projects.ts`. The downloadable résumé is generated separately.
+- Regenerate the services and pricing PDF with python scripts/build-guide.py after installing ReportLab. The budget examples follow the contact form. An uploaded guide in Admin overrides the bundled file.
+- The Works archive starts with ten concept projects. Each has interface mockups and a case study. The owner panel saves overrides separately from the starting data in `src/data/projects.ts`.
 - The interactive portrait is a temporary textured relief with shallow geometry. It reacts to the pointer and has idle movement, but it has no rig or blink animation. The hero starts with the static artwork. The GLB and its renderer load after the visitor enables 3D on a supported device. The renderer pauses offscreen or in a hidden tab and falls back to the static artwork when unavailable.
 - `python scripts/build-portrait-relief.py` recreates the GLB from the shipped WebP. The optimized static asset is about 89 KB and the GLB about 166 KB before transport compression.
 - GSAP and ScrollTrigger handle scroll choreography, with Lenis for desktop wheel smoothing. Motion handles the menu, FAQ, and route transitions. Reduced-motion preferences disable nonessential effects.

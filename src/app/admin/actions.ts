@@ -50,7 +50,7 @@ async function asset(value: string, pdf = false) {
   if (
     media &&
     (media[2] === "pdf") === pdf &&
-    (await hasMedia((pdf ? "cv-" : "") + media[1]))
+    (await hasMedia((pdf ? "guide-" : "") + media[1]))
   )
     return value;
   const pattern = pdf
@@ -65,7 +65,7 @@ async function asset(value: string, pdf = false) {
     return value;
   throw new FieldError(
     pdf
-      ? "Upload your CV as a PDF or check its /documents/ path."
+      ? "Upload your guide as a PDF or check its /documents/ path."
       : "Upload an image or check the local /images/ path. The file must exist.",
   );
 }
@@ -198,7 +198,7 @@ export async function publishPanel(form: FormData) {
     if (panel === "media") {
       await saveEntry("media", {
         heroImage: await image("heroImage"),
-        cv: await asset(f("cv", 800), true),
+        guide: await asset(f("guide", 800), true),
         discoverImage: await image("discoverImage"),
         launchImage: await image("launchImage"),
       });

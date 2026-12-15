@@ -33,7 +33,7 @@ export default async function Home() {
               <a href="#selected-work" className="hero-contact">Explore my work</a>
             </div>
           </div>
-          <aside className="hero-panel" aria-label="Introduction and résumé">
+          <aside className="hero-panel" aria-label="Introduction and services">
             <nav className="hero-panel-nav" aria-label="Explore the portfolio">
               <Link href="/works">Work</Link>
               <Link href="/about">About</Link>
@@ -50,14 +50,14 @@ export default async function Home() {
             </div>
             <div className="hero-panel-bottom">
               <div className="hero-cv">
-                <p className="eyebrow">Résumé</p>
+                <p className="eyebrow">Business guide</p>
                 <div className="hero-cv-card">
                   <div className="hero-cv-profile">
-                    <div><strong>{profile.displayName}</strong><p>{site.role}</p></div>
+                    <div><strong>Services &amp; pricing</strong><p>What I build and how to budget</p></div>
                   </div>
-                  <a className="hero-resume-download" href={media.cv} download>Download CV (PDF) <span><ArrowRight size={18} aria-hidden /></span></a>
+                  <a className="hero-resume-download" href={media.guide} download>Download guide (PDF) <span><ArrowRight size={18} aria-hidden /></span></a>
                 </div>
-                <Link href="/resume" className="hero-resume">View résumé online</Link>
+                <Link href="/services" className="hero-resume">Explore services</Link>
               </div>
               <div className="hero-panel-meta">
                 <span className="status hero-status" data-status={status.status}>{status.label}</span>

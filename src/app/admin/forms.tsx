@@ -144,7 +144,7 @@ function SiteFields({ site }: { site: SiteSettings }) {
         <Field
           name="summary"
           label="Portfolio summary"
-          hint="Used in the online résumé and homepage search description."
+          hint="Used in the homepage search description."
           value={site.summary}
           rows={3}
           max={320}

@@ -35,7 +35,7 @@ const serviceLinks=panels.services.map(s=>[s.title,s.slug]);
           </div>
           <nav className="footer-directory" aria-label="Footer">
             <div><h2>Explore</h2>
-              <Link href="/works">Work</Link><Link href="/services">Services</Link><Link href="/blog">Journal</Link><Link href="/resume">Résumé</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link>
+              <Link href="/works">Work</Link><Link href="/services">Services</Link><Link href="/blog">Journal</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link>
             </div>
             <div><h2>Services</h2>{serviceLinks.map(([label,id]) => <Link key={id} href={`/services/${id}`}>{label}</Link>)}</div>
             <div><h2>Follow</h2>{socialLinks(site).map(({label,href}) => <a key={href} href={href} target="_blank" rel="noreferrer">{label}</a>)}</div>

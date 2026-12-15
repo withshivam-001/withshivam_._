@@ -56,7 +56,7 @@ function Asset({
     notify("");
     try {
       const response = await fetch(
-        pdf ? "/admin/upload?type=cv" : "/admin/upload",
+        pdf ? "/admin/upload?type=guide" : "/admin/upload",
         { method: "POST", body: file },
       );
       const result = await response.json();
@@ -108,7 +108,7 @@ function Asset({
           </label>
           {valid && (
             <a href={src} target="_blank" rel="noreferrer">
-              Open {pdf ? "CV" : "image"} ↗
+              Open {pdf ? "guide" : "image"} ↗
             </a>
           )}
         </div>
@@ -120,7 +120,7 @@ function Asset({
         value={src}
         required={!optional}
         maxLength={800}
-        placeholder={pdf ? "/documents/my-cv.pdf" : "/images/my-photo.webp"}
+        placeholder={pdf ? "/documents/services-and-pricing.pdf" : "/images/my-photo.webp"}
         onChange={(e) => {
           set(e.target.value);
           notify("");
@@ -143,11 +143,11 @@ function HomeMedia({ media: m }: { media: typeof defaultMedia }) {
         <Asset name="heroImage" label="Hero portrait" initial={m.heroImage} />
       </fieldset>
       <fieldset>
-        <legend>Résumé</legend>
+        <legend>Services and pricing</legend>
         <small>
-          This PDF is public. All CV and résumé download buttons will use it.
+          This PDF is public. All services and pricing links will use it.
         </small>
-        <Asset name="cv" label="CV" pdf initial={m.cv} />
+        <Asset name="guide" label="Services and pricing PDF" pdf initial={m.guide} />
       </fieldset>
       <fieldset>
         <legend>Process photos</legend>
@@ -650,7 +650,7 @@ export function ContentEditor(props: Panel & { saved: boolean }) {
   };
   const labels = {
     journal: "Publish article",
-    media: "Save photos & CV",
+    media: "Save photos & guide",
     about: "Save About",
     services: "Save services",
   };
@@ -675,7 +675,7 @@ export function ContentEditor(props: Panel & { saved: boolean }) {
       >
         <input type="hidden" name="panel" value={props.tab} />
         <p className="asset-help">
-          Upload a JPG, PNG, WebP or CV PDF up to 4 MB, or type the path of a
+          Upload a JPG, PNG, WebP or guide PDF up to 4 MB, or type the path of a
           file in <code>/images/</code> or <code>/documents/</code>. Changes go
           live when you save.
         </p>

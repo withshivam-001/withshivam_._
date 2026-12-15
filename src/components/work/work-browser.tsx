@@ -73,8 +73,9 @@ export function WorkBrowser({
             key={p.slug}
             href={"/works/" + p.slug}
             className="archive-piece"
+            data-cursor-area="View case"
           >
-            <div className="archive-cover" data-cursor-area>
+            <div className="archive-cover">
               <Image
                 src={p.cover}
                 alt={p.coverAlt}

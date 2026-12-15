@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   const length = Number(request.headers.get("content-length"));
   if (!length || length > limit) return error("Choose a file up to 4 MB.", 413);
 
-  if (new URL(request.url).searchParams.get("type") === "cv") {
+  if (new URL(request.url).searchParams.get("type") === "guide") {
     const pdf = Buffer.from(await request.arrayBuffer());
     if (
       pdf.length !== length ||

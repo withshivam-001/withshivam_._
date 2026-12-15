@@ -82,7 +82,7 @@ export default async function Admin({
   const links = [
     { id: "site", name: "Site content & contact", icon: Settings2 },
     { id: "inbox", name: "Enquiries", icon: Inbox },
-    { id: "media", name: "Photos & CV", icon: Images },
+    { id: "media", name: "Photos & guide", icon: Images },
     { id: "services", name: "Services", icon: PanelsTopLeft },
     { id: "about", name: "About", icon: UserRound },
     { id: "projects", name: "Projects", icon: Folder },

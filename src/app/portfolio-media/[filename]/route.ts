@@ -7,13 +7,13 @@ export async function GET(
   const { filename } = await params;
   const match = /^([a-f0-9]{64})\.(webp|pdf)$/.exec(filename);
   const pdf = match?.[2] === "pdf";
-  const image = match ? await getMedia((pdf ? "cv-" : "") + match[1]) : null;
+  const image = match ? await getMedia((pdf ? "guide-" : "") + match[1]) : null;
   if (!image) return new Response(null, { status: 404 });
   return new Response(new Uint8Array(image), {
     headers: {
       "Content-Type": pdf ? "application/pdf" : "image/webp",
       ...(pdf
-        ? { "Content-Disposition": 'inline; filename="Shivam-CV.pdf"' }
+        ? { "Content-Disposition": 'inline; filename="Shivam-Services-and-Pricing.pdf"' }
         : {}),
       "X-Content-Type-Options": "nosniff",
       "Cache-Control": "public, max-age=31536000, immutable",

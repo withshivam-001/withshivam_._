@@ -91,7 +91,7 @@ export function storageReady() {
 // Keep binary uploads separate so regular page reads only load text and URLs.
 export async function saveMedia(bytes: Buffer, ext: "webp" | "pdf" = "webp") {
   const id =
-    (ext === "pdf" ? "cv-" : "") +
+    (ext === "pdf" ? "guide-" : "") +
     createHash("sha256").update(bytes).digest("hex");
   if (usesRedis()) {
     await redis(["SET", key + ":image:" + id, bytes.toString("base64")]);
@@ -105,7 +105,7 @@ export async function saveMedia(bytes: Buffer, ext: "webp" | "pdf" = "webp") {
       db.close();
     }
   }
-  return "/portfolio-media/" + id.replace(/^cv-/, "") + "." + ext;
+  return "/portfolio-media/" + id.replace(/^guide-/, "") + "." + ext;
 }
 
 export async function hasMedia(id: string) {

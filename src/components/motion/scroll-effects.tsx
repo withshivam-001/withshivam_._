@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { SiteCursor } from "./site-cursor";
 import { usePathname } from "next/navigation";
 
 export function ScrollEffects() {
@@ -10,22 +11,9 @@ export function ScrollEffects() {
     if (pathname === "/admin") return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointer = window.matchMedia("(pointer: fine) and (hover: hover)");
-    const cursor = document.querySelector<HTMLElement>("[data-cursor]");
     let cleanup: (() => void) | undefined;
     let cancelled = false;
     let revision = 0;
-
-    const hideCursor = () => cursor?.removeAttribute("data-visible");
-    const pointer = (event: PointerEvent) => {
-      if (!cursor || preference.matches || !finePointer.matches || event.pointerType !== "mouse") return;
-      const target = event.target instanceof Element ? event.target : null;
-      if (!target?.closest("[data-cursor-area]")) {
-        hideCursor();
-        return;
-      }
-      cursor.style.transform = "translate3d(" + event.clientX + "px," + event.clientY + "px,0)";
-      cursor.setAttribute("data-visible", "");
-    };
 
     async function start() {
       const current = ++revision;
@@ -82,6 +70,37 @@ export function ScrollEffects() {
           gsap.fromTo(progress, { scaleY: 0 }, {
             scaleY: 1, ease: "none", immediateRender: false,
             scrollTrigger: { trigger: process, start: "top 80%", end: "bottom 60%", scrub: true },
+          });
+        }
+
+        const track = document.querySelector<HTMLElement>("[data-timeline]");
+        const fill = track?.querySelector<HTMLElement>("[data-timeline-fill]");
+        if (track && fill) {
+          // Use the same viewport crossing for the line and each dot, even when text wraps.
+          const crossing = "68%";
+          gsap.fromTo(fill, { scaleY: 0 }, {
+            scaleY: 1, ease: "none",
+            scrollTrigger: {
+              trigger: fill.parentElement,
+              start: "top " + crossing,
+              end: "bottom " + crossing,
+              scrub: true,
+            },
+          });
+          track.querySelectorAll<HTMLElement>("[data-timeline-dot]").forEach((dot) => {
+            const accent = getComputedStyle(dot).getPropertyValue("--accent").trim();
+            gsap.timeline({
+              scrollTrigger: {
+                trigger: dot,
+                start: "center " + crossing,
+                toggleActions: "play none none reverse",
+              },
+            })
+              .fromTo(dot, { scale: 0.75, backgroundColor: "var(--line)" },
+                { scale: 1.35, backgroundColor: accent, duration: 0.18, ease: "power2.out" })
+              .to(dot, { scale: 1, duration: 0.32, ease: "back.out(2)" })
+              .fromTo(dot, { boxShadow: "0 0 0 0 " + accent + "66" },
+                { boxShadow: "0 0 0 14px " + accent + "00", duration: 0.6, ease: "power2.out" }, 0);
           });
         }
 
@@ -167,14 +186,9 @@ export function ScrollEffects() {
       window.clearTimeout(timer);
       timer = window.setTimeout(() => void start(), 80);
     };
-    window.addEventListener("pointermove", pointer, { passive: true });
-    window.addEventListener("scroll", hideCursor, { passive: true });
-    document.addEventListener("pointerleave", hideCursor);
-    finePointer.addEventListener("change", hideCursor);
     events.forEach((name) => window.addEventListener(name, schedule, { passive: true, once: true }));
     if (window.scrollY > window.innerHeight / 2) schedule();
     const onChange = () => {
-      hideCursor();
       if (started) schedule();
     };
     preference.addEventListener("change", onChange);
@@ -182,15 +196,10 @@ export function ScrollEffects() {
       cancelled = true;
       window.clearTimeout(timer);
       clearStarters();
-      window.removeEventListener("pointermove", pointer);
-      window.removeEventListener("scroll", hideCursor);
-      document.removeEventListener("pointerleave", hideCursor);
-      finePointer.removeEventListener("change", hideCursor);
       preference.removeEventListener("change", onChange);
-      hideCursor();
       cleanup?.();
     };
   }, [pathname]);
 
-  return <div className="project-cursor" aria-hidden="true" data-cursor><span>View</span></div>;
+  return <SiteCursor />;
 }

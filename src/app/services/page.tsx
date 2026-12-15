@@ -59,7 +59,7 @@ const faqs = [
   ]
 ];
 export default async function ServicesPage() {
-  const { site, panels } = await getPortfolio();
+  const { site, panels, media } = await getPortfolio();
   const offers = panels.services;
   return (
     <div className="shell inner-page offer-page">
@@ -71,6 +71,7 @@ export default async function ServicesPage() {
           <Link className="offer-action" href="/contact">
             Describe your project <b>↗</b>
           </Link>
+          <p><a className="text-link" href={media.guide} download>Services &amp; pricing (PDF) ↓</a></p>
         </div>
       </header>
       <nav className="offer-index" aria-label="Browse services">

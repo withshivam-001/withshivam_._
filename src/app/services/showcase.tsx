@@ -39,7 +39,7 @@ export function Showcase({ offers }: { offers: Panels["services"] }) {
             unoptimized
             src={o.image}
             fill
-            sizes="42vw"
+            sizes="min(36.6vw, 41rem)"
             alt={active === i ? o.alt : ""}
             data-active={i === active}
           />

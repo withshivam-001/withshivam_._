@@ -3,11 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Faq } from "@/components/motion/faq";
 import { HomeServices } from "@/components/sections/home-services";
-import { ResumeDownload } from "@/components/sections/portfolio";
-import { availability, profile } from "@/data/profile";
+import { GuideDownload } from "@/components/sections/portfolio";
+import { availability } from "@/data/profile";
 import { getPortfolio } from "@/lib/portfolio-content";
 
-import { skills } from "@/data/services";
+
 import "./home-sections.css";
 
 const stages = [
@@ -42,9 +42,8 @@ const stages = [
 ];
 
 export async function HomeSections({ status }: { status: ReturnType<typeof availability> }) {
-  const tools = skills.flatMap(({ items }) => items).filter((item) => ["Figma", "TypeScript", "React", "Next.js", "Node.js", "GitHub"].includes(item));
 
-  const {projects,site,panels,aboutPage,media}=await getPortfolio();
+  const {site,panels,aboutPage,media}=await getPortfolio();
   return (
     <div className="home-editorial">
       <HomeServices panels={panels} />
@@ -76,23 +75,25 @@ export async function HomeSections({ status }: { status: ReturnType<typeof avail
         </div>
       </section>
 
-      <section id="resume" aria-labelledby="home-resume-heading">
+      <section id="business" aria-labelledby="business-heading">
         <div className="home-section-heading" data-reveal>
-          <h2 id="home-resume-heading">Skills and résumé</h2>
-          <p>For a closer look at my design and development work, view my skills and selected concepts in one place.</p>
+          <h2 id="business-heading">What I do for businesses</h2>
+          <p>I help people find your services, book an appointment or buy a product on your site.</p>
         </div>
         <div className="home-resume-layout">
           <div className="home-resume-card" data-reveal>
-            <p>{profile.displayName}</p>
-            <h3>{site.role}</h3>
-            <div className="actions"><ResumeDownload className="button home-primary-button" /><Link className="home-text-link" href="/resume">View résumé online <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+            <p>Services &amp; pricing</p>
+            <h3>What should you budget for a website?</h3>
+            <div className="actions">
+              <GuideDownload className="button home-primary-button" />
+              <Link className="home-text-link" href="/contact">Ask for a quote <ArrowUpRight size={16} aria-hidden="true" /></Link>
+            </div>
           </div>
           <dl className="home-resume-list" data-reveal>
-            <div><dt>Focus</dt><dd><strong>Design and full-stack development</strong><p>{site.summary}</p></dd></div>
-            {projects.slice(0,2).map(({ slug, title, description, category }) => (
-              <div key={slug}><dt>{category}</dt><dd><Link href={`/works/${slug}`}>{title} <ArrowUpRight size={14} aria-hidden="true" /></Link><p>{description}</p></dd></div>
-            ))}
-            <div><dt>Tools</dt><dd><ul className="tag-list">{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul></dd></div>
+            <div><dt>Enquiries</dt><dd><strong>Service websites</strong><p>I organise your offers, show examples of your work and make it easy to request a quote.</p></dd></div>
+            <div><dt>Sales</dt><dd><strong>Online stores</strong><p>I design product pages, set up filters and connect the cart to checkout.</p></dd></div>
+            <div><dt>Operations</dt><dd><strong>Web apps and dashboards</strong><p>I build booking forms and dashboards so your team can track requests in one place.</p></dd></div>
+            <div><dt>Support</dt><dd><strong>Website care</strong><p>I fix issues, update pages and check how the site works on phones after launch.</p></dd></div>
           </dl>
         </div>
       </section>

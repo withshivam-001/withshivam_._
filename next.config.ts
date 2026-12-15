@@ -3,6 +3,7 @@ import { join } from "node:path";
 import type { NextConfig } from "next";
 
 const redirects = {
+  "/resume": "/services",
   "/AboutMe": "/about",
   "/Projects": "/works",
   "/ContactMe": "/contact",

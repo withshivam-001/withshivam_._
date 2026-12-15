@@ -7,7 +7,7 @@ export const profile = {
   about: "I prototype in Figma and build with TypeScript, React and Node.js. That lets me check how a screen behaves when data is missing, a request fails or someone returns to finish a task.",
   email: "arjunvishwkarna001@gmail.com",
   portrait: "/images/profile/shivam.webp",
-  resume: "/documents/shivam-vishwakarma-resume.pdf",
+  guide: "/documents/services-and-pricing.pdf",
   social: [
     { label: "GitHub", href: "https://github.com/withshivam-001" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/withshivam" },
@@ -35,6 +35,5 @@ export const navigation = [
   { href: "/services", label: "Services", primary: true },
   { href: "/about", label: "About", primary: true },
   { href: "/contact", label: "Contact", primary: true },
-  { href: "/resume", label: "Résumé" },
   { href: "/blog", label: "Journal" },
 ];
