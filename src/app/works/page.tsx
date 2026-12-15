@@ -2,6 +2,7 @@ import { getPortfolio } from "@/lib/portfolio-content";
 import { pageMetadata, siteUrl } from "@/lib/metadata";
 import { WorkBrowser } from "@/components/work/work-browser";
 import "./works.css";
+import "./archive.css";
 
 export const metadata = pageMetadata(
   "Website & web app design portfolio | Shivam",
@@ -29,7 +30,7 @@ export default async function WorksPage() {
           __html: JSON.stringify(collection).replace(/</g, "\\u003c"),
         }}
       />
-      <WorkBrowser projects={projects} intro={site.workIntro} />
+      <WorkBrowser projects={projects} intro={site.workIntro} email={site.email} />
     </section>
   );
 }

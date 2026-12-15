@@ -11,10 +11,12 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 export function Navigation({
   status,
   offers,
+  email,
   label,
 }: {
   offers: { id: string; title: string }[];
   status: string;
+  email: string;
   label: string;
 }) {
   const pathname = usePathname();
@@ -38,7 +40,8 @@ export function Navigation({
     const element = header.current;
     if (!element) return;
     const synchronize = () => {
-      const scrolled = window.scrollY > 24;
+      const scrolled = pathname === "/works" || window.scrollY > 24;
+      if (pathname === "/works") element.toggleAttribute("data-work-top", window.scrollY <= 24);
       element.toggleAttribute("data-hero-scrolled", scrolled);
       if (!scrolled && servicesMenu.current) servicesMenu.current.open = false;
     };
@@ -56,6 +59,7 @@ export function Navigation({
       document.removeEventListener("pointerdown", dismiss);
       document.removeEventListener("focusin", dismiss);
       element.removeAttribute("data-hero-scrolled");
+      element.removeAttribute("data-work-top");
     };
   }, [pathname]);
 
@@ -102,6 +106,7 @@ export function Navigation({
     <header
       className="site-header"
       ref={header}
+      data-hero-scrolled={pathname === "/works" ? "" : undefined}
       data-hero-home={pathname === "/" ? "" : undefined}
     >
       <div className="shell header-inner">
@@ -120,6 +125,12 @@ export function Navigation({
           </span>
           <span className="brand-short">Shivam.</span>
         </Link>
+        {pathname === "/works" && (
+          <div className="work-availability">
+            <span className="status" data-status={status}>{label}</span>
+            <a href={"mailto:" + email}>{email}</a>
+          </div>
+        )}
         <div className="header-navigation">
           <nav className="scroll-nav" aria-label="Page navigation">
             <Link

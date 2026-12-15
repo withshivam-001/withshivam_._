@@ -68,6 +68,7 @@ export default async function RootLayout({
           Skip to content
         </a>
         <Navigation
+          email={site.email}
           offers={panels.services.map(({ id, title }) => ({ id, title }))}
           status={status.status}
           label={status.label}
