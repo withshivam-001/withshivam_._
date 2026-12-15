@@ -6,60 +6,44 @@ export const defaultMedia = {
   discoverImage: "/images/process/discover.webp",
   launchImage: "/images/process/launch.webp",
 };
-const descriptions = [
-  "Clear, responsive websites designed around your content and audience.",
-  "Fast web apps with the interface, APIs, and data built together.",
-  "User flows, prototypes, and accessible interfaces for the tasks that matter.",
-  "Product browsing, checkout flows, and the integrations behind them.",
-  "Performance tuning, accessibility fixes, and updates after launch.",
-];
 export const defaultServices = {
-  heading: "Five things I do well",
-  intro:
-    "I design, build, and support websites and web apps from the first conversation through launch.",
-  pageHeading: "From first sketch to ongoing care.",
-  pageIntro:
-    "Design, development and support for websites that people use every day.",
+  heading: "What do you need help with?",
+  intro: "Choose a service to see an example. If your project spans more than one, tell me what you want visitors to be able to do.",
+  pageHeading: "Web design, development and ongoing support",
+  pageIntro: "Choose a starting point. I can plan the pages, design a flow, build from Figma or help with an existing site.",
   services: offers.map((offer, i) => ({
     ...offer,
-    description: descriptions[i],
+    description: offer.lead,
     tone: ["sand", "violet", "green", "plum", "blue"][i],
-    image:
-      "/images/projects/" +
-      (offer.id === "web-design"
-        ? "WebDesign"
-        : offer.id === "ui-ux"
-          ? "UIUX"
-          : offer.image) +
-      ".webp",
-    alt: offer.title + " project preview",
+    image: "/images/projects/" + offer.image + ".webp",
+    alt: ["Common Table restaurant website", "Folio Ledger invoice dashboard", "UI screens and mobile prototype", "Canopy online plant store", "Relay service status overview"][i],
   })),
 };
 export type Panels = typeof defaultServices;
 const principles = [
   {
     label: "Clarity",
-    title: "Give every screen a clear next step.",
+    title: "Is the next step clear?",
     detail:
-      "I start with the task someone came to do, then shape the content and navigation around it.",
+      "I follow the main task from the first page to the final confirmation.",
   },
   {
     label: "Accessibility",
-    title: "Make room for different ways of using the web.",
+    title: "Can someone use the page with a keyboard?",
     detail:
-      "I check keyboard paths, focus states, contrast, and touch targets as the interface takes shape.",
+      "I check focus, contrast and touch targets alongside the layout.",
   },
   {
     label: "Craft",
-    title: "Work through the states between the screens.",
+    title: "What if the page has no data yet?",
     detail:
-      "Loading, empty results, and errors deserve the same attention as the first impression.",
+      "I design loading, empty and error states alongside the main screen.",
   },
   {
     label: "Performance",
-    title: "Keep the experience quick on everyday devices.",
+    title: "What slows the page down?",
     detail:
-      "I check image sizes, page weight, and responsiveness before handing over a build.",
+      "I check image sizes, page weight and responsiveness on different screens.",
   },
 ];
 
@@ -67,43 +51,41 @@ const gallery = [
   {
     image: "/images/process/discover.webp",
     alt: "Two people reviewing interface sketches at a table",
-    caption: "Sketch the flow",
-    description: "Start with the decisions a visitor needs to make.",
+    caption: "Sketch",
+    description: "What information helps a visitor decide?",
   },
   {
     image: "/images/projects/fieldnotes.webp",
     alt: "The Fieldnotes interface on a desktop monitor",
-    caption: "Prototype the interface",
+    caption: "Prototype",
     description:
-      "Explore how the content, layout, and interactions fit together.",
+      "In Fieldnotes, check where the owner and review date appear.",
   },
   {
     image: "/images/process/launch.webp",
     alt: "A website displayed on a laptop and a phone",
-    caption: "Check the real experience",
-    description: "Walk through the same task on a phone and a larger screen.",
+    caption: "Review",
+    description: "Follow the same task on a phone and a larger display.",
   },
 ];
 
 export const defaultAbout = {
   bio: profile.about,
-  homeTitle: "I’m Shivam.",
-  homeSubtitle: "I make websites that feel easy to use.",
+  homeTitle: "I work on both",
+  homeSubtitle: "sides of the screen.",
   homeImage: "/images/profile/NewProfilePic.png",
-  heading: "I design interfaces and build the apps behind them.",
-  intro:
-    "I’m Shivam, a full-stack developer and UI/UX designer. I work from the first Figma prototype through the details of a working release.",
+  heading: "I’m Shivam. I design interfaces and build the software behind them.",
+  intro: "I can join at the first sketch, work from a Figma file or review an existing site. We’ll start with the task someone needs to finish.",
   portrait: "/images/profile/profilepic.webp",
-  storyTitle: "From prototype to production",
-  story:
-    "I like being involved on both sides of a project. A design decision about a form, a filter, or a loading state often changes how the data and code need to work.",
-  principlesTitle: "What guides my work",
-  principlesIntro: "Four checks I return to before a project goes live.",
+  storyTitle: "What happens after someone clicks?",
+  story: "For example, a booking screen needs to explain what happens if a time is taken before confirmation. In Tempo Room, I explore where that message belongs and how someone could choose another slot.",
+  principlesTitle: "Four checks I make before launch",
+  principlesIntro: "I walk through one real task at a time, from the first click to confirmation.",
   principles,
-  galleryTitle: "Inside the process",
+  galleryTitle: "From sketch to screen",
   gallery,
   layout: "grid",
-  contactTitle: "What would you like to build?",
+  contactTitle: "What would you like someone to do on your site?",
   contactImage: "/images/process/launch.webp",
 };
 export type AboutContent = typeof defaultAbout;

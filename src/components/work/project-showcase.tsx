@@ -86,13 +86,13 @@ export function ProjectShowcase({
               </span>
             </Link>
             <div className="work-info">
-              <p className="eyebrow work-index">{project.category}</p>
+              <p className="eyebrow work-index">{project.kind === "concept" ? "Concept · " : ""}{project.category}</p>
               <h3>{project.title}</h3>
               <p className="work-description">{project.description}</p>
               <Tags items={project.technologies} />
               <div className="work-links">
                 <Link className="work-case-link" href={href} prefetch={false}>
-                  View case study <ArrowUpRight size={16} aria-hidden="true" />
+                  {project.kind === "concept" ? "Explore " + project.title : "View case study"} <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
                 {project.repository && (
                   <a href={project.repository} target="_blank" rel="noreferrer">

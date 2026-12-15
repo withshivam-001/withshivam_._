@@ -6,37 +6,57 @@ import { pageMetadata } from "@/lib/metadata";
 import { Showcase, Platforms } from "./showcase";
 import "./offers.css";
 export const metadata = pageMetadata(
-  "Services",
-  "Website design, development and ongoing care with Shivam.",
+  "Web design, development & support | Shivam",
+  "Compare web design, app development, UI/UX, online store and website support services. See what each can include and choose a starting point.",
   "/services",
 );
 const phases = [
-  ["Discover", "Agree on goals, content and scope."],
-  ["Design", "Explore layouts and review a working prototype."],
-  ["Build", "Bring the design into the browser and test it."],
-  ["Launch", "Publish, hand over and plan ongoing care."],
+  [
+    "Discover",
+    "Which visitor task matters most?"
+  ],
+  [
+    "Design",
+    "Which screens and states need a review?"
+  ],
+  [
+    "Build",
+    "Which tools need to exchange information?"
+  ],
+  [
+    "Launch",
+    "What will your team update after handover?"
+  ]
 ];
 const faqs = [
   [
-    "Can you look after an existing site?",
-    "Yes. Send its address and the changes you have in mind. I’ll review the setup before proposing a care plan.",
+    "Can you take over a site built by someone else?",
+    "Send me the public URL, the platform if you know it and the changes you need. I’ll review the setup before suggesting ongoing support."
   ],
   [
-    "What does ongoing care include?",
-    "We agree on a list of routine updates, checks and fixes. Larger additions can be scoped separately.",
+    "Which updates can a care plan cover?",
+    "A plan can cover content changes, small fixes and performance checks. We agree on recurring tasks first and scope larger features separately."
   ],
   [
-    "Which platform should I choose?",
-    "That depends on your content, integrations and who will maintain the site. We can compare options during discovery.",
+    "How do we choose the technology?",
+    "Start with who will edit the site and which tools it needs to connect to. We can compare the options once we know what your team needs to manage."
   ],
   [
-    "How long will my project take?",
-    "I’ll suggest a schedule once we’ve reviewed the pages, features and content.",
+    "What affects the launch date?",
+    "The number of pages, how ready the content is, review time and any integrations all affect timing. I’ll suggest a schedule for the first release."
   ],
   [
-    "How do I get a quote?",
-    "Use the enquiry form to share your goals, preferred timing and budget. I’ll reply by email.",
+    "What do you need to prepare a quote?",
+    "Tell me the main goal, essential pages or features, and any timing or budget constraints. If something is undecided, leave it open and we can discuss it."
   ],
+  [
+    "Can I enquire before I know my budget?",
+    "Yes. Choose “Let’s discuss” in the form. Tell me what the first version needs to do and which parts could wait."
+  ],
+  [
+    "Will I be able to update the site myself?",
+    "Tell me which pages you need to edit. We can discuss a content management system and agree on what the handover will cover."
+  ]
 ];
 export default async function ServicesPage() {
   const { site, panels } = await getPortfolio();
@@ -49,7 +69,7 @@ export default async function ServicesPage() {
         <div>
           <p>{panels.pageIntro}</p>
           <Link className="offer-action" href="/contact">
-            Start a project <b>↗</b>
+            Describe your project <b>↗</b>
           </Link>
         </div>
       </header>
@@ -67,7 +87,7 @@ export default async function ServicesPage() {
       <Platforms />
       <section className="offer-block">
         <small>THE PROCESS</small>
-        <h2>From first call to launch</h2>
+        <h2>What we’ll decide together</h2>
         <div className="offer-tiles phases">
           {phases.map(([t, d], i) => (
             <article key={t}>
@@ -81,9 +101,10 @@ export default async function ServicesPage() {
       <section className="offer-end">
         <div>
           <small>START A CONVERSATION</small>
-          <h2>What does your site need next?</h2>
+          <h2>Have a project in mind?</h2>
+          <p>Send your priorities and any timing constraints. I’ll follow up by email.</p>
           <Link className="offer-action" href="/contact">
-            Request a quote <b>↗</b>
+            Request a project quote <b>↗</b>
           </Link>{" "}
           <a href={"mailto:" + site.email}>{site.email}</a>
         </div>

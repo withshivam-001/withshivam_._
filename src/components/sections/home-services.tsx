@@ -18,7 +18,7 @@ export function HomeServices({ panels }: { panels: Panels }) {
         <div>
           <p>{panels.intro}</p>
           <Link className="text-link" href="/services">
-            All services <ArrowUpRight size={16} aria-hidden="true" />
+            Compare all services <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -70,10 +70,10 @@ export function HomeServices({ panels }: { panels: Panels }) {
           <figcaption className="home-service-caption">
             <span aria-hidden="true">0{selected + 1} / 05</span>
             <Link
-              href={"/services#" + service.id}
+              href={"/services/" + service.slug}
               aria-label={`Service details for ${service.title}`}
             >
-              Service details <ArrowUpRight size={16} aria-hidden="true" />
+              Explore {service.title.toLowerCase()} <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </figcaption>
         </figure>

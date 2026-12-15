@@ -12,25 +12,23 @@ import {
   summarize,
 } from "@/data/articles";
 import { defaultAbout, defaultMedia, defaultServices } from "@/data/editorial";
+import previous from "./previous-defaults.json";
 import { profile } from "@/data/profile";
 
 export const siteDefaults = {
-  hero: "The **creative mind** behind websites that inspire, engage, and convert.",
-  strengths:
-    "CREATIVE MINDS, SMART DESIGNS\nSMART CODE, SMOOTH EXPERIENCES\nMADE TO STAND OUT, NOT FIT IN",
+  hero: "I design and build **websites, online stores and web apps**, from the first Figma layout to the working code.",
+  strengths: "Website design in Figma\nWeb apps in React and Next.js\nUpdates and support after launch",
   role: profile.role,
   summary: profile.summary,
   github: profile.social[0].href,
   linkedin: profile.social[1].href,
   whatsapp: profile.social[2].href,
-  intro:
-    "I like solving problems where the design and the code inform each other. My focus is on clear user flows, useful interfaces, and software that’s easy to work on after it ships.",
+  intro: "A booking form needs more than an available time. What happens if the slot fills while someone is choosing it? I work through those details in the design and the code, so people know what to do next.",
   about: profile.about,
-  workIntro:
-    "A collection of interfaces and web applications, from reading and research tools to commerce and client workspaces.",
+  workIntro: "Explore website and app concepts by the job each interface helps someone finish. Start with a product, a booking or a dashboard.",
   email: profile.email,
   recipient: "",
-  footerEmail: "arjunvishwkarna001@gmail.com",
+  footerEmail: profile.email,
 };
 export type SiteSettings = typeof siteDefaults;
 export function socialLinks(site: SiteSettings) {
@@ -195,27 +193,70 @@ export async function saveEntry(
     db.close();
   }
 }
+// Older admin forms saved whole records, including untouched default text.
+// Upgrade matching fields at read time without rewriting the owner’s storage.
+function upgrade<T extends object>(defaults: T, saved: Partial<T>, before: Partial<T>) {
+  const result = { ...defaults, ...saved };
+  for (const key of Object.keys(before) as (keyof T)[]) {
+    if (saved[key] === before[key]) result[key] = defaults[key];
+  }
+  return result;
+}
+
+const screenFiles = new Set<string>(JSON.parse(process.env.PROJECT_SCREEN_FILES || "[]"));
+const screenPath = "/images/projects/screens/";
+
+function availableImages(project: Project): Project {
+  return {
+    ...project,
+    screenshots: project.screenshots?.filter(({ src }) =>
+      !src.startsWith(screenPath) || screenFiles.has(src.slice(screenPath.length))
+    ),
+  };
+}
+
 export const getPortfolio = cache(async () => {
   // Read the current owner edits once per request, including on self-hosted SQLite.
   await connection();
   const records = await entries();
   const collection = new Map(seeds.map((p) => [p.slug, p]));
-  for (const [field, value] of Object.entries(records))
-    if (field.startsWith("project-") && "slug" in value)
-      collection.set(value.slug, value as Project);
-  const site = { ...siteDefaults, ...(records.settings as SiteSettings) };
+  for (const [field, value] of Object.entries(records)) {
+    if (field.startsWith("project-") && "slug" in value) {
+      const saved = value as Project;
+      const seed = collection.get(saved.slug);
+      const before = previous.projects[saved.slug as keyof typeof previous.projects];
+      const project = seed && before && !saved.edited && saved.kind === "concept"
+        ? upgrade<Project>(seed, saved, before)
+        : saved;
+      if (seed && !saved.edited && (project.title !== seed.title || project.category !== seed.category)) {
+        project.headline = project.seoTitle = project.seoDescription = undefined;
+      }
+      collection.set(saved.slug, project);
+    }
+  }
+  const site = upgrade<SiteSettings>(siteDefaults, (records.settings as SiteSettings) || {}, previous.site);
+  const storedPanels = records.services as Partial<typeof defaultServices> | undefined;
+  const services = defaultServices.services.map((base) => {
+    const saved = storedPanels?.services?.find((item) => item.id === base.id);
+    if (!saved) return base;
+    const before = previous.services.find(item => item.id === base.id);
+    const panel = upgrade(base, saved, before || {});
+    // Preserve uploaded artwork. The first version referred to a missing file.
+    if (panel.image === "/images/projects/WebDesign.webp") panel.image = base.image;
+    return { ...panel, slug: base.slug };
+  });
   const aboutPage = {
     ...defaultAbout,
     bio: site.about,
     ...(records.about as Partial<typeof defaultAbout>),
   };
   return {
-    projects: [...collection.values()],
+    projects: [...collection.values()].map(availableImages),
     media: { ...defaultMedia, ...(records.media as typeof defaultMedia) },
     aboutPage,
     panels: {
-      ...defaultServices,
-      ...(records.services as typeof defaultServices),
+      ...upgrade(defaultServices, storedPanels || {}, previous.panels),
+      services,
     },
     site: { ...site, about: aboutPage.bio },
   };

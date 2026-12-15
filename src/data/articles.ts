@@ -22,6 +22,9 @@ export type Article = {
   image: string;
   date: string;
   updatedAt?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  related?: { label: string; href: string }[];
   readTime: string;
   shortDesc: string;
   author: string;

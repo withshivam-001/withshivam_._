@@ -59,6 +59,27 @@ export function Navigation({
     };
   }, [pathname]);
 
+  function returnHome(event: MouseEvent<HTMLAnchorElement>) {
+    if (pathname !== "/" || event.button !== 0 || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    closeMenu();
+    if (location.hash || location.search) history.replaceState(history.state, "", "/");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.scrollY > 1) {
+      window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
+      return;
+    }
+    if (reduced) return;
+    // Revisit the opening without fetching another copy of the current page.
+    document.querySelector(".hero-inner")?.getAnimations({ subtree: true }).forEach(animation => {
+      if (animation instanceof CSSAnimation && animation.animationName.startsWith("home-enter-")) {
+        animation.currentTime = 0;
+        animation.play();
+      }
+    });
+  }
+
   function openMenu(event: MouseEvent<HTMLButtonElement>) {
     event.preventDefault();
     const menu = dialog.current;
@@ -88,6 +109,7 @@ export function Navigation({
           className="wordmark"
           href="/"
           aria-label="Shivam home"
+          onClick={returnHome}
           prefetch={false}
         >
           <span className="brand-mark" aria-hidden="true">
@@ -104,7 +126,7 @@ export function Navigation({
               href="/works"
               aria-current={active("/works") ? "page" : undefined}
             >
-              Works
+              Work
             </Link>
             <details
               ref={servicesMenu}
@@ -199,12 +221,12 @@ export function Navigation({
       >
         <div className="shell menu-inner">
           <div className="menu-top">
-            <span className="wordmark">
+            <Link className="wordmark" href="/" onClick={returnHome} aria-label="Shivam home">
               <span className="brand-mark" aria-hidden="true">
                 sv.
               </span>{" "}
               withshivam.
-            </span>
+            </Link>
             <form method="dialog">
               <button className="menu-toggle" type="submit" ref={closeButton}>
                 Close <i className="menu-glyph" aria-hidden="true" />

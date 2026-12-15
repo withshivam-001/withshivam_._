@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import type { Project } from "@/data/projects";
+import { workFilters, type Project } from "@/data/projects";
 export function WorkBrowser({
   projects,
   intro,
@@ -12,18 +12,19 @@ export function WorkBrowser({
 }) {
   const [platform, setPlatform] = useState("All"),
     [view, setView] = useState("Grid");
+  const group = (p: Project) => p.collection || "Other projects";
   const platforms = [
     "All",
-    ...new Set(projects.map((p) => p.technologies[0]).filter(Boolean)),
+    ...[...workFilters, "Other projects"].filter(name => projects.some(p => group(p) === name)),
   ];
   const visible = projects.filter(
-    (p) => platform === "All" || p.technologies[0] === platform,
+    (p) => platform === "All" || group(p) === platform,
   );
   return (
     <>
       <header className="archive-intro">
         <div>
-          <h1>Work</h1>
+          <h1>Website and web app projects</h1>
           <span role="status">
             Showing {visible.length}{" "}
             {visible.length === 1 ? "project" : "projects"}
@@ -31,13 +32,14 @@ export function WorkBrowser({
         </div>
         <div>
           <p>{intro}</p>
+          <p className="archive-note">Design concepts show a proposed solution and what I would test next.</p>
           <Link className="text-link" href="/contact">
-            Talk about your project ↗
+            Discuss a similar project ↗
           </Link>
         </div>
       </header>
       <div className="archive-tools">
-        <div role="group" aria-label="Filter by platform">
+        <div role="group" aria-label="Filter by project type">
           {platforms.map((name) => (
             <button
               key={name}
@@ -48,7 +50,7 @@ export function WorkBrowser({
               <small>
                 {name === "All"
                   ? projects.length
-                  : projects.filter((p) => p.technologies[0] === name).length}
+                  : projects.filter((p) => group(p) === name).length}
               </small>
             </button>
           ))}
@@ -56,11 +58,11 @@ export function WorkBrowser({
         <div role="group" aria-label="Project layout">
           {["Grid", "Index"].map((x) => (
             <button
-              key={x}
+              key={x === "Index" ? "List" : x}
               onClick={() => setView(x)}
               aria-pressed={view === x}
             >
-              {x}
+              {x === "Index" ? "List" : x}
             </button>
           ))}
         </div>
@@ -88,8 +90,9 @@ export function WorkBrowser({
             </div>
             <div>
               <h2>{p.title}</h2>
+              <p className="archive-question">{p.description}</p>
               <p>
-                {p.category} · {p.technologies[0]}
+                {p.kind === "concept" ? "Concept · " : ""}{p.category} · {p.technologies[0]}
               </p>
             </div>
             <span aria-hidden="true">↗</span>

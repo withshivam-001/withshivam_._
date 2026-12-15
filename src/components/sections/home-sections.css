@@ -150,3 +150,10 @@ main:has(.home-contact) + .site-footer .footer-main { display: none; }
   .home-service-description { grid-column: 2; }
   .home-resume-list > div { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+.home-contact-card h2 { max-width: 15ch; font-size: clamp(2.2rem, 4.1vw, 4.7rem); }
+.home-contact-card > p { color: #e6ddd5; max-width: 37ch; margin: 1rem 0; }
+.home-service-title { letter-spacing: -.06em; }
+.home-service-caption a { text-align: right; text-wrap: balance; }
+@media(min-width:761px) { .home-service-title { font-size: clamp(1.25rem, 2.9vw, 3.2rem); } }

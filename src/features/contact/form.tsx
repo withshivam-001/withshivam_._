@@ -8,24 +8,24 @@ const groups = [
     "Project type",
     "Landing page",
     "Business website",
-    "Web application",
+    "Web app",
     "Online store",
-    "Not sure yet",
+    "Still deciding",
   ],
   [
-    "Budget (USD)",
-    "$350–800",
-    "$800–1,500",
-    "$1,500–3,000",
+    "Estimated budget in USD",
+    "$350 to under $800",
+    "$800 to under $1,500",
+    "$1,500 to $3,000",
     "Over $3,000",
     "Let’s discuss",
   ],
   [
-    "Ideal launch",
+    "Preferred launch",
     "As soon as possible",
     "1–3 months",
     "3–6 months",
-    "Just planning",
+    "Still planning",
   ],
 ];
 export function ContactForm({
@@ -33,7 +33,7 @@ export function ContactForm({
   mode,
   contactEmail,
 }: {
-  offers:{id:string;slug:string;title:string}[];
+  offers:{id:string;slug:string;title:string;help:string}[];
   contactEmail: string;
   initialService: string;
   mode: "email" | "outbox" | "disabled" | "inbox";
@@ -92,7 +92,7 @@ export function ContactForm({
       const h = heading.current;
       h?.focus({ preventScroll: true });
       if (window.matchMedia("(max-width: 800px)").matches)
-        h?.scrollIntoView({ block: "start", behavior: "instant" });
+        h?.closest("form")?.scrollIntoView({ block: "start", behavior: "instant" });
     });
   }
   async function submit(e: FormEvent) {
@@ -182,18 +182,17 @@ export function ContactForm({
         <h2 ref={heading} tabIndex={-1}>
           {
             [
-              "What can I help with?",
-              "Tell me about the scope.",
-              "Where can I reach you?",
-              "Review your enquiry.",
+              "What do you need help with?",
+              "What are you planning?",
+              "How can I reach you?",
+              "Does everything look right?",
             ][step]
           }
         </h2>
         {step === 0 && (
           <>
             <p>
-              Choose all the services you need, or continue if you’d like some
-              guidance.
+              Choose as many services as you need, or continue if you’re unsure.
             </p>
             <div className="brief-options">
               {offers.map((o) => (
@@ -210,12 +209,13 @@ export function ContactForm({
                   }
                 >
                   {selected.includes(o.id) ? "✓ " : "+ "}
-                  {o.title}
+                  {o.title} — {o.help}
                 </button>
               ))}
             </div>
           </>
         )}
+        {step === 1 && <p>A rough idea is fine. You can skip any of these questions.</p>}
         {step === 1 &&
           groups.map(([label, ...options], i) => (
             <fieldset key={label}>
@@ -227,7 +227,7 @@ export function ContactForm({
                     type="button"
                     aria-pressed={scope[i] === o}
                     onClick={() =>
-                      setScope((s) => s.map((x, j) => (i === j ? o : x)))
+                      setScope((s) => s.map((x, j) => (i === j ? (x === o ? "" : o) : x)))
                     }
                   >
                     {o}
@@ -277,10 +277,11 @@ export function ContactForm({
             ))}
             <div className="field">
               <label htmlFor="brief-message">
-                Anything else I should know? (optional)
+                Project notes (optional)
               </label>
               <textarea
                 id="brief-message"
+                placeholder="What should the visitor be able to do? Include links, problems or must-have features."
                 rows={4}
                 maxLength={1600}
                 value={person.brief}
@@ -301,7 +302,7 @@ export function ContactForm({
                   onClick={() => go(i)}
                   aria-label={"Edit " + title}
                 >
-                  Edit
+                  Edit {["services", "scope", "contact details"][i]}
                 </button>
                 <strong>{title}</strong>
                 <p>{value}</p>
@@ -316,6 +317,7 @@ export function ContactForm({
           </>
         )}
       </div>
+      {step === 3 && <p className="brief-privacy">I’ll use these details to review your enquiry and reply by email.</p>}
       <div className="contact-trap" aria-hidden>
         <label>
           Leave empty
@@ -335,7 +337,7 @@ export function ContactForm({
         )}
         <button className="offer-action" disabled={pending} type="submit">
           {step < 3
-            ? "Continue"
+            ? ["Project scope", "Your details", "Review enquiry"][step]
             : pending
               ? "Sending…"
               : mode === "disabled"
@@ -347,7 +349,7 @@ export function ContactForm({
         </button>
       </div>
       <p role="status">{notice}</p>
-      {notice && <a href={draft}>Open this enquiry in your email app</a>}
+      {notice && <a href={draft}>Open email draft</a>}
     </form>
   );
 }

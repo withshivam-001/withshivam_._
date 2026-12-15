@@ -11,8 +11,8 @@ export async function generateMetadata({ params }: Context) {
   const p = projects.find((item) => item.slug === slug);
   if (!p) notFound();
   return pageMetadata(
-    p.title + " — " + p.category,
-    p.description,
+    p.seoTitle || p.title + " — " + p.category + " | Shivam",
+    p.seoDescription || p.description,
     "/works/" + slug,
     p.cover,
   );
@@ -40,11 +40,16 @@ function Picture({
 }
 export default async function ProjectPage({ params }: Context) {
   const { slug } = await params;
-  const { projects } = await getPortfolio();
+  const { projects, panels } = await getPortfolio();
   const index = projects.findIndex((p) => p.slug === slug);
   if (index < 0) notFound();
   const p = projects[index],
     next = projects[(index + 1) % projects.length];
+  const service = panels.services.find(item => item.id === p.serviceId);
+  const concept = p.kind === "concept";
+  const gallery = (p.screenshots || []).filter((img, i, all) =>
+    img.src !== p.cover && all.findIndex(other => other.src === img.src) === i
+  );
   const schema = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -66,7 +71,8 @@ export default async function ProjectPage({ params }: Context) {
         <Link className="text-link" href="/works">
           ← All work
         </Link>
-        <h1>{p.title}</h1>
+        <p className="eyebrow">{concept ? "Design concept" : "Project case study"}</p>
+        <h1>{p.headline || p.title + " — " + p.category}</h1>
         <p>{p.description}</p>
       </header>
       <figure className="story-hero">
@@ -78,73 +84,61 @@ export default async function ProjectPage({ params }: Context) {
           <dd>{p.category}</dd>
         </div>
         <div>
-          <dt>Platform</dt>
-          <dd>{p.technologies[0]}</dd>
+          <dt>Status</dt>
+          <dd>{concept ? "Design concept" : "Documented project"}</dd>
         </div>
         <div>
-          <dt>Tools</dt>
+          <dt>{concept ? "Proposed stack" : "Tools"}</dt>
           <dd>{p.technologies.join(" · ")}</dd>
         </div>
       </dl>
       <div className="story-columns">
         <section data-reveal>
-          <h2>The brief</h2>
+          <h2>The design question</h2>
           <p>{p.problem}</p>
-          <p>{p.objective}</p>
+          {p.description !== p.objective && <p>{p.objective}</p>}
         </section>
         <section data-reveal>
-          <h2>My approach</h2>
+          <h2>How I approached it</h2>
           <p>{p.approach}</p>
         </section>
       </div>
-      <section className="story-preview" data-reveal>
-        <h2>{p.live ? "The live site" : "Interface preview"}</h2>
-        {p.live && (
-          <a
-            className="text-link"
-            href={p.live}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Visit website ↗
-          </a>
-        )}
-        <div className="story-window">
-          <div aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </div>
-          <Picture
-            src={p.screenshots?.[0]?.src || p.cover}
-            alt={p.screenshots?.[0]?.alt || p.coverAlt}
-          />
-        </div>
-      </section>
-      <section className="story-result" data-reveal>
-        <h2>The result</h2>
-        <div>
-          <p>{p.result || p.description}</p>
-          <ul>
-            {p.features.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-      {!!p.screenshots?.length && (
+      {gallery.length > 0 && (
         <section className="story-gallery" data-reveal>
-          <h2>More of the site</h2>
+          <h2>Explore the screens</h2>
           <div>
-            {p.screenshots.map((img, i) => (
-              <figure key={i}>
-                <Picture {...img} />
-                <figcaption>{img.alt}</figcaption>
-              </figure>
-            ))}
+            {gallery.map((img) => {
+              const caption = img.src.startsWith("/images/projects/screens/")
+                ? p.captions?.[img.src.endsWith("-detail.webp") ? 1 : 0]
+                : undefined;
+              return (
+                <figure key={img.src}>
+                  <Picture {...img} />
+                  <figcaption>{caption || img.alt}</figcaption>
+                </figure>
+              );
+            })}
           </div>
         </section>
       )}
+      <section className="story-result" data-reveal>
+        <div>
+          <h2>{concept ? "Proposed features" : "Features"}</h2>
+          <ul>{p.features.map((item) => <li key={item}>{item}</li>)}</ul>
+        </div>
+        <div>
+          {p.result && <>
+            <h2>{concept ? "What I would test next" : "The result"}</h2>
+            <p>{p.result}</p>
+          </>}
+          <div className="actions">
+            <Link className="button button-dark" href={p.serviceId ? "/contact?service=" + p.serviceId : "/contact"}>{p.cta || "Discuss a similar project"} ↗</Link>
+            {service && <Link className="text-link" href={"/services/" + service.slug}>Explore {service.title.toLowerCase()} ↗</Link>}
+            {p.live && <a className="text-link" href={p.live} target="_blank" rel="noreferrer">Visit website ↗</a>}
+            {p.repository && <a className="text-link" href={p.repository}>View repository ↗</a>}
+          </div>
+        </div>
+      </section>
       <Link className="story-next" href={"/works/" + next.slug}>
         <span>Next project</span>
         <strong>{next.title} ↗</strong>

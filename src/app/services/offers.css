@@ -14,3 +14,23 @@
 
 .brief-aside .brief-mobile-start{display:none}
 @media(max-width:800px){.brief-aside .brief-mobile-start{display:table;margin:.85rem 0;padding:.7rem 1rem;border-radius:100px;color:white;background:var(--ink);text-decoration:none}.brief-card,.brief-card h2,.brief-card input,.brief-card textarea{scroll-margin-top:calc(var(--header-height,64px) + 1rem)}.brief-card .field :is(input,textarea){font-size:16px}.brief-options button,.brief-controls button,.brief-review button{min-height:44px;touch-action:manipulation}.brief-review button{padding-inline:.65rem}}
+
+
+.service-options { display: flex; align-items: flex-start; flex-direction: column; gap: 1rem; margin-top: 1.25rem; }
+.service-options .offer-action { margin-top: 0; }
+.tool-decision { line-height: 1.6; margin: 1rem 0 2rem; max-width: 60ch; }
+.brief-aside h1, .offer-panel h2, .offer-intro h1 { text-wrap: balance; overflow-wrap: anywhere; }
+.brief-aside h1 { font-size: clamp(2.4rem, 5.1vw, 5.8rem); }
+.brief-options button { white-space: normal; text-align: left; text-wrap: pretty; }
+.brief-aside .brief-advice { margin: 1.1rem 0; }
+.brief-advice summary { cursor: pointer; font-weight: 650; }
+.brief-review button { text-align: right; }
+.brief-privacy { color: var(--muted); font-size: .92rem; margin-top: .9rem; }
+@media(max-width:540px) {
+  .brief-review { grid-template-columns: 1fr auto; }
+  .brief-review button { font-size: .8rem; max-width: 8rem; white-space: normal; }
+  .brief-controls { flex-wrap: wrap; }
+}
+
+.brief-aside .brief-guide { display: block; margin-bottom: .85rem; }
+@media(max-width: 800px) { .brief-card#enquiry-form { scroll-margin-top: calc(var(--header-height, 64px) + 1rem); } }

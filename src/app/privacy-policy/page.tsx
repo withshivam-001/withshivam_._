@@ -1,17 +1,24 @@
 import Link from "next/link";
+import { getPortfolio } from "@/lib/portfolio-content";
 import { PageHeading } from "@/components/motion/title";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("Privacy", "How withshivam handles contact messages and site data.", "/privacy-policy");
+export const metadata = pageMetadata(
+  "Privacy and contact form data | Shivam",
+  "Read what the project form collects, how I use enquiries and how to contact me about your information.",
+  "/privacy-policy",
+);
 
-export default function PrivacyPage() {
+export default async function InformationPage() {
+  const { site } = await getPortfolio();
   return (
     <article className="shell inner-page">
-      <PageHeading label="Site information" title="Privacy." />
+      <PageHeading label="Site information" title="How I handle your enquiry" />
       <div className="policy detail-prose">
-        <section><h2>Contact messages</h2><p>The contact form asks for your name, email address, project details, and an optional service. Shivam stores submissions in a private inbox to read and respond to enquiries. You can contact him to request removal. When email delivery is enabled, Resend processes messages on the site’s behalf.</p></section>
-        <section><h2>Abuse prevention</h2><p>The site uses short-lived request counters to limit spam. Its hosting provider may keep standard request logs. Some journal articles link to or embed media from external providers, which apply their own privacy practices.</p></section>
-        <section><h2>Questions</h2><p>For questions about your information, <Link href="/contact">contact Shivam</Link>.</p></section>
+        <section><h2>When you contact me</h2><p>I use your name, email and project details to review your enquiry and respond. You can include a website address and location. When inbox storage is enabled, the form saves a private copy. When email delivery is enabled, Resend processes the message.</p></section>
+        <section><h2>Spam prevention and external services</h2><p>The form uses short-lived counters to limit spam. Hosting services may keep request logs. External sites have their own privacy practices.</p></section>
+        <section><h2>Questions or removal requests</h2><p>Email <a href={"mailto:" + site.email}>{site.email}</a> about information you shared through this site.</p></section>
+        <Link href="/contact" className="text-link">Contact Shivam ↗</Link>
       </div>
     </article>
   );

@@ -1,25 +1,7 @@
-import { ArrowUpRight, Download } from "lucide-react";
-import Link from "next/link";
-import {getPortfolio} from "@/lib/portfolio-content";
-import { processSteps, services, skills } from "@/data/services";
+import { Download } from "lucide-react";
 
-export function ServiceList({ archive = false }: { archive?: boolean }) {
-  const Heading = archive ? "h2" : "h3";
-  return (
-    <ul className="service-list">
-      {services.map(({ slug, title, description, keyword, mark }) => (
-        <li key={slug} data-reveal>
-          <Link href={"/services/" + slug} className="service-row">
-            <span className="service-number">{mark}</span>
-            <div><Heading>{title}</Heading><p>{description}</p></div>
-            <span className="service-preview" aria-hidden="true">{keyword}</span>
-            <span className="service-icon" aria-hidden="true"><ArrowUpRight size={22} /></span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
+import {getPortfolio} from "@/lib/portfolio-content";
+import { processSteps, skills } from "@/data/services";
 
 export function Skills() {
   return (
@@ -58,6 +40,5 @@ export function Process() {
 
 export async function ResumeDownload({ className = "button button-outline" }: { className?: string }) {
   const {media}=await getPortfolio();
-  return <a className={className} href={media.cv} download><Download size={17} aria-hidden="true" /> Download résumé</a>;
+  return <a className={className} href={media.cv} download><Download size={17} aria-hidden="true" /> Download CV (PDF)</a>;
 }
-

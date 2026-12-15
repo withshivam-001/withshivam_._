@@ -4,7 +4,7 @@ import { useState, useTransition, type FormEvent } from "react";
 import { useFormStatus } from "react-dom";
 import Image from "next/image";
 import { ArrowRight, Eye, EyeOff, Upload } from "lucide-react";
-import type { Project } from "@/data/projects";
+import { workFilters, type Project } from "@/data/projects";
 import type { SiteSettings } from "@/lib/portfolio-content";
 import { login, publishProject, publishSettings } from "./actions";
 
@@ -161,6 +161,7 @@ function SiteFields({ site }: { site: SiteSettings }) {
         <Field
           name="footerEmail"
           label="Footer email"
+          hint="Use the public email above unless you want a separate footer address."
           type="email"
           value={site.footerEmail}
         />
@@ -336,6 +337,18 @@ function ProjectFields({ project: p }: { project?: Project }) {
       <input type="hidden" name="editing" value={p?.slug || ""} />
       <fieldset>
         <legend>Project details</legend>
+        <label>Project status
+          <select name="kind" defaultValue={p?.kind || "concept"}>
+            <option value="concept">Design concept</option>
+            <option value="documented">Documented project</option>
+          </select>
+        </label>
+        <label>Work filter
+          <select name="collection" defaultValue={p?.collection || ""}>
+            <option value="">Other projects</option>
+            {workFilters.map(item => <option key={item}>{item}</option>)}
+          </select>
+        </label>
         <Field name="title" label="Project name" value={p?.title} max={100} />
         <Field
           name="slug"
@@ -363,6 +376,9 @@ function ProjectFields({ project: p }: { project?: Project }) {
           rows={3}
           max={400}
         />
+        <Field name="headline" label="Page heading (optional)" value={p?.headline} max={180} optional hint="Defaults to the project name and type." />
+        <Field name="seoTitle" label="Search title (optional)" value={p?.seoTitle} max={180} optional />
+        <Field name="seoDescription" label="Search description (optional)" value={p?.seoDescription} max={320} rows={3} optional />
         <Field
           name="live"
           label="Live website (optional)"
@@ -397,7 +413,7 @@ function ProjectFields({ project: p }: { project?: Project }) {
         />
         <Field
           name="result"
-          label="The result (optional)"
+          label="Next test for a concept or verified result (optional)"
           rows={3}
           max={2000}
           value={p?.result}

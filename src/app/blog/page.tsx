@@ -4,8 +4,8 @@ import { getJournal } from "@/lib/portfolio-content";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "Journal",
-  "Articles on design, web development, and building digital products.",
+  "Web design, UI/UX & development journal | Shivam",
+  "Explore practical guides to interface design, development and launching a website. Search by topic or start with a project example.",
   "/blog",
 );
 
@@ -13,10 +13,9 @@ export default async function JournalPage() {
   const { summaries: articleSummaries } = await getJournal();
   return (
     <section className="shell inner-page">
-      <PageHeading label="Journal" title="Notes on design and code.">
+      <PageHeading label="Journal" title="Notes on designing and building for the web">
         <p>
-          Guides and articles on design tools, development, and building for the
-          web.
+          Choose a task, from sketching an interface to testing a site before launch. You’ll also find notes on freelance work and practical uses of AI.
         </p>
       </PageHeading>
       <Journal articles={articleSummaries} />

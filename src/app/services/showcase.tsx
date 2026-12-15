@@ -69,11 +69,11 @@ export function Showcase({ offers }: { offers: Panels["services"] }) {
             />
             <dl className="offer-facts">
               <div>
-                <dt>Timing</dt>
+                <dt>Best time to involve me</dt>
                 <dd>{o.timing}</dd>
               </div>
               <div>
-                <dt>Built on</dt>
+                <dt>Tools and methods</dt>
                 <dd>{o.stack}</dd>
               </div>
             </dl>
@@ -82,9 +82,10 @@ export function Showcase({ offers }: { offers: Panels["services"] }) {
                 <li key={s}>{s}</li>
               ))}
             </ul>
-            <Link className="offer-action" href={"/contact?service=" + o.id}>
-              Ask about {o.title.toLowerCase()} <b aria-hidden>↗</b>
-            </Link>
+            <div className="service-options">
+              <Link className="text-link" href={"/services/" + o.slug}>{o.headline} ↗</Link>
+              <Link className="offer-action" href={"/contact?service=" + o.id}>{o.action} <b aria-hidden>↗</b></Link>
+            </div>
           </section>
         ))}
       </div>
@@ -104,7 +105,7 @@ export function Platforms() {
   return (
     <section className="offer-block">
       <small>TOOLKIT</small>
-      <h2>Platforms and tools</h2>
+      <h2>What will your team need to manage?</h2>
       <div className="offer-filters">
         {["All", "Marketing sites", "Stores", "Custom apps"].map((x) => (
           <button key={x} aria-pressed={filter === x} onClick={() => set(x)}>
@@ -112,6 +113,11 @@ export function Platforms() {
           </button>
         ))}
       </div>
+      <p className="tool-decision">{filter === "All" ? "Choose a project type to see the decisions behind the tools." : ({
+        "Marketing sites": "Who will update the pages and how often? I can plan layouts in Figma and build responsive pages with Next.js.",
+        "Stores": "Where do product, payment and order details need to go? React and Node.js can connect those steps.",
+        "Custom apps": "Who can view or change each record? TypeScript and PostgreSQL are two tools I use to build those rules into an app.",
+      } as Record<string,string>)[filter]}</p>
       <div className="offer-tiles">
         {tools
           .filter((x) => filter === "All" || x[1] === filter)

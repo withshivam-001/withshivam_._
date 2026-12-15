@@ -1,0 +1,126 @@
+/* The two snapshots use viewport coordinates, even for a long, scrolled page. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition { background: #100f0e; }
+  ::view-transition-group(root) { animation-duration: 900ms; }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation-duration: 900ms;
+    animation-fill-mode: both;
+  }
+  ::view-transition-old(root) {
+    animation-name: page-recede;
+    animation-timing-function: cubic-bezier(.7, 0, .25, 1);
+  }
+  ::view-transition-new(root) {
+    animation-name: page-rise;
+    animation-timing-function: cubic-bezier(.7, 0, .2, 1);
+  }
+}
+
+@keyframes page-recede {
+  from { opacity: 1; transform: none; }
+  to { opacity: .35; transform: translate3d(0, -4%, 0) scale(.94); }
+}
+@keyframes page-rise {
+  from { transform: translate3d(0, 100%, 0); clip-path: inset(0 round 40px 40px 0 0); }
+  70% { clip-path: inset(0 round 18px 18px 0 0); }
+  to { transform: none; clip-path: inset(0); }
+}
+
+.site-intro { display: none; }
+@property --intro-count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@counter-style padded-count {
+  system: extends decimal;
+  pad: 3 "0";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-intro[data-first] {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(1.25rem, 3vw, 3rem) clamp(1.25rem, 4vw, 5rem);
+    background: #141311;
+    color: #fff9ef;
+    pointer-events: none;
+    animation: curtain-lift .8s 1.1s cubic-bezier(.75, 0, .19, 1) both;
+  }
+  .intro-top, .intro-phase { display: flex; align-items: center; gap: .6rem; }
+  .intro-top { justify-content: space-between; font: 500 .84rem/1 var(--mono); letter-spacing: .05em; }
+  .intro-phase::before { content: ""; width: .5rem; height: .5rem; background: #fc5d32; border-radius: 50%; }
+  .intro-phase::after { content: "DESIGN"; animation: intro-phase 1.1s steps(1) both; }
+  .intro-number { animation: count-up 1.1s ease-in-out both; counter-reset: frame var(--intro-count); }
+  .intro-number::before { content: counter(frame, padded-count); }
+  .intro-signature {
+    display: flex;
+    overflow: clip;
+    padding-bottom: .075em;
+    font: 650 clamp(4rem, 23.5vw, 28rem)/1 var(--body);
+    letter-spacing: -.082em;
+  }
+  .intro-signature span { animation: home-enter-letter .75s cubic-bezier(.3,.72,.12,1) both; }
+  .intro-meter { margin-top: 1.4vw; height: 2px; background: #ffffff24; }
+  .intro-meter::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background: #ff5e30;
+    transform-origin: left;
+    animation: intro-line 1.1s ease-in-out both;
+  }
+
+  .hero-inner { --arrival: cubic-bezier(.3,.72,.12,1); --lead: 0ms; }
+  body:has(.site-intro[data-first]) .hero-inner { --lead: 1250ms; }
+  .hero-inner::before {
+    content: "";
+    position: absolute;
+    width: 70vmin;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    left: var(--light-x, 38%);
+    top: var(--light-y, 44%);
+    translate: -50% -50%;
+    background: radial-gradient(circle, #ffaf684f, #ff7e341a 40%, transparent 70%);
+    transition: left 1.2s ease-out, top 1.2s ease-out;
+    animation: breathe 7s ease-in-out infinite;
+  }
+  .hero-name > span {
+    animation: home-enter-letter 1250ms var(--arrival) calc(var(--lead) + var(--offset)) both;
+  }
+  .avatar-art { animation: home-enter-portrait 1250ms var(--arrival) calc(var(--lead) + 300ms) both; }
+  .hero-panel { animation: home-enter-panel 1400ms var(--arrival) calc(var(--lead) + 200ms) both; }
+  .hero-summary { animation: home-enter-copy .6s var(--arrival) calc(var(--lead) + .3s) both; }
+  .hero-actions, .hero-panel-bottom { animation: home-enter-copy 1.2s var(--arrival) calc(var(--lead) + .5s) both; }
+  .hero-strengths { animation: home-enter-fade .9s ease calc(var(--lead) + 1.2s) both; }
+  .hero-panel-nav { animation: home-enter-fade .8s var(--arrival) calc(var(--lead) + .5s) both; }
+  .hero-inner:focus-within :is(.hero-panel, .hero-actions, .hero-panel-nav, .hero-panel-bottom) { animation-duration: 1ms; animation-delay: 0ms; }
+  @media (max-width: 56rem) {
+    .hero-panel { animation-name: home-enter-mobile-panel; }
+  }
+}
+
+@keyframes curtain-lift {
+  to { transform: translateY(-101%); visibility: hidden; }
+}
+@keyframes count-up { to { --intro-count: 100; } }
+@keyframes intro-phase {
+  40% { content: "DEVELOPMENT"; }
+  75% { content: "SHIVAM"; }
+  95%, 100% { content: "READY"; }
+}
+@keyframes intro-line { from { scale: 0 1; } }
+@keyframes home-enter-letter { from { transform: translateY(112%); } }
+@keyframes home-enter-portrait { from { transform: translateY(102%); } }
+@keyframes home-enter-panel { from { transform: translateX(calc(100% + 2 * var(--hero-inset))); } }
+@keyframes home-enter-mobile-panel { from { opacity: 0; transform: translateY(3rem); } }
+@keyframes home-enter-copy { from { opacity: 0; transform: translateY(14px); } }
+@keyframes home-enter-fade { from { opacity: 0; } }
+@keyframes breathe { 50% { scale: 1.14; opacity: .84; } }

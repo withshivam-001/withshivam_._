@@ -12,7 +12,7 @@ import "./about.css";
 
 export async function generateMetadata() {
   const { aboutPage } = await getPortfolio();
-  return pageMetadata("About", aboutPage.intro, "/about", aboutPage.portrait);
+  return pageMetadata("About Shivam | UI/UX designer & web developer", "See how I turn a Figma prototype into a working interface and check navigation, keyboard use, error states and performance before launch.", "/about", aboutPage.portrait);
 }
 export default async function AboutPage() {
   const { projects, site, aboutPage: a } = await getPortfolio();
@@ -31,7 +31,7 @@ export default async function AboutPage() {
           <p>{a.intro}</p>
 
           <Link href="/contact" className="button button-dark">
-            Start a project
+            Discuss your project
             <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
         </div>
@@ -45,7 +45,7 @@ export default async function AboutPage() {
           <span>{site.role}</span>
 
           <Link className="text-link" href="/works">
-            {projects.length} selected projects
+            Browse all {projects.length} projects
             <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
         </figcaption>
@@ -79,13 +79,15 @@ export default async function AboutPage() {
               <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
 
+            <Link className="text-link" href="/works/tempo-room">View the booking concept ↗</Link>
             <ResumeDownload />
           </div>
         </div>
       </section>
 
       {/* Skills and Toolkit */}
-      <div className="about-tools" aria-label="My toolkit">
+      <h2 className="sr-only">My toolkit</h2>
+      <div className="about-tools">
         {skills.map((group) => (
           <div key={group.title}>
             <h3>{group.title}</h3>
@@ -130,13 +132,21 @@ export default async function AboutPage() {
         </ol>
       </section>
 
+      <section className="about-story" data-reveal>
+        <h2>A design decision up close</h2>
+        <div>
+          <p>What happens when a saved place moves to a different day? In the Wayfind concept, a traveller can use move controls alongside dragging. I would test both paths with the same itinerary.</p>
+          <Link className="text-link" href="/works/wayfind">Explore Wayfind ↗</Link>
+        </div>
+      </section>
+
       {/* Project Gallery */}
       <section aria-labelledby="about-gallery-title">
         <div className="about-section-heading" data-reveal>
           <h2 id="about-gallery-title">{a.galleryTitle}</h2>
 
-          <Link className="text-link" href="/works">
-            Explore my work
+          <Link className="text-link" href="/works/fieldnotes">
+            Explore the Fieldnotes concept
             <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
@@ -172,7 +182,7 @@ export default async function AboutPage() {
           </h2>
 
           <Link className="button button-light" href="/contact">
-            Start a project
+            Send a project brief
             <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
 

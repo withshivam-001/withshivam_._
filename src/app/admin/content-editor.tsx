@@ -238,6 +238,19 @@ function Services({ panels: p }: { panels: Panels }) {
                 rows={3}
                 max={900}
               />
+              <details className="owner-extra">
+                <summary>Service page, enquiry and search text</summary>
+                <Field name={pre + "headline"} label="Detail page heading" value={o.headline} max={140} />
+                <Field name={pre + "opening"} label="Detail page introduction" value={o.opening} max={800} rows={3} />
+                <Field name={pre + "detailTitle"} label="Approach heading" value={o.detailTitle} max={140} />
+                <Field name={pre + "detail"} label="How you handle this work" value={o.detail} max={1500} rows={4} />
+                <Field name={pre + "question"} label="Common question" value={o.question} max={220} />
+                <Field name={pre + "answer"} label="Answer" value={o.answer} max={900} rows={3} />
+                <Field name={pre + "action"} label="Enquiry button" value={o.action} max={90} />
+                <Field name={pre + "help"} label="Contact form prompt" value={o.help} max={100} />
+                <Field name={pre + "seoTitle"} label="Search title" value={o.seoTitle} max={180} />
+                <Field name={pre + "seoDescription"} label="Search description" value={o.seoDescription} max={320} rows={3} />
+              </details>
               <div className="editor-pair">
                 <Field
                   name={pre + "timing"}
@@ -474,6 +487,8 @@ function Post({
           rows={3}
           max={600}
         />
+        <Field name="seoTitle" label="Search title (optional)" value={a?.seoTitle} max={180} optional hint="Leave blank to use the article title." />
+        <Field name="seoDescription" label="Search description (optional)" value={a?.seoDescription} max={320} rows={3} optional hint="Leave blank to use the summary." />
         <Field name="category" label="Topic" value={a?.category} max={60} />
         <div className="editor-pair">
           <Field

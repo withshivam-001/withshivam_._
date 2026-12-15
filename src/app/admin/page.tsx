@@ -60,7 +60,7 @@ export default async function Admin({
         <section className="owner-auth">
           {brand}
           <LockKeyhole size={23} aria-hidden />
-          <h1>Owner sign in</h1>
+          <h1>Portfolio owner sign-in</h1>
           {ownerConfigured() ? (
             <LoginForm error={query.error} />
           ) : (

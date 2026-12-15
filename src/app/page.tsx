@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { getPortfolio } from "@/lib/portfolio-content";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
@@ -16,18 +17,20 @@ export default async function Home() {
       <section className="shell hero" aria-labelledby="home-heading">
         <div className="hero-inner">
           <div className="hero-visual">
-            <h1 id="home-heading" className="hero-name">
-              <span>{profile.displayName}</span>
+            <h1 id="home-heading" className="hero-name" aria-label={profile.displayName + " — " + site.role}>
+              {[...profile.displayName].map((letter, index) => (
+                <span key={index} aria-hidden="true" style={{ "--offset": index * 50 + "ms" } as CSSProperties}>{letter}</span>
+              ))}
             </h1>
           </div>
           <Avatar src={media.heroImage} key={media.heroImage} />
           <div className="hero-actions">
-            <p className="eyebrow hero-role"><span className="eyebrow-line" />{site.role}</p>
+            <p className="eyebrow hero-role" aria-hidden="true"><span className="eyebrow-line" />{site.role}</p>
             <div className="actions">
-              <a href="#selected-work" className="button hero-work-button" data-magnetic>
-                View my work <span className="hero-button-icon"><ArrowUpRight size={20} aria-hidden="true" /></span>
-              </a>
-              <Link href="/contact" className="hero-contact" prefetch={false}>Get in touch</Link>
+              <Link href="/contact" className="button hero-work-button" data-magnetic>
+                Start a project <span className="hero-button-icon"><ArrowUpRight size={20} aria-hidden="true" /></span>
+              </Link>
+              <a href="#selected-work" className="hero-contact">Explore my work</a>
             </div>
           </div>
           <aside className="hero-panel" aria-label="Introduction and résumé">
@@ -52,13 +55,13 @@ export default async function Home() {
                   <div className="hero-cv-profile">
                     <div><strong>{profile.displayName}</strong><p>{site.role}</p></div>
                   </div>
-                  <a className="hero-resume-download" href={media.cv} download>Download CV <span><ArrowRight size={18} aria-hidden /></span></a>
+                  <a className="hero-resume-download" href={media.cv} download>Download CV (PDF) <span><ArrowRight size={18} aria-hidden /></span></a>
                 </div>
-                <a href={media.cv} className="hero-resume">View PDF</a>
+                <Link href="/resume" className="hero-resume">View résumé online</Link>
               </div>
               <div className="hero-panel-meta">
                 <span className="status hero-status" data-status={status.status}>{status.label}</span>
-                <Link href="/contact">Freelance enquiries</Link>
+                <Link href="/contact">Send a brief</Link>
               </div>
             </div>
           </aside>
@@ -68,16 +71,26 @@ export default async function Home() {
       <section className="shell section-block intro-section" id="intro" aria-labelledby="intro-heading">
         <p className="eyebrow"><span className="eyebrow-line" />Introduction</p>
         <div>
-          <h2 className="statement-heading" id="intro-heading" data-reveal>Thoughtful interfaces.<br /><em>Solid engineering.</em></h2>
+          <h2 className="statement-heading" id="intro-heading" data-reveal>From a rough idea to <em>a working screen</em></h2>
           <p className="section-lead" data-reveal>{site.intro}</p>
+          <Link href="/works/tempo-room" className="text-link">See the Tempo Room booking concept <ArrowUpRight size={16} aria-hidden /></Link>
         </div>
       </section>
 
+      <section className="shell project-starts" aria-labelledby="starting-points" data-reveal>
+        <h2 id="starting-points">Which starting point fits your project?</h2>
+        <div>
+          <Link href="/services/responsive-web-development">I need a page plan <span>Website design ↗</span></Link>
+          <Link href="/services/full-stack-development">I have a prototype <span>Full-stack development ↗</span></Link>
+          <Link href="/services/website-optimization">I need to fix a live site <span>Website care ↗</span></Link>
+        </div>
+      </section>
       <section className="shell section-block" id="selected-work" aria-labelledby="works-heading">
         <div className="section-heading" data-reveal>
-          <div><p className="eyebrow"><span className="eyebrow-line" />Portfolio</p><h2 className="work-heading" id="works-heading">Selected work.</h2></div>
-          <Link className="text-link" href="/works">All projects <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          <div><p className="eyebrow"><span className="eyebrow-line" />Portfolio</p><h2 className="work-heading" id="works-heading">Selected website and app concepts</h2></div>
+          <Link className="text-link" href="/works">Browse all projects <ArrowUpRight size={18} aria-hidden="true" /></Link>
         </div>
+        <p className="selection-lead">Four examples of how I approach search, invoicing, product choice and planning.</p>
         <ProjectShowcase items={projects.slice(0,4)} stacked />
       </section>
 

@@ -4,8 +4,8 @@ import { WorkBrowser } from "@/components/work/work-browser";
 import "./works.css";
 
 export const metadata = pageMetadata(
-  "Work",
-  "Explore Shivam’s web design and development portfolio, interface studies and project briefs.",
+  "Website & web app design portfolio | Shivam",
+  "Explore ten interface concepts, including invoicing, booking and online shopping. See the problem, layout and proposed build behind each design.",
   "/works",
 );
 export default async function WorksPage() {
@@ -13,7 +13,7 @@ export default async function WorksPage() {
   const collection = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Shivam’s work",
+    name: "Website and web app projects",
     itemListElement: projects.map((project, index) => ({
       "@type": "ListItem",
       position: index + 1,

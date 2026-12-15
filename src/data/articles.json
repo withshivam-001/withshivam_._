@@ -1,2749 +1,952 @@
 [
   {
-    "id": 1,
-    "title": "Top 10 UI/UX Terms Every Designer Should Know",
+    "title": "10 UI/UX terms in a studio booking example",
     "slug": "top-10-ui-ux-terms-every-designer-should-know",
-    "category": "UI/UX",
-    "image": "/images/H.png",
+    "category": "Design & accessibility",
+    "image": "/images/journal/top-10-ui-ux-terms-every-designer-should-know.png",
     "date": "2025-03-01",
-    "readTime": "8 min read",
-    "shortDesc": "A beginner-friendly guide to the 10 most important UI/UX terms every designer should understand",
+    "readTime": "1 min read",
+    "shortDesc": "Follow a musician booking a rehearsal room to see how personas, wireframes, prototypes and usability tests fit together.",
     "content": [
       {
-        "heading": "Source / Inspiration",
-        "text": "This blog is inspired by foundational UI/UX resources such as the **Nielsen Norman Group**, **Don Norman’s UX principles**, and modern product design practices used across top tech companies. The content is rewritten in simple, practical language so beginners and intermediate designers can easily understand and apply the concepts.\n\nKey references:\n- Nielsen Norman Group\n- Don Norman’s UX design principles\n- Modern product team workflows"
-      },
-
-      {
-        "heading": "1. User Persona",
-        "text": "A **User Persona** is a fictional character created from real user data to represent your target audience. It helps designers understand user motivations, behaviors, frustrations, and goals. Personas ensure your design stays user-focused and avoids assumptions.\n\nKey Points:\n- Built using interviews & surveys\n- Represents real user behavior\n- Helps maintain **user-centered design**\n- Prevents designing for 'everyone'"
+        "text": "Imagine a musician trying to find a rehearsal room for Thursday. Use that single task to connect ten design terms."
       },
       {
-        "heading": "2. User Journey Map",
-        "text": "A **User Journey Map** visualizes how a user interacts with your product to achieve a goal. It highlights actions, emotions, touchpoints, and pain points. Journey maps reveal opportunities to improve usability, reduce friction, and enhance the end-to-end experience.\n\nKey Points:\n- Shows user actions + emotions\n- Reveals **friction points**\n- Helps optimize onboarding and flows\n- Identifies improvement opportunities"
+        "heading": "Understand the task",
+        "text": "1. Persona. A research-based description of a group of users. Our musician is an illustrative character until we have evidence.\n2. Journey map. The steps from looking for a room to receiving confirmation.\n3. Information architecture. How rooms, equipment and availability are grouped so they are easy to find."
       },
       {
-        "heading": "3. Information Architecture (IA)",
-        "text": "**Information Architecture (IA)** defines how content is structured and organized within a product. Good IA ensures users can easily find what they need without confusion. Bad IA causes frustration, high bounce rates, and poor navigation.\n\nKey Points:\n- Ensures intuitive navigation\n- Reduces cognitive load\n- Organizes content logically\n- Essential for scalable products"
+        "heading": "Shape the interaction",
+        "text": "4. Wireframe. A rough layout showing where the date and time choices go.\n5. Prototype. A version someone can click through before the booking system exists.\n6. Visual hierarchy. The order in which room name, time, cost and action draw attention.\n7. Affordance. What a control allows someone to do. Its styling can signal that action."
       },
       {
-        "heading": "4. Wireframes",
-        "text": "**Wireframes** are low-fidelity layouts that show structure, placement, and hierarchy without focusing on visuals. They help teams finalize flow early before investing time in detailed UI design.\n\nKey Points:\n- Focus on structure, not visuals\n- Fast to create and iterate\n- Helps align teams early\n- Can be paper sketches or Figma frames"
-      },
-      {
-        "heading": "5. Prototype",
-        "text": "A **Prototype** is an interactive simulation of your design. It helps users, stakeholders, and developers understand how the product will work before it is built. Prototypes can be low-fidelity or high-fidelity depending on the design stage.\n\nKey Points:\n- Enables early usability testing\n- Shows interaction flow\n- Helps clarify behavior\n- Reduces development mistakes"
-      },
-      {
-        "heading": "6. Usability Testing",
-        "text": "**Usability Testing** evaluates how easily users can complete tasks in your product. It uncovers confusion, friction, and unmet needs that designers often miss. Testing ensures your product works for real users—not just in theory.\n\nKey Points:\n- Reveals confusing elements\n- Validates assumptions\n- Provides **actionable insights**\n- Must be done repeatedly"
-      },
-      {
-        "heading": "7. Accessibility (A11y)",
-        "text": "**Accessibility (A11y)** ensures your product can be used by people with disabilities, including visual, auditory, cognitive, and motor impairments. Accessible design benefits everyone by improving clarity and usability.\n\nKey Points:\n- Better for inclusivity\n- Often legally required\n- Helps reach more users\n- Includes alt text, contrast, keyboard nav"
-      },
-      {
-        "heading": "8. Affordance",
-        "text": "**Affordance** refers to visual cues that show how an element should be used. Buttons look clickable, sliders look draggable, and links look tappable. Good affordance reduces friction and helps users interact without confusion.\n\nKey Points:\n- Makes UI intuitive\n- Lowers learning time\n- Uses visual cues\n- Example: **Raised buttons suggest pressing**"
-      },
-
-      {
-        "heading": "9. Visual Hierarchy",
-        "text": "**Visual Hierarchy** guides users to focus on the most important information first. Designers use size, color, spacing, and alignment to direct attention.\n\nKey Points:\n- Improves readability\n- Reduces cognitive load\n- Essential for clean UI design\n- Uses contrast + spacing to guide attention",
-        "video": ""
-      },
-      {
-        "heading": "10. Microinteractions",
-        "text": "**Microinteractions** are tiny animations or responses that give users feedback—like button hover states, loading indicators, or “Liked” animations. They make a product feel smooth, modern, and polished.\n\nKey Points:\n- Provides instant feedback\n- Makes product delightful\n- Communicates system status\n- Enhances user satisfaction"
-      },
-      {
-        "heading": "Final Thoughts",
-        "text": "These 10 UI/UX terms form the foundation of great product design. Understanding them helps you communicate better, design smarter, and create experiences that feel intuitive and enjoyable. Master these basics and you’ll grow faster as a UI/UX designer."
+        "heading": "Check the experience",
+        "text": "8. Accessibility. Can someone choose a slot with the keyboard?\n9. Usability testing. Ask someone to book a room and observe where they hesitate.\n10. Microinteraction. A short confirmation tells the person whether the booking succeeded or the time has gone.\n\nTry sketching the unavailable state first. Which of these terms changes what you draw?"
       }
     ],
     "author": "Shivam",
-    "authorSlug": "shivam-vishwakarma"
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "10 UI/UX terms explained with one booking flow | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "See the Tempo Room booking concept",
+        "href": "/works/tempo-room"
+      },
+      {
+        "label": "Design your first booking card in Figma",
+        "href": "/blog/figma-for-beginners-complete-guide"
+      }
+    ]
   },
-
   {
-    "id": 2,
-    "title": "Designing for Accessibility: A Practical Guide for UI/UX Designer",
+    "title": "How to check a form for accessibility",
     "slug": "designing-for-accessibility-a-practical-guide-for-ui-ux-designer",
-    "category": "UI/UX",
-    "image": "/images/H5.png",
+    "category": "Design & accessibility",
+    "image": "/images/journal/designing-for-accessibility-a-practical-guide-for-ui-ux-designer.png",
     "date": "2025-03-12",
-    "readTime": "10 min read",
-    "shortDesc": "How AI is transforming the way product managers work.",
+    "readTime": "1 min read",
+    "shortDesc": "Walk through a contact form with a keyboard, check its labels and contrast, and write an error message that tells someone what to fix.",
     "content": [
       {
-        "heading": "Why Accessibility Matters",
-        "text": "Accessibility ensures people of all abilities can use digital products. It improves UX, supports legal compliance, and builds trust in inclusive brands.",
-        "remarks": [
-          "Over 1 billion people live with disabilities.",
-          "Accessibility benefits all users.",
-          "Inclusive design improves product reputation."
-        ]
+        "text": "Start with a form you know well. Put the mouse aside and try to send a project enquiry. You need to know where you are, which details matter and whether the message arrived."
       },
       {
-        "heading": "Follow WCAG Principles",
-        "text": "WCAG focuses on four principles—Perceivable, Operable, Understandable, Robust—to help designers create accessible and compatible interfaces.",
-        "remarks": [
-          "WCAG is a global guideline standard.",
-          "P.O.U.R. supports consistent accessibility.",
-          "Ensures compatibility with assistive tech."
-        ]
+        "heading": "Follow the focus",
+        "text": "Use Tab to move forward and Shift+Tab to return. Can you see which control is active? Choose a service, go back one step and check whether your choice is still clear. Give keyboard users a way to complete every ordinary action."
       },
       {
-        "heading": "Optimize Color Contrast",
-        "text": "Use sufficient contrast ratios, avoid relying on color alone, and test accessibility to support users with low vision or color blindness.",
-        "remarks": [
-          "Minimum 4.5:1 contrast for body text.",
-          "Color should not be used as the only indicator.",
-          "Use tools like contrast checkers."
-        ]
+        "heading": "Check labels and errors",
+        "text": "Keep “Email address” visible after someone starts typing. Try an incomplete address. A useful error says “Enter an email address in the format name@example.com.” Put the message beside the field and associate it with the input."
       },
       {
-        "heading": "Provide Meaningful Alt Text",
-        "text": "Describe the purpose and content of images clearly. Keep alt text concise and skip decorative images using empty alt attributes.",
-        "remarks": [
-          "Explain purpose, not unnecessary details.",
-          "Decorative images should have empty alt text.",
-          "Screen readers rely heavily on alt descriptions."
-        ]
+        "heading": "Check contrast and meaning",
+        "text": "For normal-size text, check the WCAG AA contrast target of at least 4.5 to 1 against its background. Test hints and errors too. Pair a red border with words that explain what went wrong.\n\nRepeat the task on a phone. Record the first point where the next action was difficult to find. These checks are a starting point for a wider accessibility review."
       },
       {
-        "heading": "Make Typography Readable",
-        "text": "Choose legible fonts, maintain proper line spacing, and break long content into smaller chunks to support readability.",
-        "remarks": [
-          "Use 1.4–1.6 line height.",
-          "Avoid decorative fonts for body text.",
-          "Readable typography reduces cognitive load."
-        ]
-      },
-      {
-        "heading": "Design for Keyboard Navigation",
-        "text": "Ensure all interactive elements are reachable via keyboard, with clear focus states and full operability without a mouse.",
-        "remarks": [
-          "Keyboard navigation is vital for motor-impaired users.",
-          "Focus indicators must be easily visible.",
-          "Test using Tab, Shift+Tab, Enter, and Space."
-        ]
-      },
-      {
-        "heading": "Structure Content with Clear Hierarchy",
-        "text": "Use proper heading levels, group related elements, and maintain consistent layouts to help users understand information quickly.",
-        "remarks": [
-          "Semantic structure improves screen-reader flow.",
-          "Hierarchy guides visual scanning.",
-          "Consistency reduces user confusion."
-        ]
-      },
-      {
-        "heading": "Provide Captions and Transcripts",
-        "text": "Add captions for videos and transcripts for audio content to support users who are deaf or hard of hearing.",
-        "remarks": [
-          "Captions improve comprehension.",
-          "Transcripts help accessibility and SEO.",
-          "Auto-captions should be manually reviewed."
-        ]
-      },
-      {
-        "heading": "Ensure Forms Are Accessible",
-        "text": "Label fields clearly, avoid using placeholders as labels, provide helpful error messaging, and support autocomplete.",
-        "remarks": [
-          "Labels must always be visible.",
-          "Error messages should be descriptive.",
-          "Autocomplete improves speed and reduces errors."
-        ]
-      },
-      {
-        "heading": "Test with Real Users and Assistive Tools",
-        "text": "Conduct usability testing with people with disabilities and validate design using screen readers and accessibility tools.",
-        "remarks": [
-          "Screen reader testing is essential.",
-          "Keyboard-only tests reveal navigation issues.",
-          "User feedback identifies real barriers."
-        ]
-      },
-      {
-        "heading": "Build Accessibility Into Your Workflow",
-        "text": "Integrate accessibility from early design stages—wireframes, design systems, and QA—to make it a shared responsibility.",
-        "remarks": [
-          "Accessibility should start from the beginning.",
-          "Design systems must include accessible components.",
-          "Team alignment is crucial for long-term success."
-        ]
+        "heading": "Further reading",
+        "text": "- [W3C · contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)\n- [W3C · keyboard access](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html)"
       }
     ],
     "author": "Shivam",
-    "authorSlug": "shivam-vishwakarma"
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "UI/UX accessibility checklist for forms | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "Explore my UI/UX design process",
+        "href": "/services/ui-ux-design"
+      },
+      {
+        "label": "Wayfind — a day-by-day trip planner",
+        "href": "/works/wayfind"
+      }
+    ]
   },
-
   {
-    "id": 3,
-    "title": "10 Practical Ways Anyone Can Use AI in Daily Life",
+    "title": "10 ways to use AI with a quick check for each answer",
     "slug": "10-practical-ways-to-use-ai-in-daily-life",
-    "category": "Artificial Intelligence",
-    "image": "/images/H7.png",
+    "category": "AI at work",
+    "image": "/images/journal/10-practical-ways-to-use-ai-in-daily-life.png",
     "date": "2025-01-20",
-    "readTime": "7 min read",
-    "shortDesc": "Explore how AI can simplify daily tasks, boost productivity, and make life easier for everyone.",
+    "readTime": "1 min read",
+    "shortDesc": "Try ten everyday drafting and organising tasks. Each example includes a check for missing details, changed meaning or unsupported claims.",
     "content": [
       {
-        "heading": "AI Assistants for Quick Help and Answers",
-        "text": "AI assistants like ChatGPT, Siri, Alexa, and Google Assistant help users get instant answers, reminders, explanations, and everyday assistance.",
-        "remarks": [
-          "Provides quick answers to questions.",
-          "Explains complex topics in simple language.",
-          "Helps with reminders, alarms, and schedules."
-        ]
+        "text": "Try these prompts with made-up details or material you can share. Keep the original beside the answer."
       },
       {
-        "heading": "Writing and Editing Support",
-        "text": "AI writing tools improve clarity, fix grammar mistakes, and generate content ideas for emails, assignments, blogs, and social media posts.",
-        "remarks": [
-          "Corrects grammar and spelling errors.",
-          "Suggests better sentence structure.",
-          "Generates outlines, drafts, and ideas."
-        ]
+        "heading": "Writing and reading",
+        "text": "1. “Shorten this email to three sentences.” Check that the request and date survived.\n2. “Turn these notes into an agenda.” Compare each item with the original notes.\n3. “Explain this paragraph in plain English.” Look for conditions that disappeared.\n4. “Suggest three titles for this article.” Reject any title that promises more than the article covers."
       },
       {
-        "heading": "Instant Language Translation",
-        "text": "AI translation tools allow users to translate text, speech, and images instantly, breaking language barriers during travel, study, or communication.",
-        "remarks": [
-          "Real-time text and voice translation.",
-          "Useful for travel and international communication.",
-          "Helps in learning new languages."
-        ]
+        "heading": "Planning and organising",
+        "text": "5. “Group these tasks by deadline.” Check dates and missing items.\n6. “Compare these product descriptions.” Verify each feature against the source.\n7. “Make a packing list from this itinerary.” Check the activities and dates."
       },
       {
-        "heading": "Smart Daily Organization",
-        "text": "AI tools help manage tasks, create to-do lists, send reminders, and organize schedules for better productivity and time management.",
-        "remarks": [
-          "Helps set and manage reminders.",
-          "Organizes daily tasks and schedules.",
-          "Reduces stress by improving planning."
-        ]
-      },
-      {
-        "heading": "Health and Fitness Tracking",
-        "text": "AI fitness apps monitor physical activity, sleep quality, nutrition, and offer personalized workout or diet recommendations.",
-        "remarks": [
-          "Tracks steps, workouts, and calories.",
-          "Suggests personalized fitness plans.",
-          "Helps improve sleep and daily habits."
-        ]
-      },
-      {
-        "heading": "Smarter Shopping Decisions",
-        "text": "AI helps users compare prices, read summarized reviews, and get personalized product recommendations while shopping online.",
-        "remarks": [
-          "Finds the best deals and discounts.",
-          "Summarizes customer reviews.",
-          "Recommends products based on preferences."
-        ]
-      },
-      {
-        "heading": "Faster Learning and Study Assistance",
-        "text": "AI learning tools simplify difficult topics, generate study notes, and personalize learning paths for students and lifelong learners.",
-        "remarks": [
-          "Explains topics in simple words.",
-          "Creates quizzes, notes, and summaries.",
-          "Supports personalized learning styles."
-        ]
-      },
-      {
-        "heading": "Easy Photo and Video Editing",
-        "text": "AI editing platforms automatically enhance photos, remove backgrounds, adjust lighting, and create videos with minimal effort.",
-        "remarks": [
-          "Removes backgrounds instantly.",
-          "Improves image quality automatically.",
-          "Creates short videos quickly."
-        ]
-      },
-      {
-        "heading": "Online Safety and Protection",
-        "text": "AI security tools detect scams, block spam, and warn users about unsafe websites or suspicious online behavior.",
-        "remarks": [
-          "Warns about fraudulent messages.",
-          "Blocks spam emails and pop-ups.",
-          "Protects privacy and personal data."
-        ]
-      },
-      {
-        "heading": "Automating Routine Tasks",
-        "text": "AI automates repetitive tasks like sorting emails, converting speech to text, filling forms, and managing digital files.",
-        "remarks": [
-          "Sorts important and unimportant emails.",
-          "Converts voice into text instantly.",
-          "Saves time by automating small tasks."
-        ]
+        "heading": "Learning and review",
+        "text": "8. “Quiz me on these notes.” Find support for each answer in the text.\n9. “Give me an example of this design term.” Check it against the definition.\n10. “List questions this page leaves unanswered.” Ask a reader which of those questions actually matters.\n\nUse the answer as a draft. Keep the wording or structure that improves your task."
       }
     ],
     "author": "Shivam",
-    "authorSlug": "shivam-vishwakarma"
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "10 everyday AI tasks and how to check each result | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "Practise four skills for checking AI output",
+        "href": "/blog/top-ai-skills-you-should-learn"
+      },
+      {
+        "label": "How to test an AI workflow on a small budget",
+        "href": "/blog/how-small-businesses-can-integrate-ai-affordably"
+      }
+    ]
   },
-
   {
-    "id": 4,
-    "title": "How Small Businesses Can Integrate AI Affordably",
+    "title": "How to test an AI workflow on a small budget",
     "slug": "how-small-businesses-can-integrate-ai-affordably",
-    "category": "Business & AI",
-    "image": "/images/H9.png",
+    "category": "AI at work",
+    "image": "/images/journal/how-small-businesses-can-integrate-ai-affordably.png",
     "date": "2025-01-25",
-    "readTime": "8 min read",
-    "shortDesc": "Simple and budget-friendly ways small businesses can start using AI to improve operations, marketing, and productivity.",
+    "readTime": "1 min read",
+    "shortDesc": "Try a controlled test with fictional support questions. Compare draft quality, review time and actual costs before paying for another tool.",
     "content": [
       {
-        "heading": "Start With Free or Low-Cost AI Tools",
-        "text": "Small businesses can begin integrating AI using free or low-cost tools for writing, scheduling, customer service, automation, and analytics without heavy investment.",
-        "remarks": [
-          "Free AI tools like ChatGPT, Canva AI, and Notion AI are great starters.",
-          "No need for complex setup or technical expertise.",
-          "Helps test AI benefits before upgrading to paid plans."
-        ]
+        "text": "Start with a repeated question your team understands well. A shop might receive several versions of “When will this item be back?” A useful trial should show whether drafting a response saves any work once someone checks it."
       },
       {
-        "heading": "Automate Repetitive Tasks",
-        "text": "AI automation tools help save time by handling routine tasks like emails, scheduling, invoicing, and reminders.",
-        "remarks": [
-          "Reduces workload by automating daily admin tasks.",
-          "Tools like Zapier and Make.com offer affordable plans.",
-          "Helps teams focus on more important business activities."
-        ]
+        "heading": "Prepare a small sample",
+        "text": "Write a handful of fictional enquiries and approved answers. Include an item with no restock date. Ask the tool to draft from the supplied information and flag missing facts."
       },
       {
-        "heading": "Improve Customer Support With AI Chatbots",
-        "text": "AI chatbots can answer common questions, book appointments, and offer instant support — improving customer service without hiring extra staff.",
-        "remarks": [
-          "Works 24/7 and reduces response time.",
-          "Tools like Tidio, Intercom, and ManyChat are budget-friendly.",
-          "Boosts customer satisfaction and increases conversions."
-        ]
+        "heading": "Review every draft",
+        "text": "Look for invented dates, promises and details from the wrong product. Ask someone familiar with the shop to check each reply. Keep sending under human control during the trial."
       },
       {
-        "heading": "Use AI for Social Media & Marketing",
-        "text": "AI tools can create posts, design graphics, schedule content, and analyze audience behavior to improve marketing performance.",
-        "remarks": [
-          "Tools: Canva AI, Buffer, Hootsuite, Jasper.",
-          "Helps small teams maintain consistent marketing.",
-          "Saves money on graphic designers and content writers."
-        ]
-      },
-      {
-        "heading": "Enhance Sales With AI-Powered Insights",
-        "text": "AI can analyze customer behavior and provide insights that help businesses tailor their products or services to increase sales.",
-        "remarks": [
-          "Predicts what customers want.",
-          "Identifies best-selling products or services.",
-          "Affordable options include Zoho CRM, HubSpot, and Pipedrive."
-        ]
-      },
-      {
-        "heading": "Use AI for Financial Management",
-        "text": "AI accounting tools help small businesses manage expenses, track cash flow, and automate invoice generation.",
-        "remarks": [
-          "Tools like QuickBooks and Wave offer smart AI features.",
-          "Reduces errors in manual accounting.",
-          "Saves the cost of hiring an accountant for small tasks."
-        ]
-      },
-      {
-        "heading": "Boost Productivity With AI Assistants",
-        "text": "AI virtual assistants can help with reminders, writing emails, creating documents, and organizing work schedules.",
-        "remarks": [
-          "Useful for small teams and solo entrepreneurs.",
-          "AI assistants reduce workload and improve efficiency.",
-          "Affordable tools: Notion AI, ChatGPT, Microsoft Copilot."
-        ]
-      },
-      {
-        "heading": "Use AI for Smarter Hiring",
-        "text": "AI recruitment tools help businesses screen resumes, schedule interviews, and find the right candidates faster.",
-        "remarks": [
-          "Automates resume sorting and matching.",
-          "Reduces hiring time significantly.",
-          "Budget-friendly tools: Zoho Recruit, Workable AI."
-        ]
-      },
-      {
-        "heading": "Integrate AI Into Customer Experience",
-        "text": "AI can personalize recommendations, send targeted emails, and improve website experience to increase customer retention.",
-        "remarks": [
-          "Helps build better customer loyalty.",
-          "Improves shopping or service experience.",
-          "Tools like Mailchimp AI and Shopify Magic are affordable."
-        ]
-      },
-      {
-        "heading": "Start Small and Scale Gradually",
-        "text": "Small businesses don’t need to adopt AI everywhere at once — starting with small use cases makes integration easier and budget-friendly.",
-        "remarks": [
-          "Begin with 1–2 simple AI tools.",
-          "Measure results before scaling.",
-          "Helps avoid unnecessary expenses."
-        ]
+        "heading": "Compare the whole cost",
+        "text": "Record time spent drafting by hand, time spent checking suggestions, corrections and any subscription cost. Confirm current pricing with the provider before paying.\n\nIf review takes longer than writing the original response, keep the existing process or try a narrower task. A well-written reusable answer may be all you need."
       }
     ],
     "author": "Shivam",
-    "authorSlug": "shivam-vishwakarma"
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "A small business AI trial for customer questions | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "Read about human review in business decisions",
+        "href": "/blog/ai-vs-human-decision-making-in-business"
+      },
+      {
+        "label": "10 ways to use AI with a quick check for each answer",
+        "href": "/blog/10-practical-ways-to-use-ai-in-daily-life"
+      }
+    ]
   },
-
   {
-    "id": 5,
-    "title": "Figma for Beginners: Complete Guide",
+    "title": "Design your first booking card in Figma",
     "slug": "figma-for-beginners-complete-guide",
-    "category": "Figma",
-    "image": "/images/H11.png",
+    "category": "Design & accessibility",
+    "image": "/images/journal/figma-for-beginners-complete-guide.png",
     "date": "2025-02-01",
-    "readTime": "9 min read",
-    "shortDesc": "A simple beginner-friendly guide to help new designers get started with Figma and create their first UI design.",
+    "readTime": "1 min read",
+    "shortDesc": "Make a reusable room card, try a longer label, add an unavailable state and connect the card to a simple prototype for review.",
     "content": [
       {
-        "heading": "What Is Figma?",
-        "text": "Figma is a cloud-based design tool used for UI/UX design, prototyping, and team collaboration. It works on any device and allows designers to create everything from wireframes to full interfaces.",
-        "remarks": [
-          "Figma runs in the browser—no installation needed.",
-          "Perfect for beginners and professionals.",
-          "Supports real-time collaboration."
-        ]
+        "text": "A room booking card is a useful first project because the text, controls and availability can all change. Sketch a room name, capacity, time and action before opening a design file."
       },
       {
-        "heading": "Why Beginners Love Figma",
-        "text": "Figma is known for its easy interface, powerful tools, and beginner-friendly workflow. It helps new designers learn UI design quickly without complicated software.",
-        "remarks": [
-          "Simple and clean user interface.",
-          "Huge community with free templates.",
-          "No advanced skills needed to start."
-        ]
+        "heading": "Arrange the information",
+        "text": "Create a phone-sized frame. Add a room name and one line about equipment. Put the time and action underneath. Use Auto Layout to keep related elements together as the text changes."
       },
       {
-        "heading": "Understanding the Figma Workspace",
-        "text": "The Figma workspace includes the canvas, layers panel, toolbar, properties panel, and assets. Knowing these basics helps you move faster as a beginner.",
-        "remarks": [
-          "Canvas is where you design everything.",
-          "Layers panel helps organize elements.",
-          "Properties panel controls size, colors, and layout."
-        ]
+        "heading": "Create a second state",
+        "text": "Turn the card into a reusable component. Make an available version with “Choose this time” and an unavailable version with “See other times”. Include a written status so colour is only a supporting cue."
       },
       {
-        "heading": "Creating Frames and Layouts",
-        "text": "Frames are the foundation of design in Figma. They act like artboards where you create screens for websites or apps.",
-        "remarks": [
-          "Frames define screen size or device type.",
-          "Used for website pages, mobile screens, dashboards.",
-          "Helps maintain proper layout and structure."
-        ]
-      },
-      {
-        "heading": "Using Shapes, Text, and Tools",
-        "text": "Beginners can use Figma’s basic tools like rectangles, circles, lines, and text to build UI layouts and components.",
-        "remarks": [
-          "Shapes help create buttons, cards, and nav bars.",
-          "Text tool is used for headings, paragraphs, labels.",
-          "Easily adjust color, size, radius, and spacing."
-        ]
-      },
-      {
-        "heading": "Working With Auto Layout",
-        "text": "Auto Layout helps create responsive and flexible designs. It automatically adjusts spacing when you add or remove elements.",
-        "remarks": [
-          "Great for buttons, nav bars, cards, forms.",
-          "Keeps spacing consistent.",
-          "Saves time when updating designs."
-        ]
-      },
-      {
-        "heading": "Creating Components and Variants",
-        "text": "Components are reusable design elements. Variants help you create multiple versions of a component, like buttons with different states.",
-        "remarks": [
-          "Avoids repetitive work.",
-          "Useful for design systems.",
-          "Helps maintain consistency across screens."
-        ]
-      },
-      {
-        "heading": "Using Figma Plugins",
-        "text": "Figma offers thousands of plugins for icons, illustrations, accessibility checks, lorem ipsum text, and fast mockups.",
-        "remarks": [
-          "Plugins speed up the design workflow.",
-          "Most are free for beginners.",
-          "Community plugins add new features to Figma."
-        ]
-      },
-      {
-        "heading": "Prototyping Your Designs",
-        "text": "Prototyping allows beginners to turn static designs into clickable, interactive screens to simulate user flow.",
-        "remarks": [
-          "Add transitions between screens.",
-          "Useful for user testing and presentations.",
-          "Helps beginners understand UX flow."
-        ]
-      },
-      {
-        "heading": "Collaborating and Sharing Designs",
-        "text": "Figma lets you share your file with anyone using a link. Teammates can comment, view, or edit your work in real-time.",
-        "remarks": [
-          "Great for team projects.",
-          "Reduces file-sharing issues.",
-          "Supports real-time feedback."
-        ]
-      },
-      {
-        "heading": "Exporting Your Work",
-        "text": "Designs can be exported as PNG, JPG, SVG, or PDF. Developers can inspect elements and download assets directly from Figma.",
-        "remarks": [
-          "Export icons, images, and components easily.",
-          "Use multiple formats based on project needs.",
-          "Developers can copy CSS or layout details."
-        ]
+        "heading": "Connect the prototype",
+        "text": "Link the available action to a review screen. Give the other action a way back to the schedule. Ask a reviewer to find a room for two people and explain what they expect to happen next.\n\nReplace the room name with a longer one and check the card again. Share both states and the intended behaviour with whoever will build the interface."
       }
     ],
     "author": "Shivam",
-    "authorSlug": "shivam-vishwakarma"
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "Figma for beginners with a booking card exercise | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "Review the Tempo Room example",
+        "href": "/works/tempo-room"
+      },
+      {
+        "label": "How to check a form for accessibility",
+        "href": "/blog/designing-for-accessibility-a-practical-guide-for-ui-ux-designer"
+      }
+    ]
   },
-
   {
-    "id": 6,
-    "title": "Roadmap to Becoming a Successful Freelancer",
+    "title": "How to scope your first freelance website project",
     "slug": "roadmap-to-becoming-a-successful-freelancer",
-    "category": "Career",
-    "image": "/images/H12.png",
+    "category": "Careers & projects",
+    "image": "/images/journal/roadmap-to-becoming-a-successful-freelancer.png",
     "date": "2025-02-05",
-    "readTime": "8 min read",
-    "shortDesc": "A complete roadmap to help beginners start, grow, and succeed as freelancers in any field.",
+    "readTime": "1 min read",
+    "shortDesc": "Turn an initial message into a short website brief, agree on review points and give the client a practical handover checklist.",
     "content": [
       {
-        "heading": "Understand What Freelancing Is",
-        "description": "Freelancing means working independently for clients on projects rather than being tied to a full-time job. It gives flexibility, freedom, and unlimited earning potential.",
-        "bulletPoints": [
-          "✓ Work from anywhere",
-          "✓ Choose your own clients and projects",
-          "✓ Flexible work hours",
-          "✓ No fixed salary—earn based on skills and effort"
-        ],
-        "tips": [
-          "Start freelancing part-time before going full-time.",
-          "Identify why you want to freelance—freedom, money, skills, or experience."
-        ],
-        "tools": [
-          "YouTube, Coursera, Skillshare (for learning basics)",
-          "Notion or Google Keep (for notes)"
-        ]
+        "text": "A request for “a simple website” can mean a single landing page or an editable catalogue. Your first task is to find out which decisions the client has already made."
       },
       {
-        "heading": "Choose Your Niche and Skill",
-        "description": "Pick a skill you enjoy and can provide value with. Specialization helps you stand out and get higher-paying clients.",
-        "bulletPoints": [
-          "✓ Graphic design",
-          "✓ Web development",
-          "✓ Content writing",
-          "✓ Video editing",
-          "✓ UI/UX design",
-          "✓ Social media management"
-        ],
-        "tips": [
-          "Pick one skill first and master it.",
-          "Check market demand before committing."
-        ],
-        "tools": [
-          "Google Trends (to check demand)",
-          "LinkedIn, Upwork, Fiverr (to study competition)"
-        ]
+        "heading": "Ask for the main action",
+        "text": "Who will visit the site? What should they do next? Which information needs to be on the first page? Ask for existing copy, images and any brand guidance."
       },
       {
-        "heading": "Build Your Portfolio",
-        "description": "A portfolio shows your best work, skills, and style. It helps clients trust you even if you’re a beginner.",
-        "bulletPoints": [
-          "✓ Showcase 4–6 best sample works",
-          "✓ Add case studies if possible",
-          "✓ Use clean and simple layout",
-          "✓ Include a short introduction"
-        ],
-        "tips": [
-          "If you have no projects, create mock/sample work.",
-          "Focus on quality—not quantity."
-        ],
-        "tools": [
-          "Behance, Dribbble (design portfolio)",
-          "GitHub (developer portfolio)",
-          "Canva, Notion, Figma (portfolio building)"
-        ]
+        "heading": "Write back the boundaries",
+        "text": "Try a short recap. “The first release includes a homepage, a services page and an enquiry form. You’ll supply the copy and images. We’ll review the layouts before development. Online payments are outside this version.”"
       },
       {
-        "heading": "Create Your Freelancer Profile",
-        "description": "Your profile is your online identity. It should clearly show who you are, what you do, and why clients should hire you.",
-        "bulletPoints": [
-          "✓ Professional photo",
-          "✓ Short and clear bio",
-          "✓ Highlight skills and services",
-          "✓ Add portfolio samples",
-          "✓ Mention past achievements"
-        ],
-        "tips": [
-          "Keep your profile friendly but professional.",
-          "Use keywords to appear in client searches."
-        ],
-        "tools": ["Upwork, Fiverr, Freelancer", "LinkedIn, Contra, Toptal"]
+        "heading": "Agree on review points",
+        "text": "Identify who approves the content, who can test the form and what counts as ready to launch. If a new request arrives, discuss its effect on the work and timing before adding it."
       },
       {
-        "heading": "Start Applying for Projects",
-        "description": "Once your profile and portfolio are ready, begin sending proposals. Start small, then slowly move to bigger projects.",
-        "bulletPoints": [
-          "✓ Apply to beginner-friendly jobs",
-          "✓ Personalize every proposal",
-          "✓ Show you understand client’s needs",
-          "✓ Offer simple solutions"
-        ],
-        "tips": [
-          "Avoid copy-paste proposals.",
-          "Read job descriptions carefully before applying."
-        ],
-        "tools": [
-          "Upwork, Fiverr, PeoplePerHour",
-          "LinkedIn Jobs, Indeed (for freelance opportunities)"
-        ]
-      },
-      {
-        "heading": "Communicate Professionally",
-        "description": "Good communication builds trust. Clients hire freelancers who respond clearly, politely, and consistently.",
-        "bulletPoints": [
-          "✓ Respond quickly",
-          "✓ Ask clear questions",
-          "✓ Give updates on work progress",
-          "✓ Send professional messages"
-        ],
-        "tips": [
-          "Use simple language.",
-          "Be honest about deadlines and expectations."
-        ],
-        "tools": ["Slack, Zoom, Google Meet", "Notion for communication notes"]
-      },
-      {
-        "heading": "Deliver High-Quality Work",
-        "description": "Your work quality decides your future projects. High-quality delivery leads to long-term clients, good reviews, and referrals.",
-        "bulletPoints": [
-          "✓ Follow instructions carefully",
-          "✓ Add your creative touch",
-          "✓ Double-check before submitting",
-          "✓ Ask for feedback"
-        ],
-        "tips": [
-          "Always meet deadlines.",
-          "Exceed client expectations when possible."
-        ],
-        "tools": [
-          "Figma, Canva, Photoshop (design)",
-          "VS Code, GitHub (developers)",
-          "Grammarly (writers)"
-        ]
-      },
-      {
-        "heading": "Set Your Pricing and Grow",
-        "description": "Start with reasonable pricing. As you gain reviews and experience, increase your rates slowly and strategically.",
-        "bulletPoints": [
-          "✓ Beginner pricing: low to medium",
-          "✓ Mid-level pricing: stable income",
-          "✓ Advanced pricing: premium clients",
-          "✓ Charge based on value, not time"
-        ],
-        "tips": [
-          "Increase rates after every 5–10 successful projects.",
-          "Don’t undercharge too much—know your value."
-        ],
-        "tools": [
-          "PayPal, Wise for payments",
-          "Notion & Google Sheets for tracking income"
-        ]
+        "heading": "Hand over the site",
+        "text": "Walk through a real update, check where enquiries arrive and record which tasks the client will handle. List any ongoing work separately so both sides know what happens next."
       }
     ],
     "author": "Shivam",
-    "authorSlug": "shivam-vishwakarma"
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "Your first freelance website brief | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "Read the website planning guide",
+        "href": "/blog/project-management-explained"
+      },
+      {
+        "label": "Tell me about your website or app",
+        "href": "/contact"
+      }
+    ]
   },
-
   {
-    "id": 7,
-    "title": "The Rise of Short-Form Video Marketing",
+    "title": "How to plan a short video that leads to a useful page",
     "slug": "the-rise-of-short-form-video-marketing",
-    "category": "Marketing",
-    "image": "/images/H13.png",
+    "category": "Marketing & search",
+    "image": "/images/journal/the-rise-of-short-form-video-marketing.png",
     "date": "2025-02-10",
-    "readTime": "7 min read",
-    "shortDesc": "Explore why short-form video content is dominating digital marketing and how brands can leverage it for massive reach.",
+    "readTime": "1 min read",
+    "shortDesc": "Write a short product demonstration, connect it to a matching landing page and check whether viewers can follow through on the promise.",
     "content": [
       {
-        "heading": "Why Short-Form Video Is Dominating",
-        "description": "Short-form video content has become the most consumed media online. With platforms like TikTok, Instagram Reels, and YouTube Shorts rapidly growing, users prefer fast, engaging, and easily digestible videos.",
-        "bulletPoints": [
-          "✓ Short attention span audiences prefer quick content",
-          "✓ Higher engagement than long-form posts",
-          "✓ Easy to create and distribute",
-          "✓ Works for both personal brands and businesses"
-        ],
-        "tips": [
-          "Focus on delivering value in the first 3 seconds.",
-          "Use trending audio and hashtags to boost visibility."
-        ],
-        "tools": [
-          "TikTok, Instagram Reels, YouTube Shorts",
-          "CapCut, InShot for editing"
-        ]
+        "text": "A useful short video can answer one question that a product page also answers. Try a demonstration for a plant shop."
       },
       {
-        "heading": "Benefits of Short-Form Video for Businesses",
-        "description": "Short videos help brands communicate faster, connect emotionally, and boost conversions through engaging storytelling.",
-        "bulletPoints": [
-          "✓ Increases brand visibility",
-          "✓ Drives higher engagement rates",
-          "✓ Encourages user interaction and shares",
-          "✓ Helps simplify complex information"
-        ],
-        "tips": [
-          "Show your product or service within the first 5 seconds.",
-          "Use captions—most users watch videos on mute."
-        ],
-        "tools": ["Canva (video templates)", "Adobe Express (quick editing)"]
+        "heading": "Write three beats",
+        "text": "Opening. “Does your room get very little direct sun?”\nDemonstration. Show where the light filter appears and how it changes the list.\nNext step. “Compare plants for low-light rooms.”\n\nRecord the screen at a readable size. Add captions so the decision is clear with the sound off. Keep product claims consistent with the catalogue."
       },
       {
-        "heading": "Top Platforms Leading the Trend",
-        "description": "Several platforms have shifted their algorithms to prioritize short-form video, giving creators and businesses huge reach.",
-        "bulletPoints": [
-          "✓ TikTok: The trendsetter for short videos",
-          "✓ Instagram Reels: Great for brand visibility",
-          "✓ YouTube Shorts: Massive organic reach",
-          "✓ Facebook Reels: Growing fast among adults"
-        ],
-        "tips": [
-          "Repurpose the same video across multiple platforms.",
-          "Adjust aspect ratios if needed."
-        ],
-        "tools": [
-          "Meta Business Suite (for cross-posting)",
-          "TubeBuddy (for YouTube optimization)"
-        ]
+        "heading": "Check the destination",
+        "text": "Follow the link on a phone. It should lead to relevant plants or to a page where the promised filter is easy to find. Put light requirements near the product name and explain unfamiliar terms."
       },
       {
-        "heading": "Examples of High-Performing Short Videos",
-        "description": "The most successful short videos focus on value, humor, emotion, or quick education. These formats consistently perform well across platforms.",
-        "bulletPoints": [
-          "✓ Quick tutorials",
-          "✓ Behind-the-scenes clips",
-          "✓ Product demos & unboxings",
-          "✓ Relatable skits or trends"
-        ],
-        "tips": [
-          "Keep videos between 7–12 seconds for fastest consumption.",
-          "Use storytelling: Hook → Problem → Solution."
-        ],
-        "tools": ["CapCut AI templates", "Luma AI for creative effects"]
-      },
-      {
-        "heading": "How Brands Can Use Short-Form Video",
-        "description": "Brands can leverage short-form videos for marketing, promotions, product launches, customer education, and building trust.",
-        "bulletPoints": [
-          "✓ Promote products in a fun, engaging way",
-          "✓ Share user testimonials",
-          "✓ Highlight features with short demos",
-          "✓ Use influencers for rapid reach"
-        ],
-        "tips": [
-          "Stay consistent—post at least 3–5 times a week.",
-          "Follow trends but add your brand’s personality."
-        ],
-        "tools": [
-          "Hootsuite or Buffer for scheduling",
-          "Mentionlytics (track brand mentions)"
-        ]
-      },
-      {
-        "heading": "Future of Short-Form Video Marketing",
-        "description": "Short-form video isn’t a temporary trend—it’s the future of digital communication. Brands that adapt today will stay ahead of their competitors.",
-        "bulletPoints": [
-          "✓ AI editing tools will simplify content creation",
-          "✓ Social media algorithms will continue prioritizing video",
-          "✓ More e-commerce integrations are coming",
-          "✓ Personal brands will gain massive influence"
-        ],
-        "tips": [
-          "Invest in basic video equipment as you grow.",
-          "Track analytics to understand what your audience likes."
-        ],
-        "tools": ["VidIQ (analytics)", "Meta Insights, TikTok Analytics"]
+        "heading": "Learn from the response",
+        "text": "Decide whether your goal is a qualified visit, a shortlist or a product enquiry. Compare similar videos against the same action. If people ask where the filter is, revise the landing page as well as the clip."
       }
     ],
     "author": "Shivam",
-    "authorSlug": "shivam-vishwakarma"
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "Short-form product videos with a clear next step | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "Plan a product marketing test",
+        "href": "/blog/product-marketing-without-investment-for-beginners"
+      },
+      {
+        "label": "Canopy — an online plant shop",
+        "href": "/works/canopy"
+      }
+    ]
   },
-
   {
-    "id": 8,
-    "title": "How to Start a Career in UI/UX Design with No Experience",
+    "title": "How to write your first UI/UX case study",
     "slug": "how-to-start-career-in-ui-ux-design-with-no-experience",
-    "category": "Career",
-    "image": "/images/H15.png",
+    "category": "Careers & projects",
+    "image": "/images/journal/how-to-start-career-in-ui-ux-design-with-no-experience.png",
     "date": "2025-02-15",
-    "readTime": "11 min read",
-    "shortDesc": "A step-by-step roadmap for beginners to enter the UI/UX industry with zero experience and build a professional design career.",
+    "readTime": "1 min read",
+    "shortDesc": "Start with one user task, compare two designs and write an honest case study that separates your own decisions from evidence collected in a test.",
     "content": [
       {
-        "heading": "What is UI/UX Design?",
-        "description": "UI (User Interface) focuses on the visual design of apps and websites, while UX (User Experience) ensures usability and ease of interaction. Understanding these basics helps beginners differentiate between aesthetics and functionality.",
-        "bulletPoints": [
-          "✓ UI deals with visuals, colors, typography, layout",
-          "✓ UX deals with research, wireframing, user testing",
-          "✓ Both roles work together in product development",
-          "✓ High demand due to digital product growth"
-        ],
-        "tips": [
-          "Start by analyzing popular apps like Instagram or Spotify.",
-          "Practice observing how users interact with interfaces."
-        ],
-        "tools": [
-          "Google UX resources",
-          "Coursera & Interaction Design Foundation"
-        ]
+        "text": "You can show how you think before you have a client project. Label your first piece as an independent concept and choose one task you can explain in a sentence."
       },
       {
-        "heading": "Learn the Fundamentals of Design",
-        "description": "Before jumping into tools, it’s important to learn foundational design principles such as contrast, hierarchy, spacing, grid systems, and visual balance.",
-        "bulletPoints": [
-          "✓ Typography & readability",
-          "✓ Color psychology",
-          "✓ Layout principles",
-          "✓ Consistency & design patterns"
-        ],
-        "tips": [
-          "Study Human Interface Guidelines (Apple) and Material Design (Google).",
-          "Recreate existing UI screens as practice."
-        ],
-        "tools": [
-          "Behance & Dribbble for inspiration",
-          "Material.io for design guidelines"
-        ]
+        "heading": "Write the brief",
+        "text": "Try “A traveller needs to move a saved stop to another day.” Draw the starting screen, the action and the point where the person knows the change worked. Write down what you are assuming about the traveller."
       },
       {
-        "heading": "Learn UI/UX Tools",
-        "description": "Modern design relies on accessible software where you can create mockups, wireframes, prototypes, and collaborative design.",
-        "bulletPoints": [
-          "✓ Figma (most popular and free)",
-          "✓ Adobe XD",
-          "✓ Sketch (Mac only)",
-          "✓ Balsamiq for wireframes"
-        ],
-        "tips": [
-          "Start with Figma — it's beginner-friendly.",
-          "Practice daily by designing simple app screens."
-        ],
-        "tools": ["Figma Community", "Adobe XD Learn Hub"]
+        "heading": "Compare two options",
+        "text": "One version might use dragging. Another might offer a move button with a list of days. Explain how each works on a phone and with a keyboard. Make a small prototype of the alternative you want to test."
       },
       {
-        "heading": "Build Your First UI/UX Portfolio",
-        "description": "Recruiters care more about your portfolio than your degree. Showcase real-looking projects and design thinking.",
-        "bulletPoints": [
-          "✓ Create case studies",
-          "✓ Show before–after improvements",
-          "✓ Explain your reasoning",
-          "✓ Highlight problem-solving"
-        ],
-        "tips": [
-          "Focus on 3–5 strong projects rather than many weak ones.",
-          "Always include a UX process explanation, not just UI screens."
-        ],
-        "tools": [
-          "Notion (case study writing)",
-          "Webflow or Wix for portfolio hosting"
-        ]
-      },
-      {
-        "heading": "Do Practice Projects",
-        "description": "You don’t need real clients at first — create self-initiated projects and redesign popular apps or websites.",
-        "bulletPoints": [
-          "✓ Redesign Amazon checkout",
-          "✓ Improve Netflix homepage",
-          "✓ Create a fitness app concept",
-          "✓ Build a travel booking app UI"
-        ],
-        "tips": [
-          "Choose a real user problem and solve it.",
-          "Focus on usability improvements first."
-        ],
-        "tools": ["Figma Plugins", "Coolors (color palettes)"]
-      },
-      {
-        "heading": "Gain Experience Through Internships & Freelancing",
-        "description": "Freelance opportunities help you gain real-world experience, feedback, and confidence.",
-        "bulletPoints": [
-          "✓ Apply for internships",
-          "✓ Take small freelance gigs",
-          "✓ Join hackathons",
-          "✓ Collaborate with developers"
-        ],
-        "tips": [
-          "Offer free work initially to build credibility.",
-          "Join UI/UX communities on Discord, Slack, and LinkedIn."
-        ],
-        "tools": ["Upwork & Fiverr", "AngelList & Internshala"]
-      },
-      {
-        "heading": "Career Growth & Job Roles",
-        "description": "Once you enter the field, there are various roles you can advance into depending on your interest and expertise.",
-        "bulletPoints": [
-          "✓ Junior UI/UX Designer",
-          "✓ Product Designer",
-          "✓ UX Researcher",
-          "✓ Interaction Designer",
-          "✓ Design Lead / Creative Director"
-        ],
-        "tips": [
-          "Keep improving by learning new tools.",
-          "Stay updated with UI/UX trends."
-        ],
-        "tools": ["LinkedIn Learning", "Nielsen Norman Group articles"]
-      },
-      {
-        "heading": "Networking & Building Community",
-        "description": "Connections in the design industry matter. Many designers get jobs through referrals and community recommendations rather than job portals.",
-        "bulletPoints": [
-          "✓ Join design communities",
-          "✓ Engage in design discussions",
-          "✓ Follow experienced designers",
-          "✓ Share your work on social platforms"
-        ],
-        "tips": [
-          "Post weekly design progress updates.",
-          "Give feedback to other designers—build trust and visibility."
-        ],
-        "tools": [
-          "LinkedIn",
-          "Design Twitter / X",
-          "Reddit r/Design",
-          "Slack & Discord UI/UX groups"
-        ]
-      },
-      {
-        "heading": "Keep Learning & Stay Updated",
-        "description": "UI/UX is an evolving field. Staying updated ensures you remain relevant and competitive.",
-        "bulletPoints": [
-          "✓ Study new design trends",
-          "✓ Learn accessibility guidelines",
-          "✓ Practice design systems",
-          "✓ Understand responsive design"
-        ],
-        "tips": [
-          "Follow newsletters like UX Collective and Smashing Magazine.",
-          "Watch UI/UX breakdowns and tutorials on YouTube."
-        ],
-        "tools": ["UX Planet", "NNGroup", "Smashing Magazine"]
-      },
-      {
-        "heading": "Mistakes Beginners Should Avoid",
-        "description": "Most beginners make similar mistakes that slow their learning or hurt portfolio quality. Being aware of them gives you an advantage early on.",
-        "bulletPoints": [
-          "✓ Focusing only on visuals and ignoring UX",
-          "✓ Copying designs instead of solving problems",
-          "✓ Filling portfolio with Dribbble shots instead of real case studies",
-          "✓ Not performing user testing"
-        ],
-        "tips": [
-          "Always explain the reasoning behind design decisions.",
-          "Design with the user, not the designer, in mind."
-        ],
-        "tools": ["UserTesting", "Maze for usability feedback"]
-      },
-      {
-        "heading": "Sample Beginner Portfolio Structure",
-        "description": "A well-organized portfolio increases credibility and helps recruiters understand your thinking process.",
-        "bulletPoints": [
-          "✓ Introduction / About you",
-          "✓ 3–5 UX Case Studies",
-          "✓ Process explanations",
-          "✓ UI gallery design shots",
-          "✓ Contact & social links"
-        ],
-        "tips": [
-          "Write in a storytelling format—Problem → Research → Ideation → Design → Testing → Outcome.",
-          "Highlight measurable results whenever possible."
-        ],
-        "tools": ["Notion templates", "Case study frameworks from Bootcamps"]
+        "heading": "Tell the truth about the result",
+        "text": "If someone tried the prototype, describe the task and what you observed. If nobody has tried it yet, label the next question you would test. A clear explanation of an unresolved decision is useful evidence of your judgement.\n\nEnd with your role, a few legible screens and one change you would make next."
       }
     ],
     "author": "Shivam",
-    "authorSlug": "shivam-vishwakarma"
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "Build a first UI/UX portfolio without client work | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "Study the Wayfind design concept",
+        "href": "/works/wayfind"
+      },
+      {
+        "label": "10 UI/UX terms in a studio booking example",
+        "href": "/blog/top-10-ui-ux-terms-every-designer-should-know"
+      }
+    ]
   },
-
   {
-    "id": 9,
-    "title": "Best Free & Paid Tools for UI/UX Designers",
+    "title": "Which UI/UX tools do you need for your next project?",
     "slug": "best-free-and-paid-tools-for-ui-ux-designers",
-    "category": "UI/UX",
-    "image": "/images/H17.png",
+    "category": "Design & accessibility",
+    "image": "/images/journal/best-free-and-paid-tools-for-ui-ux-designers.png",
     "date": "2025-02-18",
-    "readTime": "7 min read",
-    "shortDesc": "Explore the most powerful free and paid tools every UI/UX designer should use in 2025 for wireframing, prototyping, research, and design.",
+    "readTime": "1 min read",
+    "shortDesc": "Compare design tools by the work you need to do, from sketching and prototyping to feedback, shared components and developer handoff.",
     "content": [
       {
-        "heading": "Why Tools Matter in UI/UX Design",
-        "description": "UI/UX design depends heavily on tools that help designers create wireframes, interactive prototypes, conduct research, and collaborate with teams. Choosing the right tool can speed up workflow and improve design quality.",
-        "bulletPoints": [
-          "✓ Helps streamline workflow",
-          "✓ Supports collaboration with developers",
-          "✓ Makes design presentations more effective",
-          "✓ Enhances creativity and experimentation"
-        ],
-        "tips": [
-          "Start with free tools before investing in paid ones.",
-          "Choose tools based on project needs, not trends."
-        ],
-        "tools": ["Figma", "Sketch", "Adobe XD"]
+        "text": "Before opening another account, choose one screen you need to make and decide who needs to review it. A pricing table only helps when you know which capability matters."
       },
       {
-        "image": "/images/Sketch.png"
+        "heading": "Make a shortlist by task",
+        "text": "For an early wireframe, a sketch may be enough. For an interactive review, try a prototype in a tool such as Figma. For a shared design system, check how the team updates and reuses components."
       },
       {
-        "heading": "Best Free Tools for UI/UX Designers",
-        "description": "These free tools are perfect for beginners and professionals. They offer powerful features like prototyping, wireframing, and design system creation.",
-        "bulletPoints": [
-          "✓ Figma — Best free tool for UI, UX & prototyping",
-          "✓ Lunacy — Offline Figma alternative",
-          "✓ Penpot — Open-source design platform",
-          "✓ Marvel — Simple prototyping tool"
-        ],
-        "tips": [
-          "Use Figma Community for free templates and UI kits.",
-          "Lunacy is great for low-end computers."
-        ],
-        "tools": ["Figma", "Lunacy", "Penpot", "Marvel App"]
+        "heading": "Run a small trial",
+        "text": "Create a booking card. Change the room name to a much longer one. Add an unavailable state, share the prototype with a reviewer and ask a developer to identify the spacing and export the icon. Record where someone needs a different permission or a second tool."
       },
       {
-        "image": "/images/FigmaSample.png"
-      },
-      {
-        "heading": "Best Paid Tools for UI/UX Designers",
-        "description": "Paid tools offer advanced features and better performance for large-scale projects and teams.",
-        "bulletPoints": [
-          "✓ Sketch — Industry standard for Mac users",
-          "✓ Adobe XD — Great for Adobe ecosystem users",
-          "✓ Axure RP — Powerful for complex UX flows",
-          "✓ InVision — Popular for collaboration"
-        ],
-        "tips": [
-          "Use Sketch if you're designing for macOS systems.",
-          "Axure is best for enterprise-level UX design."
-        ],
-        "tools": ["Sketch", "Adobe XD", "Axure RP", "InVision"]
-      },
-      {
-        "image": "/images/XD.jpg"
-      },
-      {
-        "heading": "Tools for Wireframing",
-        "description": "Wireframing tools help designers create rough layouts before moving into full visual design.",
-        "bulletPoints": [
-          "✓ Balsamiq — Fast low-fidelity wireframes",
-          "✓ Whimsical — Simple flowcharts & wireframes",
-          "✓ MockFlow — Team-based wireframing"
-        ],
-        "tips": [
-          "Start with low-fidelity sketches before high-fidelity designs.",
-          "Use Whimsical for quick brainstorming."
-        ],
-        "tools": ["Balsamiq", "Whimsical", "MockFlow"]
-      },
-      {
-        "heading": "Tools for Prototyping",
-        "description": "These tools help simulate real app interactions to test user flows and usability.",
-        "bulletPoints": [
-          "✓ Figma — Best for interactive prototypes",
-          "✓ ProtoPie — Advanced interaction design",
-          "✓ Framer — High-fidelity responsive prototypes"
-        ],
-        "tips": [
-          "Use Figma for quick prototypes.",
-          "Use ProtoPie for micro-interactions."
-        ],
-        "tools": ["Figma", "ProtoPie", "Framer"]
-      },
-      {
-        "heading": "Tools for User Research",
-        "description": "User research tools help understand user behavior, gather insights, and validate design decisions.",
-        "bulletPoints": [
-          "✓ Maze — Rapid user testing",
-          "✓ Lookback — Live user feedback",
-          "✓ Hotjar — Heatmaps & analytics",
-          "✓ Google Forms — Simple surveys"
-        ],
-        "tips": [
-          "Use Maze with Figma prototypes for quick testing.",
-          "Use Hotjar for website behavior analysis."
-        ],
-        "tools": ["Maze", "Lookback", "Hotjar", "Google Forms"]
-      },
-      {
-        "heading": "Tools for Design Systems",
-        "description": "Design system tools help maintain brand consistency and ensure scalable UI creation.",
-        "bulletPoints": [
-          "✓ Figma — Best for component libraries",
-          "✓ Zeroheight — For documenting design systems",
-          "✓ Storybook — UI component development"
-        ],
-        "tips": [
-          "Organize components properly in Figma.",
-          "Use Zeroheight to document your design system for teams."
-        ],
-        "tools": ["Figma Libraries", "Zeroheight", "Storybook"]
-      },
-      {
-        "heading": "Final Tips for Choosing the Right Tools",
-        "description": "The best tool is the one that fits your workflow. You don’t need all tools — just the right combination.",
-        "bulletPoints": [
-          "✓ Start with free tools and upgrade later",
-          "✓ Use Figma as your primary design tool",
-          "✓ Select tools that align with your career goals",
-          "✓ Keep learning as tools evolve"
-        ],
-        "tips": [
-          "Create a practice project using 2–3 tools.",
-          "Focus on learning fundamentals—not tool switching."
-        ],
-        "tools": ["Figma", "Sketch", "ProtoPie", "Maze"]
+        "heading": "Check the plan before committing",
+        "text": "Check the provider’s current limits for editors, viewers, shared files, version history and export. Multiply any paid seats by the number of people who actually need editing access. Keep the smallest set of tools that passed your trial."
       }
     ],
     "author": "Shivam",
-    "authorSlug": "shivam-vishwakarma"
-  },
-
-{
-  "id": 9,
-  "title": "MERN Stack vs MEAN Stack – Which One is Better?",
-  "slug": "mern-stack-vs-mean-stack-which-one-is-better",
-  "category": "Web Development",
-  "image": "/images/M13.png",
-  "date": "2025-02-18",
-  "readTime": "8 min read",
-  "shortDesc": "Confused between MERN Stack and MEAN Stack? This guide compares both stacks in simple terms to help you choose the right one for your career.",
-  "content": [
-    {
-      "heading": "What is MERN Stack?",
-      "description": "MERN Stack is a JavaScript-based full-stack development stack used to build modern web applications. It uses React for frontend development.",
-      "bulletPoints": [
-        "✓ MongoDB – Database",
-        "✓ Express.js – Backend framework",
-        "✓ React.js – Frontend library",
-        "✓ Node.js – Server environment"
-      ],
-      "tips": [
-        "MERN is best for interactive and dynamic UIs.",
-        "React has a huge developer community."
-      ],
-      "tools": ["React.js", "Node.js", "MongoDB"]
-    },
-    {
-      "heading": "What is MEAN Stack?",
-      "description": "MEAN Stack is also a JavaScript full-stack development stack. The main difference is that it uses Angular for frontend development.",
-      "bulletPoints": [
-        "✓ MongoDB – Database",
-        "✓ Express.js – Backend framework",
-        "✓ Angular – Frontend framework",
-        "✓ Node.js – Server environment"
-      ],
-      "tips": [
-        "MEAN is good for large enterprise applications.",
-        "Angular follows a strict structure."
-      ],
-      "tools": ["Angular", "Node.js", "MongoDB"]
-    },
-    {
-      "heading": "Key Difference Between MERN and MEAN",
-      "description": "The main difference between MERN and MEAN Stack lies in the frontend technology used.",
-      "bulletPoints": [
-        "✓ MERN uses React (library)",
-        "✓ MEAN uses Angular (framework)",
-        "✓ React is flexible and lightweight",
-        "✓ Angular is structured and opinionated"
-      ],
-      "tips": [
-        "Choose based on your learning style.",
-        "Both stacks use JavaScript end-to-end."
-      ],
-      "tools": ["React.js", "Angular"]
-    },
-    {
-      "heading": "Frontend Comparison: React vs Angular",
-      "description": "React and Angular are powerful frontend tools, but they work differently.",
-      "bulletPoints": [
-        "✓ React uses components and hooks",
-        "✓ Angular uses TypeScript and MVC pattern",
-        "✓ React is easier for beginners",
-        "✓ Angular has a steeper learning curve"
-      ],
-      "tips": [
-        "React is popular in startups.",
-        "Angular is common in enterprise projects."
-      ],
-      "tools": ["React Hooks", "Angular CLI"]
-    },
-    {
-      "heading": "Performance and Flexibility",
-      "description": "Both MERN and MEAN offer good performance, but flexibility differs.",
-      "bulletPoints": [
-        "✓ MERN offers high flexibility",
-        "✓ MEAN follows strict architecture",
-        "✓ React allows faster UI updates",
-        "✓ Angular handles large apps well"
-      ],
-      "tips": [
-        "Use MERN for fast development.",
-        "Use MEAN for complex enterprise apps."
-      ],
-      "tools": ["Node.js", "Express.js"]
-    },
-    {
-      "heading": "Learning Curve",
-      "description": "The learning curve is an important factor when choosing a stack.",
-      "bulletPoints": [
-        "✓ MERN is beginner-friendly",
-        "✓ MEAN requires learning TypeScript",
-        "✓ React concepts are easy to start",
-        "✓ Angular needs deeper understanding"
-      ],
-      "tips": [
-        "Beginners should start with MERN.",
-        "MEAN suits experienced developers."
-      ],
-      "tools": ["JavaScript", "TypeScript"]
-    },
-    {
-      "heading": "Job Market and Community Support",
-      "description": "Both stacks have strong job opportunities, but MERN currently has higher demand.",
-      "bulletPoints": [
-        "✓ MERN is popular in startups",
-        "✓ MEAN is used in enterprises",
-        "✓ React has a massive community",
-        "✓ Angular is backed by Google"
-      ],
-      "tips": [
-        "Check job trends in your region.",
-        "Community support helps learning faster."
-      ],
-      "tools": ["GitHub", "Stack Overflow"]
-    },
-    {
-      "heading": "Which One Should You Choose?",
-      "description": "The best stack depends on your goals, experience, and project requirements.",
-      "bulletPoints": [
-        "✓ Choose MERN if you are a beginner",
-        "✓ Choose MERN for startups and freelance work",
-        "✓ Choose MEAN for enterprise-level projects",
-        "✓ Both stacks are powerful and future-proof"
-      ],
-      "tips": [
-        "Start with MERN, then explore MEAN.",
-        "Focus on mastering JavaScript first."
-      ],
-      "tools": ["VS Code", "Git"]
-    }
-  ],
-  "author": "Shivam",
-  "authorSlug": "shivam-vishwakarma"
-},
-
-  
-{
-  "id": 10,
-  "title": "Why Developers Are Moving from React to Next.js",
-  "slug": "why-developers-are-moving-from-react-to-next-js",
-  "category": "Web Development",
-  "image": "/images/M29.png",
-  "date": "2025-02-20",
-  "readTime": "7 min read",
-  "shortDesc": "More developers are choosing Next.js over plain React. Learn the main reasons why Next.js is becoming the preferred framework for modern web development.",
-  "content": [
-    {
-      "heading": "React Is Powerful, But Has Limitations",
-      "description": "React is a powerful UI library, but it does not provide everything by default. Developers must configure routing, SEO, and performance manually.",
-      "bulletPoints": [
-        "✓ React focuses only on UI",
-        "✓ Needs extra libraries for routing",
-        "✓ SEO is difficult with CSR",
-        "✓ Performance needs manual optimization"
-      ],
-      "tips": [
-        "React is great for learning UI concepts.",
-        "Large apps need more structure."
-      ],
-      "tools": ["React.js"]
-    },
-    {
-      "heading": "What Is Next.js?",
-      "description": "Next.js is a React framework that provides built-in features for performance, SEO, and full-stack development.",
-      "bulletPoints": [
-        "✓ Built on top of React",
-        "✓ File-based routing",
-        "✓ Server-side rendering",
-        "✓ Full-stack support"
-      ],
-      "tips": [
-        "If you know React, Next.js is easy to learn.",
-        "Best choice for production apps."
-      ],
-      "tools": ["Next.js", "React.js"]
-    },
-    {
-      "heading": "Better SEO with Next.js",
-      "description": "Next.js improves SEO by rendering pages on the server instead of the browser.",
-      "bulletPoints": [
-        "✓ Server-side rendering (SSR)",
-        "✓ Static site generation (SSG)",
-        "✓ Faster first page load",
-        "✓ Better search engine indexing"
-      ],
-      "tips": [
-        "Use Next.js for blogs and business sites.",
-        "SEO helps increase traffic."
-      ],
-      "tools": ["Metadata API", "Next.js Head"]
-    },
-    {
-      "heading": "Built-in Routing System",
-      "description": "Next.js uses file-based routing, removing the need for React Router.",
-      "bulletPoints": [
-        "✓ No extra routing library needed",
-        "✓ Simple folder-based routes",
-        "✓ Dynamic routes supported",
-        "✓ Clean project structure"
-      ],
-      "tips": [
-        "Use App Router for modern projects.",
-        "Keep route structure simple."
-      ],
-      "tools": ["Next.js App Router"]
-    },
-    {
-      "heading": "Better Performance by Default",
-      "description": "Next.js automatically optimizes performance without much configuration.",
-      "bulletPoints": [
-        "✓ Automatic code splitting",
-        "✓ Image optimization",
-        "✓ Faster page loads",
-        "✓ Better user experience"
-      ],
-      "tips": [
-        "Use Next.js Image component.",
-        "Avoid unnecessary client components."
-      ],
-      "tools": ["Next.js Image"]
-    },
-    {
-      "heading": "Full-Stack Features",
-      "description": "Next.js allows developers to build frontend and backend in one project.",
-      "bulletPoints": [
-        "✓ API routes included",
-        "✓ Server Actions support",
-        "✓ No need for Express in small apps",
-        "✓ Faster development"
-      ],
-      "tips": [
-        "Great for startups and freelancers.",
-        "Use API routes wisely."
-      ],
-      "tools": ["API Routes", "Server Actions"]
-    },
-    {
-      "heading": "Easy Deployment with Vercel",
-      "description": "Next.js is optimized for deployment on Vercel with minimal setup.",
-      "bulletPoints": [
-        "✓ One-click deployment",
-        "✓ Automatic builds",
-        "✓ Free hosting for small projects",
-        "✓ Global CDN support"
-      ],
-      "tips": [
-        "Perfect for production apps.",
-        "Use environment variables correctly."
-      ],
-      "tools": ["Vercel"]
-    },
-    {
-      "heading": "Should You Move from React to Next.js?",
-      "description": "Next.js is the best choice if you want better SEO, performance, and full-stack capabilities.",
-      "bulletPoints": [
-        "✓ Move to Next.js for SEO-focused apps",
-        "✓ Ideal for blogs and business websites",
-        "✓ Better developer experience",
-        "✓ Future-proof framework"
-      ],
-      "tips": [
-        "Learn React first, then Next.js.",
-        "Next.js is the future of React apps."
-      ],
-      "tools": ["VS Code", "Git"]
-    }
-  ],
-  "author": "Shivam",
-  "authorSlug": "shivam-vishwakarma"
-},
-{
-  "id": 8,
-  "title": "Building Your First MERN Stack Project (Step by Step)",
-  "slug": "building-your-first-mern-stack-project-step-by-step",
-  "category": "Web Development",
-  "image": "/images/M28.png",
-  "date": "2025-02-15",
-  "readTime": "10 min read",
-  "shortDesc": "Learn how to build your first MERN Stack project step by step using MongoDB, Express, React, and Node.js in a beginner-friendly way.",
-  "content": [
-    {
-      "heading": "What is MERN Stack?",
-      "description": "MERN Stack is a popular JavaScript stack used to build full-stack web applications. It allows developers to use JavaScript for both frontend and backend development.",
-      "bulletPoints": [
-        "✓ MongoDB – Database",
-        "✓ Express.js – Backend framework",
-        "✓ React.js – Frontend library",
-        "✓ Node.js – Server environment"
-      ],
-      "tips": [
-        "Learn JavaScript basics before starting MERN.",
-        "Understand how frontend and backend communicate."
-      ],
-      "tools": ["Node.js", "MongoDB", "VS Code"]
-    },
-    {
-      "heading": "Project Setup Code (Step by Step)",
-      "description": "This section covers the basic setup for backend and frontend in a MERN Stack project.",
-      "bulletPoints": [
-        "✓ Backend setup with Node.js and Express",
-        "✓ Frontend setup with React",
-        "✓ Folder structure",
-        "✓ Basic server and client run commands"
-      ],
-      "tips": [
-        "Create separate folders for backend and frontend.",
-        "Run backend and frontend in different terminals."
-      ],
-      "tools": ["Node.js", "npm", "VS Code"],
-      "code": {
-        "backendSetup": "mkdir backend\ncd backend\nnpm init -y\nnpm install express mongoose cors dotenv\nnpm install nodemon --save-dev",
-        "serverFile": "const express = require('express');\nconst app = express();\n\napp.use(express.json());\n\napp.get('/', (req, res) => {\n  res.send('API is running');\n});\n\nconst PORT = 5000;\napp.listen(PORT, () => console.log(`Server running on port ${PORT}`));",
-        "frontendSetup": "npx create-react-app frontend\ncd frontend\nnpm start"
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "How to choose UI/UX tools for a design project | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "Try a Figma booking prototype",
+        "href": "/blog/figma-for-beginners-complete-guide"
+      },
+      {
+        "label": "Make the next step easier to find",
+        "href": "/services/ui-ux-design"
       }
-    },
-    {
-      "heading": "Project Overview",
-      "description": "In this tutorial, we will build a simple MERN Stack CRUD application where users can add, view, update, and delete data.",
-      "bulletPoints": [
-        "✓ User can add data",
-        "✓ User can view data",
-        "✓ User can edit data",
-        "✓ User can delete data"
-      ],
-      "tips": [
-        "Start with a small project.",
-        "Focus on understanding logic, not design."
-      ],
-      "tools": ["Postman", "Browser"]
-    },
-    {
-      "heading": "Setting Up the Backend (Node + Express)",
-      "description": "The backend handles server logic, APIs, and database communication. We use Express with Node.js to create REST APIs.",
-      "bulletPoints": [
-        "✓ Initialize Node project",
-        "✓ Install Express and other packages",
-        "✓ Create server and routes",
-        "✓ Test APIs using Postman"
-      ],
-      "tips": [
-        "Use nodemon for auto-restart.",
-        "Keep routes clean and organized."
-      ],
-      "tools": ["Node.js", "Express.js", "Nodemon"]
-    },
-    {
-      "heading": "Connecting MongoDB Database",
-      "description": "MongoDB is used to store application data. We connect MongoDB using Mongoose for easy data modeling.",
-      "bulletPoints": [
-        "✓ Create MongoDB database",
-        "✓ Connect using Mongoose",
-        "✓ Create schema and models",
-        "✓ Perform CRUD operations"
-      ],
-      "tips": [
-        "Use MongoDB Atlas for cloud database.",
-        "Always handle database errors."
-      ],
-      "tools": ["MongoDB Atlas", "Mongoose"]
-    },
-    {
-      "heading": "Building the Frontend with React",
-      "description": "React is used to build the user interface. It helps create reusable components and manage application state.",
-      "bulletPoints": [
-        "✓ Create React app",
-        "✓ Build components",
-        "✓ Use forms for input",
-        "✓ Display data using state"
-      ],
-      "tips": [
-        "Break UI into small components.",
-        "Use useState and useEffect properly."
-      ],
-      "tools": ["React.js", "Vite or Create React App"]
-    },
-    {
-      "heading": "Connecting Frontend and Backend",
-      "description": "Frontend communicates with backend APIs using HTTP requests. Axios or Fetch API is commonly used.",
-      "bulletPoints": [
-        "✓ Send GET requests to fetch data",
-        "✓ Send POST requests to add data",
-        "✓ Update and delete using PUT & DELETE",
-        "✓ Handle API responses"
-      ],
-      "tips": [
-        "Use Axios for clean API calls.",
-        "Handle loading and error states."
-      ],
-      "tools": ["Axios", "Fetch API"]
-    },
-    {
-      "heading": "Testing and Debugging",
-      "description": "Testing ensures your MERN application works smoothly without errors.",
-      "bulletPoints": [
-        "✓ Test APIs with Postman",
-        "✓ Check frontend console errors",
-        "✓ Validate form inputs",
-        "✓ Fix common bugs"
-      ],
-      "tips": [
-        "Read error messages carefully.",
-        "Use console.log wisely."
-      ],
-      "tools": ["Postman", "Browser DevTools"]
-    },
-    {
-      "heading": "Deploying Your MERN Stack Project",
-      "description": "Deployment makes your project live so others can use it online.",
-      "bulletPoints": [
-        "✓ Deploy backend on Render",
-        "✓ Deploy frontend on Netlify or Vercel",
-        "✓ Use MongoDB Atlas for database",
-        "✓ Connect production environment"
-      ],
-      "tips": [
-        "Use environment variables.",
-        "Test production build before launch."
-      ],
-      "tools": ["Render", "Netlify", "Vercel"]
-    }
-  ],
-  "author": "Shivam",
-  "authorSlug": "shivam-vishwakarma"
-},
-{
-  "id": 11,
-  "title": "Product Designing Explained: From Idea to User Experience",
-  "slug": "product-designing-from-idea-to-user-experience",
-  "category": "Design",
-  "image": "/images/M25.png",
-  "date": "2025-02-22",
-  "readTime": "8 min read",
-  "shortDesc": "Product designing is the process of creating useful, user-friendly, and visually appealing products. Learn the complete product design process in simple terms.",
-  "content": [
-    {
-      "heading": "What is Product Designing?",
-      "description": "Product designing is the process of planning, creating, and improving products that solve real user problems. It focuses on usability, experience, and functionality.",
-      "bulletPoints": [
-        "✓ Focuses on user needs",
-        "✓ Combines design and problem-solving",
-        "✓ Used in digital and physical products",
-        "✓ Improves product usability"
-      ],
-      "tips": [
-        "Always design for users, not yourself.",
-        "Understand the problem before designing."
-      ],
-      "tools": ["Figma", "Adobe XD"]
-    },
-    {
-      "heading": "Why Product Designing is Important",
-      "description": "Good product design helps businesses grow and users stay happy. A well-designed product is easy to use and builds trust.",
-      "bulletPoints": [
-        "✓ Improves user experience",
-        "✓ Increases customer satisfaction",
-        "✓ Reduces development errors",
-        "✓ Boosts product success"
-      ],
-      "tips": [
-        "Simple designs perform better.",
-        "Consistency builds trust."
-      ],
-      "tools": ["Design Systems", "UI Kits"]
-    },
-    {
-      "heading": "Product Design Process",
-      "description": "Product designing follows a step-by-step process to ensure the final product meets user expectations.",
-      "bulletPoints": [
-        "✓ Research and understand users",
-        "✓ Define problem and goals",
-        "✓ Create wireframes",
-        "✓ Design UI and prototype",
-        "✓ Test and improve"
-      ],
-      "tips": [
-        "Never skip research.",
-        "Testing helps find real problems."
-      ],
-      "tools": ["User Research", "Wireframing"]
-    },
-    {
-      "heading": "User Research and Problem Understanding",
-      "description": "User research helps designers understand real user problems and needs before creating solutions.",
-      "bulletPoints": [
-        "✓ User interviews",
-        "✓ Surveys and feedback",
-        "✓ Market research",
-        "✓ Competitor analysis"
-      ],
-      "tips": [
-        "Talk to real users.",
-        "Ask open-ended questions."
-      ],
-      "tools": ["Google Forms", "Notion"]
-    },
-    {
-      "heading": "Wireframing and Prototyping",
-      "description": "Wireframes are basic layouts, and prototypes show how the product will work before development.",
-      "bulletPoints": [
-        "✓ Low-fidelity wireframes",
-        "✓ High-fidelity designs",
-        "✓ Interactive prototypes",
-        "✓ Faster feedback"
-      ],
-      "tips": [
-        "Start with low-fidelity designs.",
-        "Focus on flow, not colors."
-      ],
-      "tools": ["Figma", "Balsamiq"]
-    },
-    {
-      "heading": "UI Design and Visual Elements",
-      "description": "UI design focuses on colors, typography, spacing, and visual consistency to create a clean interface.",
-      "bulletPoints": [
-        "✓ Color theory",
-        "✓ Typography selection",
-        "✓ Icons and spacing",
-        "✓ Design consistency"
-      ],
-      "tips": [
-        "Use limited colors.",
-        "Follow a design system."
-      ],
-      "tools": ["Figma", "Material UI"]
-    },
-    {
-      "heading": "User Testing and Feedback",
-      "description": "Testing helps identify issues early and improve product usability.",
-      "bulletPoints": [
-        "✓ Usability testing",
-        "✓ A/B testing",
-        "✓ Feedback collection",
-        "✓ Continuous improvement"
-      ],
-      "tips": [
-        "Test with real users.",
-        "Iterate based on feedback."
-      ],
-      "tools": ["Maze", "Hotjar"]
-    },
-    {
-      "heading": "Product Designer Skills to Learn",
-      "description": "A product designer needs both design and soft skills to succeed.",
-      "bulletPoints": [
-        "✓ UX and UI fundamentals",
-        "✓ User research",
-        "✓ Problem-solving",
-        "✓ Communication skills"
-      ],
-      "tips": [
-        "Practice with real projects.",
-        "Build a strong portfolio."
-      ],
-      "tools": ["Figma", "Portfolio Website"]
-    },
-    {
-      "heading": "Conclusion: Is Product Designing a Good Career?",
-      "description": "Product designing is a high-demand career with great growth opportunities. It blends creativity with logic and problem-solving.",
-      "bulletPoints": [
-        "✓ High demand in tech industry",
-        "✓ Creative and logical role",
-        "✓ Works with developers and teams",
-        "✓ Future-proof career"
-      ],
-      "tips": [
-        "Start with small projects.",
-        "Learn continuously."
-      ],
-      "tools": ["Online Courses", "Design Communities"]
-    }
-  ],
-  "author": "Shivam",
-  "authorSlug": "shivam-vishwakarma"
-},
-{
-  "id": 12,
-  "title": "Marketing and Branding Explained: Building Trust and Growing Your Business",
-  "slug": "marketing-and-branding-explained",
-  "category": "Marketing",
-  "image": "/images/M!!.jpg",
-  "date": "2025-02-22",
-  "readTime": "7 min read",
-  "shortDesc": "Marketing and branding help businesses attract customers, build trust, and grow long-term. Learn marketing and branding in simple terms.",
-  "content": [
-    {
-      "heading": "What is Marketing?",
-      "description": "Marketing is the process of promoting products or services to the right audience. It helps businesses attract customers and increase sales.",
-      "bulletPoints": [
-        "✓ Promotes products and services",
-        "✓ Connects brands with customers",
-        "✓ Increases awareness",
-        "✓ Helps business growth"
-      ],
-      "tips": [
-        "Focus on customer needs.",
-        "Provide value before selling."
-      ],
-      "tools": ["Social Media", "Email Marketing"]
-    },
-    {
-      "heading": "What is Branding?",
-      "description": "Branding is how people see and feel about a business. It includes brand identity, values, and customer experience.",
-      "bulletPoints": [
-        "✓ Builds trust and loyalty",
-        "✓ Creates brand identity",
-        "✓ Differentiates from competitors",
-        "✓ Improves brand recognition"
-      ],
-      "tips": [
-        "Be consistent everywhere.",
-        "Define clear brand values."
-      ],
-      "tools": ["Brand Guidelines", "Logo Design"]
-    },
-    {
-      "heading": "Difference Between Marketing and Branding",
-      "description": "Marketing focuses on promotion and sales, while branding focuses on long-term trust and identity.",
-      "bulletPoints": [
-        "✓ Marketing drives traffic",
-        "✓ Branding builds trust",
-        "✓ Marketing is short-term",
-        "✓ Branding is long-term"
-      ],
-      "tips": [
-        "Strong branding makes marketing easier.",
-        "Use branding in all marketing efforts."
-      ],
-      "tools": ["Content Strategy", "Brand Voice"]
-    },
-    {
-      "heading": "Why Marketing and Branding Are Important",
-      "description": "Together, marketing and branding help businesses grow and stay competitive.",
-      "bulletPoints": [
-        "✓ Builds customer trust",
-        "✓ Increases sales",
-        "✓ Improves customer loyalty",
-        "✓ Creates strong market presence"
-      ],
-      "tips": [
-        "Never ignore branding.",
-        "Marketing works best with strong branding."
-      ],
-      "tools": ["Analytics Tools", "CRM"]
-    },
-    {
-      "heading": "Key Elements of Branding",
-      "description": "Branding is made of visual and emotional elements that define a business.",
-      "bulletPoints": [
-        "✓ Logo and colors",
-        "✓ Typography",
-        "✓ Brand voice",
-        "✓ Customer experience"
-      ],
-      "tips": [
-        "Keep visuals simple.",
-        "Stay true to your brand voice."
-      ],
-      "tools": ["Design Systems", "Style Guides"]
-    },
-    {
-      "heading": "Marketing Strategies for Strong Brands",
-      "description": "Effective marketing strategies help strengthen brand identity and reach the right audience.",
-      "bulletPoints": [
-        "✓ Content marketing",
-        "✓ Social media marketing",
-        "✓ SEO optimization",
-        "✓ Email campaigns"
-      ],
-      "tips": [
-        "Be consistent with messaging.",
-        "Focus on long-term value."
-      ],
-      "tools": ["SEO Tools", "Social Media Schedulers"]
-    },
-    {
-      "heading": "Common Marketing and Branding Mistakes",
-      "description": "Avoiding common mistakes helps maintain a strong and trusted brand.",
-      "bulletPoints": [
-        "✓ Inconsistent branding",
-        "✓ Ignoring customer feedback",
-        "✓ Over-promising",
-        "✓ Copying competitors"
-      ],
-      "tips": [
-        "Listen to your audience.",
-        "Be authentic."
-      ],
-      "tools": ["Feedback Tools", "Brand Audits"]
-    },
-    {
-      "heading": "Skills Needed for Marketing and Branding",
-      "description": "Successful marketers and brand builders need both creative and analytical skills.",
-      "bulletPoints": [
-        "✓ Communication skills",
-        "✓ Creativity",
-        "✓ Market research",
-        "✓ Data analysis"
-      ],
-      "tips": [
-        "Practice storytelling.",
-        "Learn from real brands."
-      ],
-      "tools": ["Online Courses", "Marketing Communities"]
-    },
-    {
-      "heading": "Conclusion: Marketing and Branding for Long-Term Success",
-      "description": "Marketing attracts customers, and branding keeps them. Both are essential for long-term business success.",
-      "bulletPoints": [
-        "✓ Builds trust",
-        "✓ Drives growth",
-        "✓ Creates loyal customers",
-        "✓ Strengthens business value"
-      ],
-      "tips": [
-        "Invest in branding early.",
-        "Stay consistent and patient."
-      ],
-      "tools": ["Brand Strategy", "Marketing Plans"]
-    }
-  ],
-  "author": "Shivam",
-  "authorSlug": "shivam-vishwakarma"
-},
-{
-  "id": 13,
-  "title": "Project Management Explained: Planning, Executing, and Delivering Success",
-  "slug": "project-management-explained",
-  "category": "Management",
-  "image": "/images/M12.png",
-  "date": "2025-02-22",
-  "readTime": "8 min read",
-  "shortDesc": "Project management is the process of planning, organizing, and completing work efficiently. Learn project management in simple terms.",
-  "content": [
-    {
-      "heading": "What is Project Management?",
-      "description": "Project management is the practice of planning and controlling tasks to achieve a specific goal within time and budget.",
-      "bulletPoints": [
-        "✓ Manages tasks and timelines",
-        "✓ Uses resources effectively",
-        "✓ Helps teams work together",
-        "✓ Reduces project risks"
-      ],
-      "tips": [
-        "Define clear project goals.",
-        "Plan before starting work."
-      ],
-      "tools": ["Project Management Software", "Task Trackers"]
-    },
-    {
-      "heading": "Why Project Management is Important",
-      "description": "Good project management ensures projects are completed on time, within budget, and with quality results.",
-      "bulletPoints": [
-        "✓ Clear direction",
-        "✓ Better time management",
-        "✓ Cost control",
-        "✓ Improved teamwork"
-      ],
-      "tips": [
-        "Regular communication is important.",
-        "Track progress often."
-      ],
-      "tools": ["Collaboration Tools", "Reporting Dashboards"]
-    },
-    {
-      "heading": "Project Management Life Cycle",
-      "description": "Projects follow a structured life cycle to ensure smooth execution.",
-      "bulletPoints": [
-        "✓ Initiation",
-        "✓ Planning",
-        "✓ Execution",
-        "✓ Monitoring and Control",
-        "✓ Closure"
-      ],
-      "tips": [
-        "Do not skip planning.",
-        "Review each phase carefully."
-      ],
-      "tools": ["Planning Templates", "Status Trackers"]
-    },
-    {
-      "heading": "Project Planning",
-      "description": "Project planning defines how the work will be done and completed.",
-      "bulletPoints": [
-        "✓ Define project scope",
-        "✓ Set timelines",
-        "✓ Assign tasks",
-        "✓ Estimate budget"
-      ],
-      "tips": [
-        "Break work into small tasks.",
-        "Set realistic deadlines."
-      ],
-      "tools": ["Gantt Charts", "Work Breakdown Structure"]
-    },
-    {
-      "heading": "Role of a Project Manager",
-      "description": "A project manager leads the team and ensures project success.",
-      "bulletPoints": [
-        "✓ Task planning",
-        "✓ Team coordination",
-        "✓ Risk management",
-        "✓ Stakeholder communication"
-      ],
-      "tips": [
-        "Be a good communicator.",
-        "Solve problems quickly."
-      ],
-      "tools": ["Communication Platforms", "Risk Logs"]
-    },
-    {
-      "heading": "Project Management Methodologies",
-      "description": "Different methodologies are used based on project needs.",
-      "bulletPoints": [
-        "✓ Waterfall",
-        "✓ Agile",
-        "✓ Scrum",
-        "✓ Kanban"
-      ],
-      "tips": [
-        "Choose the right method.",
-        "Be flexible when needed."
-      ],
-      "tools": ["Agile Boards", "Sprint Tools"]
-    },
-    {
-      "heading": "Common Project Management Challenges",
-      "description": "Every project faces challenges that must be managed properly.",
-      "bulletPoints": [
-        "✓ Scope creep",
-        "✓ Poor communication",
-        "✓ Missed deadlines",
-        "✓ Limited resources"
-      ],
-      "tips": [
-        "Set clear expectations.",
-        "Monitor risks early."
-      ],
-      "tools": ["Issue Trackers", "Feedback Tools"]
-    },
-    {
-      "heading": "Skills Needed for Project Management",
-      "description": "Project managers need technical and soft skills to succeed.",
-      "bulletPoints": [
-        "✓ Leadership",
-        "✓ Time management",
-        "✓ Communication",
-        "✓ Problem-solving"
-      ],
-      "tips": [
-        "Practice with real projects.",
-        "Improve people skills."
-      ],
-      "tools": ["Online Courses", "Certifications"]
-    },
-    {
-      "heading": "Conclusion: Is Project Management a Good Career?",
-      "description": "Project management is a high-demand career across many industries.",
-      "bulletPoints": [
-        "✓ High demand role",
-        "✓ Leadership opportunities",
-        "✓ Works in all industries",
-        "✓ Long-term career growth"
-      ],
-      "tips": [
-        "Start with small projects.",
-        "Keep learning new methods."
-      ],
-      "tools": ["Professional Communities", "PM Certifications"]
-    }
-  ],
-  "author": "Shivam",
-  "authorSlug": "shivam-vishwakarma"
-},
-{
-  "id": 14,
-  "title": "Top AI Skills You Should Learn to Succeed in the Future",
-  "slug": "top-ai-skills-you-should-learn",
-  "category": "Artificial Intelligence",
-  "image": "/images/M15.png",
-  "date": "2025-02-22",
-  "readTime": "7 min read",
-  "shortDesc": "Artificial Intelligence skills are in high demand across industries. Learn the top AI skills you should learn to grow your career.",
-  "content": [
-    {
-      "heading": "Why Learning AI Skills is Important",
-      "description": "AI is changing how businesses work. Learning AI skills helps you stay relevant and competitive in the job market.",
-      "bulletPoints": [
-        "✓ High demand across industries",
-        "✓ Better career opportunities",
-        "✓ Future-proof skills",
-        "✓ Works with many job roles"
-      ],
-      "tips": [
-        "Start learning AI basics early.",
-        "Focus on practical skills."
-      ],
-      "tools": ["Online Learning Platforms", "AI Communities"]
-    },
-    {
-      "heading": "Understanding Artificial Intelligence Basics",
-      "description": "Before learning advanced AI, it is important to understand the basics of how AI works.",
-      "bulletPoints": [
-        "✓ What is AI",
-        "✓ Types of AI",
-        "✓ Real-world AI examples",
-        "✓ How AI makes decisions"
-      ],
-      "tips": [
-        "Do not rush advanced topics.",
-        "Build strong fundamentals."
-      ],
-      "tools": ["AI Courses", "Beginner Tutorials"]
-    },
-    {
-      "heading": "Machine Learning Skills",
-      "description": "Machine learning is a core AI skill where systems learn from data and improve over time.",
-      "bulletPoints": [
-        "✓ Supervised learning",
-        "✓ Unsupervised learning",
-        "✓ Model training",
-        "✓ Data-based predictions"
-      ],
-      "tips": [
-        "Practice with real datasets.",
-        "Understand concepts before tools."
-      ],
-      "tools": ["Python", "Machine Learning Libraries"]
-    },
-    {
-      "heading": "Data Analysis and Data Handling",
-      "description": "AI works on data. Knowing how to collect, clean, and analyze data is a key skill.",
-      "bulletPoints": [
-        "✓ Data collection",
-        "✓ Data cleaning",
-        "✓ Data visualization",
-        "✓ Finding patterns"
-      ],
-      "tips": [
-        "Learn data basics first.",
-        "Use simple datasets to practice."
-      ],
-      "tools": ["Excel", "Python", "Data Visualization Tools"]
-    },
-    {
-      "heading": "Programming Skills for AI",
-      "description": "Programming helps you build and control AI models effectively.",
-      "bulletPoints": [
-        "✓ Python programming",
-        "✓ Basic coding logic",
-        "✓ Working with libraries",
-        "✓ Writing clean code"
-      ],
-      "tips": [
-        "Python is beginner-friendly.",
-        "Practice coding daily."
-      ],
-      "tools": ["Python", "Jupyter Notebook"]
-    },
-    {
-      "heading": "Deep Learning Basics",
-      "description": "Deep learning is an advanced AI skill used in image recognition, speech, and automation.",
-      "bulletPoints": [
-        "✓ Neural networks",
-        "✓ Image recognition",
-        "✓ Speech processing",
-        "✓ Large data handling"
-      ],
-      "tips": [
-        "Learn machine learning first.",
-        "Understand concepts clearly."
-      ],
-      "tools": ["Deep Learning Frameworks", "AI Libraries"]
-    },
-    {
-      "heading": "AI Tools and Platforms",
-      "description": "Using AI tools helps you work faster and more efficiently.",
-      "bulletPoints": [
-        "✓ AI writing tools",
-        "✓ Image generation tools",
-        "✓ Automation tools",
-        "✓ Data analysis platforms"
-      ],
-      "tips": [
-        "Learn tools based on your career goal.",
-        "Do not depend only on tools."
-      ],
-      "tools": ["AI Platforms", "Automation Software"]
-    },
-    {
-      "heading": "Problem-Solving and Critical Thinking",
-      "description": "AI professionals must know how to solve problems and make logical decisions.",
-      "bulletPoints": [
-        "✓ Analytical thinking",
-        "✓ Problem identification",
-        "✓ Solution planning",
-        "✓ Decision making"
-      ],
-      "tips": [
-        "Practice real-world problems.",
-        "Think before building models."
-      ],
-      "tools": ["Case Studies", "Practice Projects"]
-    },
-    {
-      "heading": "Ethics and Responsible AI",
-      "description": "Understanding AI ethics is important to build fair and responsible systems.",
-      "bulletPoints": [
-        "✓ Data privacy",
-        "✓ Bias in AI",
-        "✓ Ethical decision making",
-        "✓ Responsible AI usage"
-      ],
-      "tips": [
-        "Respect user privacy.",
-        "Build transparent systems."
-      ],
-      "tools": ["AI Ethics Guidelines", "Policy Resources"]
-    },
-    {
-      "heading": "Conclusion: Start Learning AI Skills Today",
-      "description": "AI skills are valuable for students, professionals, and businesses. Start small, practice regularly, and grow step by step.",
-      "bulletPoints": [
-        "✓ High career growth",
-        "✓ Useful in many fields",
-        "✓ Continuous learning required",
-        "✓ Long-term opportunities"
-      ],
-      "tips": [
-        "Be consistent.",
-        "Keep learning and improving."
-      ],
-      "tools": ["Learning Roadmaps", "AI Communities"]
-    }
-  ],
-  "author": "Shivam",
-  "authorSlug": "shivam-vishwakarma"
-},
-{
-  "id": 15,
-  "title": "AI vs Human Decision Making in Business: Which is Better?",
-  "slug": "ai-vs-human-decision-making-in-business",
-  "category": "Business & AI",
-  "image": "/images/M16.png",
-  "date": "2025-02-22",
-  "readTime": "7 min read",
-  "shortDesc": "AI and humans both play important roles in business decision making. Learn the differences, strengths, and best use cases of AI vs human decisions in business.",
-  "content": [
-    {
-      "heading": "Introduction to Decision Making in Business",
-      "description": "Decision making is a core part of every business. Companies decide what to sell, how to market, and where to invest. Today, both AI and humans help make these decisions.",
-      "bulletPoints": [
-        "✓ Decisions affect business growth",
-        "✓ Poor decisions can cause losses",
-        "✓ Technology now supports decision making",
-        "✓ AI is becoming more common in businesses"
-      ],
-      "tips": [
-        "Good decisions need the right information.",
-        "Use tools to reduce guesswork."
-      ],
-      "tools": ["Business Analytics Tools", "Reporting Software"]
-    },
-    {
-      "heading": "How AI Makes Decisions",
-      "description": "AI makes decisions by analyzing large amounts of data and finding patterns. It uses algorithms and models to predict outcomes.",
-      "bulletPoints": [
-        "✓ Works with large datasets",
-        "✓ Finds hidden patterns",
-        "✓ Makes fast predictions",
-        "✓ Reduces human bias"
-      ],
-      "tips": [
-        "AI decisions depend on data quality.",
-        "AI works best with clear rules."
-      ],
-      "tools": ["Machine Learning Models", "Data Analytics Platforms"]
-    },
-    {
-      "heading": "How Humans Make Decisions",
-      "description": "Humans use experience, emotions, intuition, and logic to make decisions. Human decision making is flexible and creative.",
-      "bulletPoints": [
-        "✓ Uses experience and judgment",
-        "✓ Understands emotions and context",
-        "✓ Can think creatively",
-        "✓ Adapts to unexpected situations"
-      ],
-      "tips": [
-        "Experience improves decision quality.",
-        "Avoid emotional bias when possible."
-      ],
-      "tools": ["Brainstorming Techniques", "Business Experience"]
-    },
-    {
-      "heading": "Advantages of AI Decision Making",
-      "description": "AI helps businesses make faster and more accurate decisions, especially when data is large and complex.",
-      "bulletPoints": [
-        "✓ Faster decision making",
-        "✓ Data-driven results",
-        "✓ Consistent performance",
-        "✓ Works 24/7"
-      ],
-      "tips": [
-        "Use AI for repetitive decisions.",
-        "Combine AI with human review."
-      ],
-      "tools": ["AI Dashboards", "Automation Tools"]
-    },
-    {
-      "heading": "Advantages of Human Decision Making",
-      "description": "Humans are better at strategic, ethical, and emotional decisions where context matters.",
-      "bulletPoints": [
-        "✓ Ethical judgment",
-        "✓ Emotional intelligence",
-        "✓ Strategic thinking",
-        "✓ Leadership decisions"
-      ],
-      "tips": [
-        "Humans should guide final decisions.",
-        "Use empathy in people-related choices."
-      ],
-      "tools": ["Leadership Skills", "Critical Thinking Frameworks"]
-    },
-    {
-      "heading": "Limitations of AI in Business Decisions",
-      "description": "AI has limitations and cannot fully replace human thinking.",
-      "bulletPoints": [
-        "✓ Depends on data quality",
-        "✓ Lacks emotional understanding",
-        "✓ Cannot handle moral decisions",
-        "✓ May produce biased results"
-      ],
-      "tips": [
-        "Always monitor AI outputs.",
-        "Do not blindly trust AI."
-      ],
-      "tools": ["AI Monitoring Tools", "Bias Detection Systems"]
-    },
-    {
-      "heading": "Limitations of Human Decision Making",
-      "description": "Human decisions can be slow and influenced by emotions or bias.",
-      "bulletPoints": [
-        "✓ Slower decision process",
-        "✓ Emotional bias",
-        "✓ Limited data handling",
-        "✓ Inconsistent outcomes"
-      ],
-      "tips": [
-        "Use data to support decisions.",
-        "Avoid making decisions under pressure."
-      ],
-      "tools": ["Decision Frameworks", "Data Reports"]
-    },
-    {
-      "heading": "Best Approach: AI and Humans Working Together",
-      "description": "The best business decisions come from combining AI insights with human judgment.",
-      "bulletPoints": [
-        "✓ AI provides data insights",
-        "✓ Humans provide context and ethics",
-        "✓ Better accuracy and trust",
-        "✓ Balanced decision making"
-      ],
-      "tips": [
-        "Use AI as a support tool.",
-        "Keep humans in control."
-      ],
-      "tools": ["Decision Support Systems", "AI Analytics Tools"]
-    },
-    {
-      "heading": "Conclusion: AI vs Human Decision Making in Business",
-      "description": "AI is powerful, but humans are essential. Businesses succeed when they use AI for analysis and humans for final decisions.",
-      "bulletPoints": [
-        "✓ AI improves speed and accuracy",
-        "✓ Humans add judgment and ethics",
-        "✓ Together they create better results",
-        "✓ Future businesses will use both"
-      ],
-      "tips": [
-        "Balance technology and human thinking.",
-        "Adopt AI responsibly."
-      ],
-      "tools": ["Business Strategy Tools", "AI Governance Frameworks"]
-    }
-  ],
-  "author": "Shivam",
-  "authorSlug": "shivam-vishwakarma"
-},
-{
-  "id": 16,
-  "title": "Product Marketing Without Investment: ₹0 Platforms for Beginners",
-  "slug": "product-marketing-without-investment-for-beginners",
-  "category": "Marketing",
-  "image": "/images/M19.png",
-  "date": "2025-02-22",
-  "readTime": "6 min read",
-  "shortDesc": "Learn how beginners can do product marketing without spending money. Discover ₹0 platforms and free strategies to promote products effectively.",
-  "content": [
-    {
-      "heading": "What is Product Marketing Without Investment?",
-      "description": "Product marketing without investment means promoting a product using free platforms and organic strategies instead of paid ads.",
-      "bulletPoints": [
-        "✓ No money required",
-        "✓ Uses free online platforms",
-        "✓ Best for beginners and startups",
-        "✓ Focuses on organic growth"
-      ],
-      "tips": [
-        "Be patient with results.",
-        "Consistency matters more than money."
-      ],
-      "tools": ["Social Media", "Free Online Platforms"]
-    },
-    {
-      "heading": "Why Zero-Investment Marketing Works",
-      "description": "People trust real content more than ads. Free marketing focuses on value, which builds long-term trust.",
-      "bulletPoints": [
-        "✓ Builds audience trust",
-        "✓ No financial risk",
-        "✓ Long-term benefits",
-        "✓ Ideal for learning marketing"
-      ],
-      "tips": [
-        "Focus on helping users.",
-        "Solve real problems."
-      ],
-      "tools": ["Content Creation", "Community Engagement"]
-    },
-    {
-      "heading": "Social Media Platforms for Free Marketing",
-      "description": "Social media platforms allow beginners to promote products without spending money.",
-      "bulletPoints": [
-        "✓ Instagram posts and reels",
-        "✓ LinkedIn professional posts",
-        "✓ Twitter (X) discussions",
-        "✓ Facebook groups"
-      ],
-      "tips": [
-        "Post valuable content regularly.",
-        "Avoid direct selling."
-      ],
-      "tools": ["Instagram", "LinkedIn", "Twitter", "Facebook"]
-    },
-    {
-      "heading": "Using WhatsApp and Telegram",
-      "description": "Messaging apps are useful for direct communication and building trust.",
-      "bulletPoints": [
-        "✓ Share product updates",
-        "✓ Create value-based groups",
-        "✓ Get direct feedback",
-        "✓ Easy communication"
-      ],
-      "tips": [
-        "Do not spam messages.",
-        "Focus on relationships."
-      ],
-      "tools": ["WhatsApp", "Telegram"]
-    },
-    {
-      "heading": "Blogging on Free Platforms",
-      "description": "Blogging helps explain your product and attract organic traffic without cost.",
-      "bulletPoints": [
-        "✓ Long-term traffic",
-        "✓ Improves product understanding",
-        "✓ Builds authority",
-        "✓ Free publishing platforms"
-      ],
-      "tips": [
-        "Write helpful content.",
-        "Keep language simple."
-      ],
-      "tools": ["Medium", "Blogger", "Dev.to"]
-    },
-    {
-      "heading": "Community-Based Marketing",
-      "description": "Online communities help beginners reach the right audience naturally.",
-      "bulletPoints": [
-        "✓ Engage with niche users",
-        "✓ Build credibility",
-        "✓ Get honest feedback",
-        "✓ Grow organically"
-      ],
-      "tips": [
-        "Follow community rules.",
-        "Help before promoting."
-      ],
-      "tools": ["Reddit", "Discord", "Facebook Groups"]
-    },
-    {
-      "heading": "Personal Branding as a Free Strategy",
-      "description": "Personal branding helps people trust you and your product.",
-      "bulletPoints": [
-        "✓ Builds trust",
-        "✓ No cost involved",
-        "✓ Long-term growth",
-        "✓ Strong audience connection"
-      ],
-      "tips": [
-        "Share your journey honestly.",
-        "Be consistent."
-      ],
-      "tools": ["Content Writing", "Social Media Profiles"]
-    },
-    {
-      "heading": "Common Mistakes Beginners Should Avoid",
-      "description": "Avoiding basic mistakes helps beginners grow faster with zero investment.",
-      "bulletPoints": [
-        "✓ Spamming links",
-        "✓ Selling without value",
-        "✓ Inconsistent posting",
-        "✓ Copying others blindly"
-      ],
-      "tips": [
-        "Focus on learning.",
-        "Improve step by step."
-      ],
-      "tools": ["Content Planning", "Analytics"]
-    },
-    {
-      "heading": "Conclusion: Can You Market a Product With ₹0?",
-      "description": "Yes, product marketing without investment is possible. It requires time, effort, and consistency instead of money.",
-      "bulletPoints": [
-        "✓ Free platforms are powerful",
-        "✓ Content builds trust",
-        "✓ Beginners can grow without ads",
-        "✓ Patience brings results"
-      ],
-      "tips": [
-        "Start with one platform.",
-        "Focus on one problem and one product."
-      ],
-      "tools": ["Content Strategy", "Free Learning Resources"]
-    }
-  ],
-  "author": "Shivam",
-  "authorSlug": "shivam-vishwakarma"
-},
-{
-  "id": 17,
-  "title": "Website Ranking on Google Using Free Platforms: A Beginner’s Guide",
-  "slug": "website-ranking-on-google-free-platforms",
-  "category": "SEO",
-  "image": "/images/M22.png",
-  "date": "2025-02-22",
-  "readTime": "7 min read",
-  "shortDesc": "Learn how to rank your website on Google using free platforms and tools. A simple, beginner-friendly SEO guide with zero investment.",
-  "content": [
-    {
-      "heading": "What Does Website Ranking on Google Mean?",
-      "description": "Website ranking means how high your website appears in Google search results. Higher ranking brings more visitors without paying for ads.",
-      "bulletPoints": [
-        "✓ Higher ranking means more traffic",
-        "✓ Organic traffic is free",
-        "✓ Builds trust with users",
-        "✓ Long-term benefits"
-      ],
-      "tips": [
-        "Focus on organic growth.",
-        "Ranking takes time and patience."
-      ],
-      "tools": ["Google Search"]
-    },
-    {
-      "heading": "Why Use Free Platforms for Google Ranking?",
-      "description": "Free platforms help beginners rank websites without spending money on tools or ads.",
-      "bulletPoints": [
-        "✓ No investment needed",
-        "✓ Beginner-friendly",
-        "✓ Easy to use",
-        "✓ Supports long-term SEO"
-      ],
-      "tips": [
-        "Start with basic SEO.",
-        "Use free tools smartly."
-      ],
-      "tools": ["Free SEO Tools"]
-    },
-    {
-      "heading": "Keyword Research Using Free Tools",
-      "description": "Keywords help Google understand what your page is about. Free tools can help you find the right keywords.",
-      "bulletPoints": [
-        "✓ Find what users search for",
-        "✓ Choose low-competition keywords",
-        "✓ Focus on long-tail keywords",
-        "✓ Improve content relevance"
-      ],
-      "tips": [
-        "Use simple and clear keywords.",
-        "Target one main keyword per page."
-      ],
-      "tools": ["Google Keyword Planner", "Google Search Suggestions"]
-    },
-    {
-      "heading": "Content Creation for Free Google Ranking",
-      "description": "High-quality content helps your website rank higher on Google.",
-      "bulletPoints": [
-        "✓ Write helpful content",
-        "✓ Use clear headings",
-        "✓ Answer user questions",
-        "✓ Keep content simple"
-      ],
-      "tips": [
-        "Write for humans first.",
-        "Update content regularly."
-      ],
-      "tools": ["Google Docs", "Free Writing Tools"]
-    },
-    {
-      "heading": "On-Page SEO Using Free Methods",
-      "description": "On-page SEO improves individual pages to rank better on Google.",
-      "bulletPoints": [
-        "✓ Use keywords in title",
-        "✓ Optimize meta description",
-        "✓ Add internal links",
-        "✓ Use image alt text"
-      ],
-      "tips": [
-        "Do not stuff keywords.",
-        "Keep titles natural."
-      ],
-      "tools": ["SEO Plugins (Free Version)"]
-    },
-    {
-      "heading": "Using Google Search Console",
-      "description": "Google Search Console is a free tool to monitor and improve website performance on Google.",
-      "bulletPoints": [
-        "✓ Submit sitemap",
-        "✓ Fix indexing issues",
-        "✓ Track keyword performance",
-        "✓ Monitor website health"
-      ],
-      "tips": [
-        "Check Search Console weekly.",
-        "Fix errors quickly."
-      ],
-      "tools": ["Google Search Console"]
-    },
-    {
-      "heading": "Free Backlink Building Strategies",
-      "description": "Backlinks help improve website authority and ranking.",
-      "bulletPoints": [
-        "✓ Guest blogging",
-        "✓ Community participation",
-        "✓ Social media sharing",
-        "✓ Business directories"
-      ],
-      "tips": [
-        "Focus on quality links.",
-        "Avoid spammy websites."
-      ],
-      "tools": ["Social Media", "Free Directories"]
-    },
-    {
-      "heading": "Website Speed and Mobile Optimization",
-      "description": "Google prefers fast and mobile-friendly websites.",
-      "bulletPoints": [
-        "✓ Improve page loading speed",
-        "✓ Mobile-friendly design",
-        "✓ Better user experience",
-        "✓ Lower bounce rate"
-      ],
-      "tips": [
-        "Compress images.",
-        "Use simple design."
-      ],
-      "tools": ["Google PageSpeed Insights"]
-    },
-    {
-      "heading": "Common SEO Mistakes Beginners Should Avoid",
-      "description": "Avoiding basic mistakes helps your website rank faster.",
-      "bulletPoints": [
-        "✓ Duplicate content",
-        "✓ Keyword stuffing",
-        "✓ Ignoring mobile users",
-        "✓ Not updating content"
-      ],
-      "tips": [
-        "Follow Google guidelines.",
-        "Focus on user experience."
-      ],
-      "tools": ["SEO Checklists"]
-    },
-    {
-      "heading": "Conclusion: Rank Your Website on Google for Free",
-      "description": "Ranking on Google without investment is possible with the right strategy, patience, and consistency.",
-      "bulletPoints": [
-        "✓ Free tools are powerful",
-        "✓ Content is the key",
-        "✓ SEO takes time",
-        "✓ Consistency brings results"
-      ],
-      "tips": [
-        "Start small and stay consistent.",
-        "Keep learning SEO basics."
-      ],
-      "tools": ["Free SEO Resources", "Learning Communities"]
-    }
-  ],
-  "author": "Shivam",
-  "authorSlug": "shivam-vishwakarma"
-},
-{
-  "id": 18,
-  "title": "How Mobile Apps Are Developed: Step-by-Step Process",
-  "slug": "how-mobile-apps-are-developed-step-by-step",
-  "category": "App Development",
-  "image": "/images/M30.png",
-  "date": "2025-02-22",
-  "readTime": "8 min read",
-  "shortDesc": "Learn how mobile apps are developed step by step, from idea to design, coding, testing, and final launch. A simple beginner-friendly guide.",
-  "content": [
-    {
-      "heading": "Introduction to Mobile App Development",
-      "description": "Mobile app development is the process of creating applications for smartphones and tablets. Every app follows a clear step-by-step process to ensure quality and success.",
-      "bulletPoints": [
-        "✓ Used for Android and iOS apps",
-        "✓ Follows a structured process",
-        "✓ Requires planning and teamwork",
-        "✓ Focuses on user needs"
-      ],
-      "tips": [
-        "Do not rush the process.",
-        "Each step is important."
-      ],
-      "tools": ["Planning Tools", "App Development Platforms"]
-    },
-    {
-      "heading": "Step 1: App Idea and Research",
-      "description": "The first step is having a clear app idea. Research helps understand the problem, users, and competitors.",
-      "bulletPoints": [
-        "✓ Identify a real problem",
-        "✓ Define app purpose",
-        "✓ Research target users",
-        "✓ Analyze competitors"
-      ],
-      "tips": [
-        "Solve one problem clearly.",
-        "Validate the idea early."
-      ],
-      "tools": ["Market Research", "User Surveys"]
-    },
-    {
-      "heading": "Step 2: App Design (UI/UX)",
-      "description": "Design focuses on how the app looks and feels. Good design improves user experience and usability.",
-      "bulletPoints": [
-        "✓ Create wireframes",
-        "✓ Design user flow",
-        "✓ Choose colors and fonts",
-        "✓ Focus on simplicity"
-      ],
-      "tips": [
-        "Design for users, not yourself.",
-        "Keep the interface simple."
-      ],
-      "tools": ["Figma", "Adobe XD"]
-    },
-    {
-      "heading": "Step 3: App Development (Coding)",
-      "description": "This step involves writing code to turn designs into a working app.",
-      "bulletPoints": [
-        "✓ Frontend development",
-        "✓ Backend development",
-        "✓ Database integration",
-        "✓ API integration"
-      ],
-      "tips": [
-        "Write clean code.",
-        "Test features while coding."
-      ],
-      "tools": ["Android Studio", "Xcode", "Programming Languages"]
-    },
-    {
-      "heading": "Step 4: App Testing",
-      "description": "Testing ensures the app works properly and is free from bugs and errors.",
-      "bulletPoints": [
-        "✓ Functional testing",
-        "✓ Performance testing",
-        "✓ Security testing",
-        "✓ User testing"
-      ],
-      "tips": [
-        "Test on real devices.",
-        "Fix bugs before launch."
-      ],
-      "tools": ["Testing Tools", "Beta Testing Platforms"]
-    },
-    {
-      "heading": "Step 5: App Launch",
-      "description": "After testing, the app is published on app stores for users to download.",
-      "bulletPoints": [
-        "✓ Prepare app store listing",
-        "✓ Upload app files",
-        "✓ Follow store guidelines",
-        "✓ Release to users"
-      ],
-      "tips": [
-        "Write clear app descriptions.",
-        "Use good screenshots."
-      ],
-      "tools": ["Google Play Console", "Apple App Store Connect"]
-    },
-    {
-      "heading": "Post-Launch Maintenance and Updates",
-      "description": "App development does not end after launch. Regular updates improve performance and user satisfaction.",
-      "bulletPoints": [
-        "✓ Fix bugs",
-        "✓ Add new features",
-        "✓ Improve performance",
-        "✓ Collect user feedback"
-      ],
-      "tips": [
-        "Listen to user reviews.",
-        "Update the app regularly."
-      ],
-      "tools": ["Analytics Tools", "User Feedback Platforms"]
-    },
-    {
-      "heading": "Conclusion: Mobile App Development Made Simple",
-      "description": "Mobile app development is a step-by-step journey from idea to launch. Following the right process helps build successful apps.",
-      "bulletPoints": [
-        "✓ Clear planning is essential",
-        "✓ Design improves usability",
-        "✓ Testing ensures quality",
-        "✓ Continuous improvement is key"
-      ],
-      "tips": [
-        "Follow the process step by step.",
-        "Keep learning and improving."
-      ],
-      "tools": ["Learning Resources", "Developer Communities"]
-    }
-  ],
-  "author": "Shivam",
-  "authorSlug": "shivam-vishwakarma"
-}
-
+    ]
+  },
+  {
+    "title": "MERN or MEAN? Compare the same screen in both",
+    "slug": "mern-stack-vs-mean-stack-which-one-is-better",
+    "category": "Development",
+    "image": "/images/journal/mern-stack-vs-mean-stack-which-one-is-better.png",
+    "date": "2025-02-18",
+    "readTime": "1 min read",
+    "shortDesc": "Compare React and Angular using one invoice screen, then decide which stack fits your experience, team and learning goals.",
+    "content": [
+      {
+        "text": "MERN and MEAN both use MongoDB, Express and Node.js. MERN uses React for the frontend. MEAN uses Angular. You can compare that difference without changing the database or inventing two different products."
+      },
+      {
+        "heading": "Use the same task",
+        "text": "Take an invoice register. It needs a list, a status filter, an empty state and a detail view. Use the same example records for both versions."
+      },
+      {
+        "heading": "Compare the work",
+        "text": "Sketch how a filter change updates the list and how the selected invoice opens. Look at how each approach handles forms, routing and reusable interface pieces. Which decisions are already familiar to your team? Which would need a new convention?"
+      },
+      {
+        "heading": "Choose a learning path",
+        "text": "If you want to join a specific team, look at the tools that team actually uses. If you are practising alone, choose the approach you can explain and maintain. Finish a small working screen and ask another developer to follow the data from the page to the server."
+      },
+      {
+        "heading": "Further reading",
+        "text": "- [MongoDB · MERN](https://www.mongodb.com/resources/languages/mern-stack)\n- [MongoDB · MEAN](https://www.mongodb.com/resources/languages/mean-stack)"
+      }
+    ],
+    "author": "Shivam",
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "MERN vs MEAN for a first full-stack project | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "Plan a first MERN project",
+        "href": "/blog/building-your-first-mern-stack-project-step-by-step"
+      },
+      {
+        "label": "When does a React project need Next.js?",
+        "href": "/blog/why-developers-are-moving-from-react-to-next-js"
+      }
+    ]
+  },
+  {
+    "title": "When does a React project need Next.js?",
+    "slug": "why-developers-are-moving-from-react-to-next-js",
+    "category": "Development",
+    "image": "/images/journal/why-developers-are-moving-from-react-to-next-js.png",
+    "date": "2025-02-20",
+    "readTime": "1 min read",
+    "shortDesc": "Compare routing, page rendering and hosting needs for a public website and a private dashboard before choosing a React setup.",
+    "content": [
+      {
+        "text": "If you choose Next.js, you still write React components. The question is how much of the surrounding application structure you want a framework to provide."
+      },
+      {
+        "heading": "Start with the public pages",
+        "text": "A public catalogue needs stable links, readable product information and page-specific titles. Next.js provides routing and rendering conventions that can help a team organise these pages. Search visibility still depends on what the site publishes and how people and crawlers reach it."
+      },
+      {
+        "heading": "Look at the private screens",
+        "text": "A dashboard may already use a separate API and a working client-side routing setup. Write down the problem a change would solve. If the main complaint is a slow report, inspect how that report loads before deciding to move the whole application."
+      },
+      {
+        "heading": "Test the decision",
+        "text": "Build one representative route. Check the first response, the loading and error states, the JavaScript sent to the browser and the deployment process. Compare the work required with what your current setup already handles.\n\nUse the React documentation to check the available frameworks before setting up a new project."
+      },
+      {
+        "heading": "Further reading",
+        "text": "- [React · creating a React app](https://react.dev/learn/creating-a-react-app)"
+      }
+    ],
+    "author": "Shivam",
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "React and Next.js for a new web project | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "Explore full-stack development",
+        "href": "/services/full-stack-development"
+      },
+      {
+        "label": "MERN or MEAN? Compare the same screen in both",
+        "href": "/blog/mern-stack-vs-mean-stack-which-one-is-better"
+      }
+    ]
+  },
+  {
+    "title": "Your first MERN project, from task list to database",
+    "slug": "building-your-first-mern-stack-project-step-by-step",
+    "category": "Development",
+    "image": "/images/journal/building-your-first-mern-stack-project-step-by-step.png",
+    "date": "2025-02-15",
+    "readTime": "2 min read",
+    "shortDesc": "Map a task tracker across React, Express, Node.js and MongoDB. Follow one save, plan the other actions and test what happens when a request fails.",
+    "content": [
+      {
+        "text": "Build the smallest task tracker you can describe. Someone should be able to add a task, see it after a refresh, mark it complete and delete it. Start with one action and trace it through all four parts of the stack."
+      },
+      {
+        "heading": "Decide what a task contains",
+        "text": "Give each task an identifier, a title and a completion state. Draft three examples, including a long title and a completed item. Decide what the interface should show before there are any tasks."
+      },
+      {
+        "heading": "Follow one save",
+        "text": "1. The React form collects a title and shows that a save is in progress.\n2. An Express route running on Node.js checks the request and rejects an empty title.\n3. The server writes the task to MongoDB and returns the saved record.\n4. The interface shows that record. If the request fails, keep the title available for another attempt."
+      },
+      {
+        "heading": "Complete the loop",
+        "text": "Load saved tasks when the page opens. Add a way to change the completion state and remove one item. Test each change by refreshing the page."
+      },
+      {
+        "heading": "Check the failure cases",
+        "text": "Try a blank title, a repeated click and a failed request. Confirm that the screen matches what was saved. For a current React setup, start with the project options in the React documentation."
+      },
+      {
+        "heading": "Further reading",
+        "text": "- [React · Create React App deprecation](https://react.dev/blog/2025/02/14/sunsetting-create-react-app)\n- [React · creating a React app](https://react.dev/learn/creating-a-react-app)\n- [MongoDB · MERN](https://www.mongodb.com/resources/languages/mern-stack)"
+      }
+    ],
+    "author": "Shivam",
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "Plan a first MERN project with a task tracker | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "Compare MERN and MEAN",
+        "href": "/blog/mern-stack-vs-mean-stack-which-one-is-better"
+      },
+      {
+        "label": "Build the interface and the logic behind it",
+        "href": "/services/full-stack-development"
+      }
+    ]
+  },
+  {
+    "title": "How to design a product around a user decision",
+    "slug": "product-designing-from-idea-to-user-experience",
+    "category": "Design & accessibility",
+    "image": "/images/journal/product-designing-from-idea-to-user-experience.png",
+    "date": "2025-02-22",
+    "readTime": "1 min read",
+    "shortDesc": "Follow a plant shopping example from an initial question through research, wireframes, prototype testing and a proposed revision.",
+    "content": [
+      {
+        "text": "A plant catalogue can be beautiful and still leave someone wondering what will grow in their home. Start with a question a design could help answer."
+      },
+      {
+        "heading": "Identify the uncertainty",
+        "text": "Ask people how they chose their last plant. Did they start with a name, a photograph or the conditions in a room? Treat “people want to filter by light” as a hypothesis until you have evidence."
+      },
+      {
+        "heading": "Sketch two paths",
+        "text": "Try a catalogue organised by plant type and another that starts with light and care needs. Keep the product information the same so the difference is easier to assess."
+      },
+      {
+        "heading": "Prototype the choice",
+        "text": "Let someone pick a plant for a particular room. Observe which labels they use, when they go back and what information they still need on the detail page."
+      },
+      {
+        "heading": "Decide what to revise",
+        "text": "If someone uses the filter but checks several pages to understand its meaning, try a clearer label or an example beside the control. Test again before claiming the change worked."
+      }
+    ],
+    "author": "Shivam",
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "Product design from a question to a tested flow | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "Explore the Canopy shopping concept",
+        "href": "/works/canopy"
+      },
+      {
+        "label": "Make the next step easier to find",
+        "href": "/services/ui-ux-design"
+      }
+    ]
+  },
+  {
+    "title": "Where branding and marketing meet on a website",
+    "slug": "marketing-and-branding-explained",
+    "category": "Marketing & search",
+    "image": "/images/journal/marketing-and-branding-explained.png",
+    "date": "2025-02-22",
+    "readTime": "1 min read",
+    "shortDesc": "Compare a brand promise, a campaign and a landing page using one restaurant example. Check whether all three lead to the same next step.",
+    "content": [
+      {
+        "text": "A neighbourhood restaurant wants people to know that its menu changes with the season. How should that idea travel from a social post to a reservation request?"
+      },
+      {
+        "heading": "Branding sets the expectation",
+        "text": "The restaurant describes itself through the dishes it serves, its photographs and the language it uses. The website should help someone understand what kind of meal to expect before they choose a date."
+      },
+      {
+        "heading": "Marketing gives people a reason to visit",
+        "text": "A post about the new menu can invite someone to browse this week’s dishes. The link should take them to that menu while it is available."
+      },
+      {
+        "heading": "The page carries the promise",
+        "text": "Show the current dishes, ingredients and opening times. Make the route to requesting a table easy to find. If a menu is seasonal, give someone responsibility for updating it.\n\nRead the post, the page heading and the button together. If the post promises a menu and the page starts with a newsletter signup, the reader has to recover the original purpose of the visit."
+      }
+    ],
+    "author": "Shivam",
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "Branding and marketing on one landing page | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "See the Common Table menu concept",
+        "href": "/works/common-table"
+      },
+      {
+        "label": "A first product marketing test with no ad spend",
+        "href": "/blog/product-marketing-without-investment-for-beginners"
+      }
+    ]
+  },
+  {
+    "title": "How to plan a website project from brief to launch",
+    "slug": "project-management-explained",
+    "category": "Careers & projects",
+    "image": "/images/journal/project-management-explained.png",
+    "date": "2025-02-22",
+    "readTime": "1 min read",
+    "shortDesc": "Use a booking website to define scope, agree on review points, manage changes and decide when the first release is ready.",
+    "content": [
+      {
+        "text": "Imagine a studio that needs a booking enquiry page before its next rehearsal season. Start with an agreement about what a visitor should be able to do."
+      },
+      {
+        "heading": "Define the first release",
+        "text": "Write a short brief. Visitors should compare rooms, pick a preferred time and send a request. The studio will confirm the booking separately. Online payment can be discussed after the first release."
+      },
+      {
+        "heading": "Assign decisions",
+        "text": "The studio checks room facts and supplies photographs. The designer maps the request flow. The developer connects the form. Name one person who can approve the release."
+      },
+      {
+        "heading": "Review the right things",
+        "text": "At the layout review, check whether the visitor understands the difference between a request and a booking. At the build review, send a test request and verify where it arrives."
+      },
+      {
+        "heading": "Handle a change",
+        "text": "If someone asks for deposits, list the additional screens, provider requirements and test cases. Decide together whether that work replaces an existing item or belongs in the next release."
+      }
+    ],
+    "author": "Shivam",
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "Website project management for a first launch | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "Review a booking flow example",
+        "href": "/works/tempo-room"
+      },
+      {
+        "label": "Web design, development and ongoing support",
+        "href": "/services"
+      }
+    ]
+  },
+  {
+    "title": "Four AI skills to practise on one small project",
+    "slug": "top-ai-skills-you-should-learn",
+    "category": "AI at work",
+    "image": "/images/journal/top-ai-skills-you-should-learn.png",
+    "date": "2025-02-22",
+    "readTime": "1 min read",
+    "shortDesc": "Practise defining a task, organising sample data, checking an AI response and deciding whether the output is useful enough to keep.",
+    "content": [
+      {
+        "text": "Use a short set of fictional product reviews. The goal is to identify questions that the product page leaves unanswered."
+      },
+      {
+        "heading": "1. Define the output",
+        "text": "Ask for a list of questions, each paired with the sentence that prompted it. Tell the tool to flag uncertain cases."
+      },
+      {
+        "heading": "2. Prepare the input",
+        "text": "Give each review a number. Include praise, complaints and a review that says nothing about the product. This makes it easier to see when a response invents a pattern."
+      },
+      {
+        "heading": "3. Check the result",
+        "text": "Find the supporting sentence for each question. Mark any missing evidence, duplicated points or guesses. A fluent summary can still include an unsupported conclusion."
+      },
+      {
+        "heading": "4. Turn the result into a decision",
+        "text": "Choose one verified question and draft a clearer answer for the page. Ask another person whether it resolves the original concern.\n\nIf this kind of work interests you, repeat the task with a larger sample and compare your own categories with the suggested ones. That gives you a reason to study data analysis or programming."
+      }
+    ],
+    "author": "Shivam",
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "AI skills for beginners with a practical exercise | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "Try ten everyday practice tasks",
+        "href": "/blog/10-practical-ways-to-use-ai-in-daily-life"
+      },
+      {
+        "label": "How to test an AI workflow on a small budget",
+        "href": "/blog/how-small-businesses-can-integrate-ai-affordably"
+      }
+    ]
+  },
+  {
+    "title": "Which parts of a business decision can AI help with?",
+    "slug": "ai-vs-human-decision-making-in-business",
+    "category": "AI at work",
+    "image": "/images/journal/ai-vs-human-decision-making-in-business.png",
+    "date": "2025-02-22",
+    "readTime": "1 min read",
+    "shortDesc": "Use a support request to separate sorting and drafting from checking the facts, making a decision and explaining it to a customer.",
+    "content": [
+      {
+        "text": "Consider a support team that needs to sort reports about an interrupted service. Timing matters, but so does the difference between a report and a confirmed incident."
+      },
+      {
+        "heading": "Give the tool a narrow task",
+        "text": "Start with fictional examples. Ask the tool to group similar messages and flag details that are missing. A useful output lists the affected feature, reported time and any uncertainty."
+      },
+      {
+        "heading": "Keep a person responsible for the conclusion",
+        "text": "A reviewer checks the original messages, compares them with the service record and decides whether an incident exists. Only someone with the relevant information can approve a public update or promise a resolution."
+      },
+      {
+        "heading": "Decide how to judge the trial",
+        "text": "Compare a sample of suggestions with the reviewer’s decisions. Record missed urgent reports, false alarms and time spent correcting summaries. Define what would make you stop before the trial begins.\n\nWhen mistakes are hard to spot or expensive to reverse, move the decision back to the person who can verify it."
+      }
+    ],
+    "author": "Shivam",
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "AI and human decisions in a business workflow | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "Plan a small AI workflow test",
+        "href": "/blog/how-small-businesses-can-integrate-ai-affordably"
+      },
+      {
+        "label": "Relay — a public service status page",
+        "href": "/works/relay"
+      }
+    ]
+  },
+  {
+    "title": "A first product marketing test with no ad spend",
+    "slug": "product-marketing-without-investment-for-beginners",
+    "category": "Marketing & search",
+    "image": "/images/journal/product-marketing-without-investment-for-beginners.png",
+    "date": "2025-02-22",
+    "readTime": "1 min read",
+    "shortDesc": "Use one product page, one customer question and one relevant community to test your message without buying ads.",
+    "content": [
+      {
+        "text": "Choose one product and one question a buyer asks before ordering it. For a plant shop, the question might be “Will this plant survive in a room with little light?”"
+      },
+      {
+        "heading": "Give the question a home",
+        "text": "Answer it near the product photo. Show what low light means for this plant and which care instructions need checking. Link to a comparison page if there are several suitable options."
+      },
+      {
+        "heading": "Share one useful example",
+        "text": "Write a short post showing how to compare the light in two rooms. Share it in a space where people discuss plant care, subject to that community’s rules. Be clear about your connection to the shop."
+      },
+      {
+        "heading": "Check what happened",
+        "text": "Keep a record of time spent, relevant questions, visits to the product page and enquiries. A popular post that sends readers to the wrong product is a reason to revise the link or the page.\n\nUse the next real question to improve the product description. Repeat only if the response justifies the effort."
+      }
+    ],
+    "author": "Shivam",
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "How to market a product without paid ads | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "Explore the Canopy product page concept",
+        "href": "/works/canopy"
+      },
+      {
+        "label": "Where branding and marketing meet on a website",
+        "href": "/blog/marketing-and-branding-explained"
+      }
+    ]
+  },
+  {
+    "title": "How to improve one page with free SEO tools",
+    "slug": "website-ranking-on-google-free-platforms",
+    "category": "Marketing & search",
+    "image": "/images/journal/website-ranking-on-google-free-platforms.png",
+    "date": "2025-02-22",
+    "readTime": "1 min read",
+    "shortDesc": "Use a service page to practise search intent, descriptive titles, internal links and a first review in Google Search Console.",
+    "content": [
+      {
+        "text": "Start with a service that people can actually request. Suppose a business repairs bicycles. A visitor looking for a repair needs to know what the workshop handles and how to book."
+      },
+      {
+        "heading": "Match the page to a real question",
+        "text": "Ask the owner which questions customers ask before a repair. Choose one, such as “Can you fix a puncture while I wait?” Publish only the answer the workshop can stand behind."
+      },
+      {
+        "heading": "Rewrite the search preview",
+        "text": "A title such as “Bicycle puncture repairs | Workshop name” identifies the service. Use a heading that makes the same promise. Describe the booking process and any confirmed restrictions in the first paragraph."
+      },
+      {
+        "heading": "Connect the page",
+        "text": "Link to the repair page from the service list using “Bicycle puncture repairs”. Add a visible way to request an appointment. Check that both links work on a phone."
+      },
+      {
+        "heading": "Review the change",
+        "text": "If you have access to Google Search Console, inspect the URL and look at search queries, impressions and clicks for that page. Compare similar periods and check actual enquiries separately. A title change alone cannot establish why an enquiry arrived."
+      },
+      {
+        "heading": "Further reading",
+        "text": "- [Google · SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)\n- [Google · snippets](https://developers.google.com/search/docs/appearance/snippet)"
+      }
+    ],
+    "author": "Shivam",
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "Small business SEO with free search tools | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "See an example website design service",
+        "href": "/services/responsive-web-development"
+      },
+      {
+        "label": "Where branding and marketing meet on a website",
+        "href": "/blog/marketing-and-branding-explained"
+      }
+    ]
+  },
+  {
+    "title": "How a mobile app goes from idea to first release",
+    "slug": "how-mobile-apps-are-developed-step-by-step",
+    "category": "Development",
+    "image": "/images/journal/how-mobile-apps-are-developed-step-by-step.png",
+    "date": "2025-02-22",
+    "readTime": "1 min read",
+    "shortDesc": "Plan a first mobile app release around a single task. See what to decide during research, prototyping, development, testing and launch.",
+    "content": [
+      {
+        "text": "A first release needs a task you can test. For a trip planner, try “Save a place and find it again tomorrow.”"
+      },
+      {
+        "heading": "Decide what belongs in the first version",
+        "text": "Ask how people save places today. Where do they lose track of a recommendation? Sketch the fewest screens needed to add a place, choose a day and find it again. Leave group voting and recommendations for a separate decision."
+      },
+      {
+        "heading": "Test a prototype",
+        "text": "Hand someone the prototype with a destination and a date. Watch whether they can find the saved place without a hint. Revise the labels before committing to the build."
+      },
+      {
+        "heading": "Build and check the path",
+        "text": "Decide what belongs on the device and what needs a server. Agree on what will happen with a weak connection, a repeated tap or an interrupted save. Test the same task on representative devices."
+      },
+      {
+        "heading": "Prepare for release",
+        "text": "Check the distribution requirements for the chosen platform, write a short description and agree who will handle feedback. After release, review reports against the original task before adding another feature."
+      }
+    ],
+    "author": "Shivam",
+    "authorSlug": "shivam-vishwakarma",
+    "seoTitle": "Mobile app development from idea to first release | Shivam",
+    "imageAlt": "",
+    "updatedAt": "2026-12-14",
+    "related": [
+      {
+        "label": "Follow the product design walkthrough",
+        "href": "/blog/product-designing-from-idea-to-user-experience"
+      },
+      {
+        "label": "Make the next step easier to find",
+        "href": "/services/ui-ux-design"
+      }
+    ]
+  },
+  {
+    "slug": "booking-recovery",
+    "title": "What happens when a booking falls through?",
+    "seoTitle": "What happens when a booking falls through? | Shivam",
+    "category": "Design & accessibility",
+    "date": "2026-12-14",
+    "shortDesc": "A rehearsal room has just been booked by someone else. Here’s how a booking form could help the next musician choose another time.",
+    "readTime": "1 min read",
+    "author": "Shivam",
+    "authorSlug": "shivam-vishwakarma",
+    "image": "/images/journal/booking-recovery.png",
+    "imageAlt": "",
+    "content": [
+      {
+        "heading": "Keep the useful details",
+        "text": "Imagine you’ve picked a studio, entered the band’s details and chosen Thursday at 6 pm. You press Confirm. Someone else has taken that slot.\n\nSending you back to an empty form would mean typing everything twice. In the Tempo Room concept, I would keep the date, room size, equipment and contact details while checking the remaining options."
+      },
+      {
+        "heading": "Explain what changed",
+        "text": "“Thursday at 6 pm is no longer available. Your booking has not been confirmed. Choose another time or check a different room.”\n\nPut the message beside the time picker. Announce it to assistive technology and make the next available action easy to reach with a keyboard."
+      },
+      {
+        "heading": "Offer two ways forward",
+        "text": "- Keep the room and compare the next available times.\n- Keep the time and compare other rooms that fit the band.\n\nShow any change in price before asking for confirmation. Check the slot again when the musician submits."
+      },
+      {
+        "heading": "Test the recovery",
+        "text": "Ask a musician to complete the booking after their first choice disappears. Can they tell whether they have a reservation and which details they still need to check?"
+      }
+    ],
+    "related": [
+      {
+        "label": "Explore Tempo Room",
+        "href": "/works/tempo-room"
+      },
+      {
+        "label": "See how the booking flow connects to the application",
+        "href": "/services/full-stack-development"
+      }
+    ]
+  },
+  {
+    "slug": "website-project-brief",
+    "title": "What to put in a website project brief",
+    "seoTitle": "What to put in a website project brief | Shivam",
+    "category": "Careers & projects",
+    "date": "2026-12-14",
+    "shortDesc": "A short brief helps a designer understand your visitors, the work you need and what can wait. Use this example to start an enquiry.",
+    "readTime": "1 min read",
+    "author": "Shivam",
+    "authorSlug": "shivam-vishwakarma",
+    "image": "/images/journal/website-project-brief.png",
+    "imageAlt": "",
+    "content": [
+      {
+        "heading": "Begin with one task",
+        "text": "“A visitor should be able to read the menu on a phone, check the opening hours and request a table.” That gives a designer a sequence of decisions to plan for. A request for “a modern website” leaves those decisions open."
+      },
+      {
+        "heading": "List what you already have",
+        "text": "- Pages you need at launch and pages that can wait\n- Copy, photographs, design files and an existing site address\n- Tools that need to connect, such as a reservation system\n- A deadline, the reason for it and who will approve the site"
+      },
+      {
+        "heading": "Write the first message",
+        "text": "“I run a neighbourhood restaurant. Our menu is a PDF that is hard to read on a phone. We need a menu page our staff can update and a link to our current booking system. We have photos and copy. I’d like to discuss costs before setting a launch date.”"
+      },
+      {
+        "heading": "Leave room for questions",
+        "text": "You can leave the budget and timing open. Share public links or a description of the problem. Keep passwords, private customer information and payment details out of your first message."
+      }
+    ],
+    "related": [
+      {
+        "label": "Start your project brief",
+        "href": "/contact"
+      },
+      {
+        "label": "See the Common Table restaurant concept",
+        "href": "/works/common-table"
+      }
+    ]
+  }
 ]

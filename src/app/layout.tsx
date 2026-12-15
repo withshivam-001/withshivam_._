@@ -4,6 +4,9 @@ import "@fontsource-variable/manrope";
 import "@fontsource/barlow-condensed/latin-700.css";
 import "lenis/dist/lenis.css";
 import "./globals.css";
+import "./motion.css";
+import { HomeIntro } from "@/components/motion/home-intro";
+import { RouteMotion } from "@/components/motion/route-motion";
 import { Footer } from "@/components/site/footer";
 import { Navigation } from "@/components/site/navigation";
 import { ScrollEffects } from "@/components/motion/scroll-effects";
@@ -11,7 +14,7 @@ import { availability, profile } from "@/data/profile";
 import { pageMetadata, siteUrl } from "@/lib/metadata";
 import { getPortfolio, socialLinks } from "@/lib/portfolio-content";
 
-const homeTitle = profile.displayName + " | Designer & Developer";
+const homeTitle = "Shivam | Full-stack developer & UI/UX designer";
 export async function generateMetadata(): Promise<Metadata> {
   const { site } = await getPortfolio();
   const home = pageMetadata(homeTitle, site.summary, "/");
@@ -53,6 +56,8 @@ export default async function RootLayout({
   return (
     <html lang="en" id="top">
       <body>
+        <HomeIntro />
+        <RouteMotion />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

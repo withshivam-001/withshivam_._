@@ -621,3 +621,8 @@ body:has(.owner) > :is(.site-header, .portfolio-footer) {
     font-size: 0.8rem;
   }
 }
+
+.owner-extra { grid-column: 1/-1; padding-block: 1rem; }
+.owner-extra summary { cursor: pointer; font-weight: 700; }
+.owner-extra .owner-field { margin-top: .9rem; }
+select[name="kind"],select[name="collection"] { display:block; width:100%; min-height:44px; padding:.6rem; margin-top:.4rem; font:inherit; background:white; color:var(--ink); border:1px solid var(--rule); border-radius:.55rem; }

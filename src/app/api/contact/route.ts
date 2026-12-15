@@ -107,7 +107,7 @@ export async function POST(request: Request) {
       : false;
     if (mode === "inbox") {
       return stored
-        ? reply("Thanks. Your enquiry has been received.", 200)
+        ? reply("Thanks, I’ve received your enquiry. I’ll reply to the email address you entered.", 200)
         : reply(
             "Could not save your message. Please try again or email me directly.",
             503,
@@ -122,17 +122,17 @@ export async function POST(request: Request) {
     } catch {
       if (!stored) throw new Error("Delivery failed");
       await setDelivery(input.id, "failed").catch(() => {});
-      return reply("Thanks. Your enquiry has been received.", 200);
+      return reply("Thanks, I’ve received your enquiry. I’ll reply to the email address you entered.", 200);
     }
     return reply(
       mode === "outbox"
         ? "Test message saved to the local outbox."
-        : "Thanks. Your message has been sent.",
+        : "Thanks, your message was sent. I’ll reply to the email address you entered.",
       200,
     );
   } catch {
     return reply(
-      "The message could not be delivered. Try again or email me directly.",
+      "I couldn’t receive your enquiry. Try again or open your draft in your email app.",
       502,
     );
   }

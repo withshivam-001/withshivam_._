@@ -1,3 +1,5 @@
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import type { NextConfig } from "next";
 
 const redirects = {
@@ -6,15 +8,24 @@ const redirects = {
   "/ContactMe": "/contact",
   "/SocialProfiles": "/contact#socials",
   "/ForYou": "/works",
-  "/Figma": "/services/frontend-development",
-  "/FigmaDesigns": "/services/frontend-development",
+  "/services/frontend-development": "/services/ui-ux-design",
+  "/services/api-database-integration": "/services/ecommerce",
+  "/Figma": "/services/ui-ux-design",
+  "/FigmaDesigns": "/services/ui-ux-design",
   "/Support": "/services/website-optimization",
   "/Blogs": "/blog",
   "/Component": "/works",
   "/manifest.json": "/manifest.webmanifest",
 };
 
+// Public files may live on the CDN rather than the function filesystem.
+const screenDirectory = join(process.cwd(), "public/images/projects/screens");
 const config: NextConfig = {
+  env: {
+    PROJECT_SCREEN_FILES: JSON.stringify(
+      existsSync(screenDirectory) ? readdirSync(screenDirectory) : [],
+    ),
+  },
   poweredByHeader: false,
   agentRules: false,
   experimental: { agentUpgrade: false },

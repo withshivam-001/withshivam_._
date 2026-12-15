@@ -58,7 +58,7 @@ export async function deliverContact(
         site.recipient || process.env.CONTACT_TO || site.email || profile.email,
       ],
       reply_to: input.email,
-      subject: "Portfolio inquiry · " + service,
+      subject: "Portfolio enquiry · " + service,
       text,
     }),
     signal: AbortSignal.timeout(8500),

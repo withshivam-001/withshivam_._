@@ -11,10 +11,34 @@ import { skills } from "@/data/services";
 import "./home-sections.css";
 
 const stages = [
-  { title: "Discover", time: "Week 1", description: "Agree on who the site is for, what it needs to do, and what belongs in the first release.", photo: "/images/process/discover.webp", tone: "photo" },
-  { title: "Design", time: "Weeks 2–3", description: "Map the main flows, then review the pages and their key states together.", photo: null, tone: "dark" },
-  { title: "Build", time: "Weeks 3–5", description: "Build the site in working pieces and test it across screen sizes and input methods.", photo: null, tone: "light" },
-  { title: "Launch & grow", time: "Week 6", description: "Check the live site, hand over what you need, and agree on support after launch.", photo: "/images/process/launch.webp", tone: "photo" },
+  {
+    "title": "Agree on the brief",
+    "time": "Week 1",
+    "description": "We choose the audience, the key action and the pages needed for launch.",
+    "photo": true,
+    "tone": "photo"
+  },
+  {
+    "title": "Review the design",
+    "time": "Weeks 2–3",
+    "description": "You walk through the main pages and point out gaps before I build.",
+    "photo": false,
+    "tone": "dark"
+  },
+  {
+    "title": "Build and test",
+    "time": "Weeks 3–5",
+    "description": "I connect the pages and forms, then check them on different screens and with a keyboard.",
+    "photo": false,
+    "tone": "light"
+  },
+  {
+    "title": "Launch and hand over",
+    "time": "Week 6",
+    "description": "We check the live site and agree on any fixes or ongoing support.",
+    "photo": true,
+    "tone": "photo"
+  }
 ];
 
 export async function HomeSections({ status }: { status: ReturnType<typeof availability> }) {
@@ -27,8 +51,8 @@ export async function HomeSections({ status }: { status: ReturnType<typeof avail
 
       <section aria-labelledby="home-process-heading">
         <div className="home-section-heading" data-reveal>
-          <h2 id="home-process-heading">From first call to launch</h2>
-          <p>An example six-week schedule for a small website. Timing depends on the scope.</p>
+          <h2 id="home-process-heading">What a six-week website project could look like</h2>
+          <p>An example for a small website. The agreed scope, content and review time shape the schedule.</p>
         </div>
         <ol className="home-process-grid">
           {stages.map(({ title, time, description, photo, tone }, index) => (
@@ -48,20 +72,20 @@ export async function HomeSections({ status }: { status: ReturnType<typeof avail
         <div data-reveal>
           <h2 className="home-editorial-title" id="about-home-heading">{aboutPage.homeTitle} <em>{aboutPage.homeSubtitle}</em></h2>
           <p>{site.about}</p>
-          <Link className="text-link" href="/about">More about me <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <Link className="text-link" href="/about">See how I work <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
       </section>
 
       <section id="resume" aria-labelledby="home-resume-heading">
         <div className="home-section-heading" data-reveal>
-          <h2 id="home-resume-heading">My résumé</h2>
-          <p>A quick look at my projects and the tools I use to build them.</p>
+          <h2 id="home-resume-heading">Skills and résumé</h2>
+          <p>For a closer look at my design and development work, view my skills and selected concepts in one place.</p>
         </div>
         <div className="home-resume-layout">
           <div className="home-resume-card" data-reveal>
             <p>{profile.displayName}</p>
             <h3>{site.role}</h3>
-            <div className="actions"><ResumeDownload className="button home-primary-button" /><Link className="home-text-link" href="/resume">View résumé <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+            <div className="actions"><ResumeDownload className="button home-primary-button" /><Link className="home-text-link" href="/resume">View résumé online <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
           </div>
           <dl className="home-resume-list" data-reveal>
             <div><dt>Focus</dt><dd><strong>Design and full-stack development</strong><p>{site.summary}</p></dd></div>
@@ -75,10 +99,10 @@ export async function HomeSections({ status }: { status: ReturnType<typeof avail
 
       <section className="home-faq" aria-labelledby="faq-heading">
         <div data-reveal>
-          <h2 className="home-editorial-title" id="faq-heading">Questions, answered</h2>
+          <h2 className="home-editorial-title" id="faq-heading">Before we start</h2>
           <div className="home-faq-note">
             <Image unoptimized src={media.heroImage} alt="" width={56} height={56} />
-            <div><p>Have another question about your project?</p><Link href="/contact">Write to me <ArrowUpRight size={14} aria-hidden="true" /></Link></div>
+            <div><p>Still deciding what you need?</p><Link href="/contact">Ask a project question <ArrowUpRight size={14} aria-hidden="true" /></Link></div>
           </div>
         </div>
         <div data-reveal><Faq /></div>
@@ -86,9 +110,10 @@ export async function HomeSections({ status }: { status: ReturnType<typeof avail
 
       <section className="home-contact" id="contact" aria-labelledby="home-contact-heading">
         <div className="home-contact-card" data-reveal>
-          <h2 id="home-contact-heading">Your next website starts with <em>a short email.</em></h2>
+          <h2 id="home-contact-heading">What should your next website <em>help people do?</em></h2>
+          <p>Send a brief, a link or one problem you want to solve.</p>
           <div className="home-contact-actions">
-            <Link href="/contact" className="button home-primary-button" data-magnetic>Write to me <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            <Link href="/contact" className="button home-primary-button" data-magnetic>Start a project <ArrowUpRight size={18} aria-hidden="true" /></Link>
             <div><span className="status" data-status={status.status}>{status.label}</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
           </div>
         </div>

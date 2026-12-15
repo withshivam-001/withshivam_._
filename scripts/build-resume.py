@@ -19,9 +19,9 @@ console.log(JSON.stringify({profile, projects, skills}));
 """
 
 DOCUMENT = ROOT / "public/documents/shivam-vishwakarma-resume.pdf"
-INK = colors.HexColor("#141a25")
+INK = colors.HexColor("#241e19")
 MUTED = colors.HexColor("#39485f")
-BLUE = colors.HexColor("#214bb9")
+BLUE = colors.HexColor("#9d321f")
 RULE = colors.HexColor("#bfcee5")
 MARGIN = 48
 
@@ -56,7 +56,7 @@ def build():
     page_width, page_height = A4
     width = page_width - MARGIN * 2
 
-    pdf.setFillColor(colors.HexColor("#e4edfd"))
+    pdf.setFillColor(colors.HexColor("#f5e8de"))
     pdf.rect(0, page_height - 178, page_width, 178, fill=1, stroke=0)
     pdf.setFillColor(BLUE)
     pdf.setFont("Helvetica-Bold", 10)
@@ -66,19 +66,19 @@ def build():
     pdf.drawString(MARGIN, page_height - 96, profile["name"])
     y = paragraph(pdf, profile["role"], page_height - 111, width, 14, INK)
     email = profile["email"]
-    y = paragraph(pdf, "Email · " + email, y - 8, width, 10, BLUE)
+    y = paragraph(pdf, "Email · " + email + "     /     www.withshivam.online", y - 8, width, 10, BLUE)
     pdf.linkURL("mailto:" + email, (MARGIN, y - 1, MARGIN + 235, y + 13), relative=0)
 
     y = section(pdf, "Profile", page_height - 207, width)
-    y = paragraph(pdf, profile["summary"] + " " + profile["about"], y, width)
-    y = section(pdf, "Selected projects", y - 24, width)
+    y = paragraph(pdf, "I design user flows in Figma and build them with React, Next.js and Node.js. My work spans interface states, APIs and data models.", y, width)
+    y = section(pdf, "Selected concepts", y - 24, width)
     for project in data["projects"][:2]:
         pdf.setFillColor(INK)
         pdf.setFont("Helvetica-Bold", 14)
         pdf.drawString(MARGIN, y - 10, project["title"])
         y = paragraph(pdf, project["description"], y - 18, width)
         y = paragraph(pdf, " · ".join(project["technologies"]), y - 3, width, 10)
-        y = paragraph(pdf, "View case study", y - 3, width, 10, BLUE)
+        y = paragraph(pdf, "View concept", y - 3, width, 10, BLUE)
         pdf.linkURL("https://www.withshivam.online/works/" + project["slug"], (MARGIN, y - 1, MARGIN + 95, y + 13), relative=0)
         y -= 15
 
