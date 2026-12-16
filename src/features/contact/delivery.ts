@@ -20,7 +20,7 @@ export async function deliverContact(
   input: ContactInput,
   mode: "email" | "outbox",
 ) {
-  const { site, panels } = await getPortfolio();
+  const { site, panels } = await getPortfolio("live");
   const service =
     panels.services.find(({ slug }) => slug === input.service)?.title ??
     "General inquiry";

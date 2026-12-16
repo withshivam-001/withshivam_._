@@ -1,3 +1,4 @@
+import { PageSchema } from "@/components/site/schema";
 import { Journal } from "@/components/journal/journal";
 import { PageHeading } from "@/components/motion/title";
 import { getJournal } from "@/lib/portfolio-content";
@@ -13,6 +14,7 @@ export default async function JournalPage() {
   const { summaries: articleSummaries } = await getJournal();
   return (
     <section className="shell inner-page">
+      <PageSchema path="/blog" name="Journal" type="CollectionPage" />
       <PageHeading label="Journal" title="Notes on designing and building for the web">
         <p>
           Choose a task, from sketching an interface to testing a site before launch. You’ll also find notes on freelance work and practical uses of AI.

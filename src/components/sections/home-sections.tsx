@@ -66,7 +66,7 @@ export async function HomeSections({ status }: { status: ReturnType<typeof avail
 
       <section className="home-about" id="about" aria-labelledby="about-home-heading">
         <figure className="about-photo" data-reveal>
-          <Image unoptimized src={aboutPage.homeImage} alt="Portrait of Shivam" fill sizes="(max-width: 760px) 80vw, (max-width: 1350px) 38vw, 500px" />
+          <Image unoptimized={!aboutPage.homeImage.startsWith("/images/")} src={aboutPage.homeImage} alt="Portrait of Shivam" fill sizes="(max-width: 760px) 80vw, (max-width: 1350px) 38vw, 500px" />
         </figure>
         <div data-reveal>
           <h2 className="home-editorial-title" id="about-home-heading">{aboutPage.homeTitle} <em>{aboutPage.homeSubtitle}</em></h2>
@@ -102,7 +102,7 @@ export async function HomeSections({ status }: { status: ReturnType<typeof avail
         <div data-reveal>
           <h2 className="home-editorial-title" id="faq-heading">Before we start</h2>
           <div className="home-faq-note">
-            <Image unoptimized src={media.heroImage} alt="" width={56} height={56} />
+            <Image unoptimized={!media.heroImage.startsWith("/portfolio-media/")} src={media.heroImage} alt="" width={56} height={56} />
             <div><p>Still deciding what you need?</p><Link href="/contact">Ask a project question <ArrowUpRight size={14} aria-hidden="true" /></Link></div>
           </div>
         </div>
@@ -119,7 +119,7 @@ export async function HomeSections({ status }: { status: ReturnType<typeof avail
           </div>
         </div>
         <figure className="home-contact-portrait" data-reveal>
-          <Image unoptimized src={media.heroImage} alt="Portrait of Shivam" fill sizes="(max-width: 760px) 93vw, (max-width: 1350px) 44vw, 600px" />
+          <Image unoptimized={!media.heroImage.startsWith("/portfolio-media/")} src={media.heroImage} alt="Portrait of Shivam" fill sizes="(max-width: 760px) 93vw, (max-width: 1350px) 44vw, 600px" />
         </figure>
       </section>
     </div>

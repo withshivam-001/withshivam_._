@@ -1,8 +1,9 @@
+import { PageSchema } from "@/components/site/schema";
 import { Journal } from "@/components/journal/journal";
 import { PageHeading } from "@/components/motion/title";
 import { getJournal, getPortfolio } from "@/lib/portfolio-content";
 import Link from "next/link";
-import { pageMetadata } from "@/lib/metadata";
+import { absolute, pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata() {
   const { media } = await getPortfolio();
@@ -19,6 +20,7 @@ export default async function AuthorPage() {
 
   return (
     <section className="shell inner-page">
+      <PageSchema path="/author/shivam-vishwakarma" name="Shivam" type="ProfilePage" entity={{ "@type": "Person", "@id": absolute("/#person"), name: "Shivam" }} />
       <PageHeading label="Author" title="Design and development articles by Shivam">
         <p>I’m Shivam. I design interfaces and build web apps. I write about the decisions behind them, from choosing a form label to connecting an interface to an API.</p>
       </PageHeading>

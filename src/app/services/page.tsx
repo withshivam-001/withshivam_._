@@ -1,3 +1,4 @@
+import { PageSchema } from "@/components/site/schema";
 import { getPortfolio } from "@/lib/portfolio-content";
 import Link from "next/link";
 
@@ -6,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { Showcase, Platforms } from "./showcase";
 import "./offers.css";
 export const metadata = pageMetadata(
-  "Web design, development & support | Shivam",
+  "Web Design & UI/UX Development Services | WithShivam",
   "Compare web design, app development, UI/UX, online store and website support services. See what each can include and choose a starting point.",
   "/services",
 );
@@ -63,6 +64,7 @@ export default async function ServicesPage() {
   const offers = panels.services;
   return (
     <div className="shell inner-page offer-page">
+      <PageSchema path="/services" type="CollectionPage" name="Design and development services" />
       <header className="offer-intro">
         <small>SERVICES　/　SHIVAM</small>
         <h1>{panels.pageHeading}</h1>

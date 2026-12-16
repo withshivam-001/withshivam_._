@@ -41,13 +41,12 @@ export function Avatar({ src }: { src: string }) {
     <div className="avatar-stage" ref={stage}>
       <div className="avatar-art">
         <Image
-          unoptimized
+          unoptimized={!src.startsWith("/portfolio-media/")}
           src={src}
           alt="Portrait of Shivam"
           fill
           sizes="(max-width: 640px) 122vw, (max-width: 896px) 624px, (max-width: 1450px) 72vw, 1056px"
-          loading="eager"
-          fetchPriority="high"
+          preload
         />
       </div>
     </div>

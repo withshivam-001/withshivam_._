@@ -93,7 +93,7 @@ export async function publishProject(form: FormData) {
       throw new FieldError(
         "Use lowercase letters, numbers and hyphens for the project URL.",
       );
-    const { projects } = await getPortfolio();
+    const { projects } = await getPortfolio("live");
     const existing = projects.find((p) => p.slug === slug);
     if (editing ? editing !== slug || !existing : existing) {
       throw new FieldError(
@@ -167,7 +167,7 @@ export async function publishSettings(form: FormData) {
       strengths: field(form, "strengths", 240),
       summary: field(form, "summary", 320),
       intro: field(form, "intro", 1500),
-      about: (await getPortfolio()).site.about,
+      about: (await getPortfolio("live")).site.about,
       workIntro: field(form, "workIntro", 500),
       email: email(form, "email"),
       recipient: form.get("recipient") ? email(form, "recipient") : "",
@@ -240,7 +240,7 @@ export async function publishPanel(form: FormData) {
         services,
       });
     } else if (panel === "about") {
-      const { aboutPage: a } = await getPortfolio();
+      const { aboutPage: a } = await getPortfolio("live");
       const layout = f("layout");
       if (!["grid", "feature", "stacked"].includes(layout))
         throw new FieldError("Choose a gallery layout.");
@@ -294,7 +294,7 @@ export async function publishArticle(form: FormData) {
         "Use lowercase letters, numbers and hyphens for your URL.",
       );
     const editing = field(form, "editing", 160, false);
-    const { articles } = await getJournal();
+    const { articles } = await getJournal("live");
     const existing = articles.find((a) => a.slug === slug);
     if (editing ? editing !== slug || !existing : existing)
       throw new FieldError(

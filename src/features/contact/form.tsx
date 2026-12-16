@@ -133,7 +133,10 @@ export function ContactForm({
       });
       const result = await r.json();
       say(result.message);
-      if (r.ok) done(true);
+      if (r.ok) {
+        done(true);
+        if (mode === "email" || mode === "inbox") window.gtag?.("event", "generate_lead");
+      }
     } catch {
       say("The connection failed. Try again or open the email draft below.");
     } finally {

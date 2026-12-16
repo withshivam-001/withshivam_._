@@ -1,6 +1,8 @@
+import { JsonLd } from "@/components/site/schema";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@fontsource-variable/manrope";
+import { Analytics } from "@/components/site/analytics";
 import "@fontsource/barlow-condensed/latin-700.css";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -14,12 +16,13 @@ import { availability, profile } from "@/data/profile";
 import { pageMetadata, siteUrl } from "@/lib/metadata";
 import { getPortfolio, socialLinks } from "@/lib/portfolio-content";
 
-const homeTitle = "Shivam | Full-stack developer & UI/UX designer";
+const homeTitle = "Shivam | Web Designer, UI/UX Designer & Next.js Developer";
 export async function generateMetadata(): Promise<Metadata> {
   const { site } = await getPortfolio();
   const home = pageMetadata(homeTitle, site.summary, "/");
   return {
     ...home,
+    verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
     authors: [{ name: profile.displayName, url: siteUrl }],
     applicationName: "withshivam",
     metadataBase: siteUrl,
@@ -44,7 +47,8 @@ export default async function RootLayout({
   const { site, panels, media } = await getPortfolio();
   const status = availability();
   const person = {
-    "@context": "https://schema.org",
+    "@id": siteUrl.href + "#person",
+    knowsAbout: ["UI/UX design", "Figma", "React", "Next.js", "TypeScript"],
     "@type": "Person",
     name: profile.name,
     url: siteUrl.href,
@@ -58,12 +62,11 @@ export default async function RootLayout({
       <body>
         <HomeIntro />
         <RouteMotion />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(person).replace(/</g, "\\u003c"),
-          }}
-        />
+        <JsonLd data={{ "@context": "https://schema.org", "@graph": [
+          person,
+          { "@type": "WebSite", "@id": siteUrl.href + "#site", name: "WithShivam",
+            url: siteUrl.href, publisher: { "@id": person["@id"] }, inLanguage: "en" },
+        ] }} />
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
@@ -78,6 +81,7 @@ export default async function RootLayout({
         </main>
         <Footer />
         <ScrollEffects />
+        {process.env.NEXT_PUBLIC_GA_ID && <Analytics />}
       </body>
     </html>
   );

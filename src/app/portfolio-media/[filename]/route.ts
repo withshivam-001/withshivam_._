@@ -1,4 +1,4 @@
-import { getMedia } from "@/lib/portfolio-content";
+import { getMedia, StorageUnavailable } from "@/lib/portfolio-content";
 
 export async function GET(
   _request: Request,
@@ -7,7 +7,17 @@ export async function GET(
   const { filename } = await params;
   const match = /^([a-f0-9]{64})\.(webp|pdf)$/.exec(filename);
   const pdf = match?.[2] === "pdf";
-  const image = match ? await getMedia((pdf ? "guide-" : "") + match[1]) : null;
+  if (!match) return new Response(null, { status: 404 });
+  let image;
+  try {
+    image = await getMedia((pdf ? "guide-" : "") + match[1]);
+  } catch (error) {
+    if (!(error instanceof StorageUnavailable)) throw error;
+    return new Response(null, {
+      status: 503,
+      headers: { "Retry-After": "10", "Cache-Control": "no-store" },
+    });
+  }
   if (!image) return new Response(null, { status: 404 });
   return new Response(new Uint8Array(image), {
     headers: {

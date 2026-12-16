@@ -21,6 +21,7 @@ import {
   getJournal,
   getPortfolio,
   storageReady,
+  StorageUnavailable,
 } from "@/lib/portfolio-content";
 import { logout } from "./actions";
 import { Editor, LoginForm } from "./forms";
@@ -42,7 +43,24 @@ type Query = {
   error?: string;
 };
 
-export default async function Admin({
+export default async function Admin(props: { searchParams: Promise<Query> }) {
+  try {
+    return await renderAdmin(props);
+  } catch (error) {
+    if (!(error instanceof StorageUnavailable)) throw error;
+    return (
+      <div className="owner owner-login">
+        <section className="owner-auth">
+          <h1>Storage is temporarily unavailable</h1>
+          <p role="alert">I could not load the latest saved data. Editing is paused until storage reconnects.</p>
+          <a className="owner-return" href="/admin">Retry connection</a>
+        </section>
+      </div>
+    );
+  }
+}
+
+async function renderAdmin({
   searchParams,
 }: {
   searchParams: Promise<Query>;
@@ -77,7 +95,7 @@ export default async function Admin({
     );
   }
 
-  const { projects, site, aboutPage, media, panels } = await getPortfolio();
+  const { projects, site, aboutPage, media, panels } = await getPortfolio("live");
   const project = projects.find((item) => item.slug === query.edit);
   const links = [
     { id: "site", name: "Site content & contact", icon: Settings2 },
@@ -93,7 +111,7 @@ export default async function Admin({
       ? "projects"
       : links.find((item) => item.id === query.tab)?.id || "site";
   const messages = tab === "inbox" ? await getEnquiries() : [];
-  const posts = tab === "journal" ? (await getJournal()).articles : [];
+  const posts = tab === "journal" ? (await getJournal("live")).articles : [];
   const article = posts.find((item) => item.slug === query.post);
   const writing = tab === "journal" && Boolean(query.write || article);
   const saved = query.saved === "1";

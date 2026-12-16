@@ -36,7 +36,7 @@ export function Showcase({ offers }: { offers: Panels["services"] }) {
         {offers.map((o, i) => (
           <Image
             key={o.id}
-            unoptimized
+            unoptimized={o.image.startsWith("https://")}
             src={o.image}
             fill
             sizes="min(36.6vw, 41rem)"
@@ -61,8 +61,9 @@ export function Showcase({ offers }: { offers: Panels["services"] }) {
             <p>{o.lead}</p>
             <Image
               className="offer-mobile"
-              unoptimized
+              unoptimized={o.image.startsWith("https://")}
               src={o.image}
+              sizes="94vw"
               width={800}
               height={560}
               alt={o.alt}

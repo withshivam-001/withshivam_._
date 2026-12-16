@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...panels.services.map(({ slug }) => "/services/" + slug),
   ];
   return [
-    ...urls.map((path) => ({ url: new URL(path, siteUrl).href })),
+    ...Array.from(new Set(urls)).map((path) => ({ url: new URL(path, siteUrl).href })),
     ...articles.map(({ slug, date, updatedAt }) => ({
       url: new URL("/blog/" + slug, siteUrl).href,
       lastModified: new Date(updatedAt || date),

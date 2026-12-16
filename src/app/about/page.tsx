@@ -1,3 +1,4 @@
+import { PageSchema } from "@/components/site/schema";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,6 +22,7 @@ export default async function AboutPage() {
 
   return (
     <article className="shell about-page">
+      <PageSchema path="/about" type="AboutPage" name="About Shivam" />
       {/* About Introduction */}
       <header className="about-intro">
         <h1>
@@ -52,7 +54,7 @@ export default async function AboutPage() {
 
         <div className="about-frame">
           <Image
-            unoptimized
+            unoptimized={!a.portrait.startsWith("/images/")}
             src={a.portrait}
             alt={`Portrait of ${profile.displayName}`}
             fill
@@ -156,7 +158,7 @@ export default async function AboutPage() {
             <figure key={i} data-reveal data-reveal-delay={i * 0.07}>
               <div>
                 <Image
-                  unoptimized
+                  unoptimized={!image.startsWith("/images/")}
                   src={image}
                   alt={alt}
                   fill
@@ -193,7 +195,7 @@ export default async function AboutPage() {
 
         <figure data-image-reveal>
           <Image
-            unoptimized
+            unoptimized={!a.contactImage.startsWith("/images/")}
             src={a.contactImage}
             alt=""
             fill

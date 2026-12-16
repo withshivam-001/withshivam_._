@@ -3,7 +3,7 @@
     "title": "10 UI/UX terms in a studio booking example",
     "slug": "top-10-ui-ux-terms-every-designer-should-know",
     "category": "Design & accessibility",
-    "image": "/images/journal/top-10-ui-ux-terms-every-designer-should-know.png",
+    "image": "/images/journal/top-10-ui-ux-terms-every-designer-should-know-v2.webp",
     "date": "2025-03-01",
     "readTime": "1 min read",
     "shortDesc": "Follow a musician booking a rehearsal room to see how personas, wireframes, prototypes and usability tests fit together.",
@@ -27,7 +27,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "10 UI/UX terms explained with one booking flow | Shivam",
-    "imageAlt": "",
+    "imageAlt": "A calendar control with the pointer over a time slot",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -44,7 +44,7 @@
     "title": "How to check a form for accessibility",
     "slug": "designing-for-accessibility-a-practical-guide-for-ui-ux-designer",
     "category": "Design & accessibility",
-    "image": "/images/journal/designing-for-accessibility-a-practical-guide-for-ui-ux-designer.png",
+    "image": "/images/journal/designing-for-accessibility-a-practical-guide-for-ui-ux-designer-v2.webp",
     "date": "2025-03-12",
     "readTime": "1 min read",
     "shortDesc": "Walk through a contact form with a keyboard, check its labels and contrast, and write an error message that tells someone what to fix.",
@@ -72,7 +72,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "UI/UX accessibility checklist for forms | Shivam",
-    "imageAlt": "",
+    "imageAlt": "An email field with a focus outline and a confirmation mark",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -89,7 +89,7 @@
     "title": "10 ways to use AI with a quick check for each answer",
     "slug": "10-practical-ways-to-use-ai-in-daily-life",
     "category": "AI at work",
-    "image": "/images/journal/10-practical-ways-to-use-ai-in-daily-life.png",
+    "image": "/images/journal/10-practical-ways-to-use-ai-in-daily-life-v2.webp",
     "date": "2025-01-20",
     "readTime": "1 min read",
     "shortDesc": "Try ten everyday drafting and organising tasks. Each example includes a check for missing details, changed meaning or unsupported claims.",
@@ -113,7 +113,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "10 everyday AI tasks and how to check each result | Shivam",
-    "imageAlt": "",
+    "imageAlt": "Four draft tasks with individual review marks",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -130,7 +130,7 @@
     "title": "How to test an AI workflow on a small budget",
     "slug": "how-small-businesses-can-integrate-ai-affordably",
     "category": "AI at work",
-    "image": "/images/journal/how-small-businesses-can-integrate-ai-affordably.png",
+    "image": "/images/journal/how-small-businesses-can-integrate-ai-affordably-v2.webp",
     "date": "2025-01-25",
     "readTime": "1 min read",
     "shortDesc": "Try a controlled test with fictional support questions. Compare draft quality, review time and actual costs before paying for another tool.",
@@ -154,7 +154,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "A small business AI trial for customer questions | Shivam",
-    "imageAlt": "",
+    "imageAlt": "Two inputs feeding a review step before an approved reply",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -171,7 +171,7 @@
     "title": "Design your first booking card in Figma",
     "slug": "figma-for-beginners-complete-guide",
     "category": "Design & accessibility",
-    "image": "/images/journal/figma-for-beginners-complete-guide.png",
+    "image": "/images/journal/figma-for-beginners-complete-guide-v2.webp",
     "date": "2025-02-01",
     "readTime": "1 min read",
     "shortDesc": "Make a reusable room card, try a longer label, add an unavailable state and connect the card to a simple prototype for review.",
@@ -195,7 +195,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Figma for beginners with a booking card exercise | Shivam",
-    "imageAlt": "",
+    "imageAlt": "A selected component with four resize handles",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -212,7 +212,7 @@
     "title": "How to scope your first freelance website project",
     "slug": "roadmap-to-becoming-a-successful-freelancer",
     "category": "Careers & projects",
-    "image": "/images/journal/roadmap-to-becoming-a-successful-freelancer.png",
+    "image": "/images/journal/roadmap-to-becoming-a-successful-freelancer-v2.webp",
     "date": "2025-02-05",
     "readTime": "1 min read",
     "shortDesc": "Turn an initial message into a short website brief, agree on review points and give the client a practical handover checklist.",
@@ -240,7 +240,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Your first freelance website brief | Shivam",
-    "imageAlt": "",
+    "imageAlt": "A project checklist with a sign-off mark",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -257,7 +257,7 @@
     "title": "How to plan a short video that leads to a useful page",
     "slug": "the-rise-of-short-form-video-marketing",
     "category": "Marketing & search",
-    "image": "/images/journal/the-rise-of-short-form-video-marketing.png",
+    "image": "/images/journal/the-rise-of-short-form-video-marketing-v2.webp",
     "date": "2025-02-10",
     "readTime": "1 min read",
     "shortDesc": "Write a short product demonstration, connect it to a matching landing page and check whether viewers can follow through on the promise.",
@@ -281,7 +281,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Short-form product videos with a clear next step | Shivam",
-    "imageAlt": "",
+    "imageAlt": "A mobile video player with a playback timeline",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -298,7 +298,7 @@
     "title": "How to write your first UI/UX case study",
     "slug": "how-to-start-career-in-ui-ux-design-with-no-experience",
     "category": "Careers & projects",
-    "image": "/images/journal/how-to-start-career-in-ui-ux-design-with-no-experience.png",
+    "image": "/images/journal/how-to-start-career-in-ui-ux-design-with-no-experience-v2.webp",
     "date": "2025-02-15",
     "readTime": "1 min read",
     "shortDesc": "Start with one user task, compare two designs and write an honest case study that separates your own decisions from evidence collected in a test.",
@@ -322,7 +322,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Build a first UI/UX portfolio without client work | Shivam",
-    "imageAlt": "",
+    "imageAlt": "A project thumbnail beside a short case study summary",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -339,7 +339,7 @@
     "title": "Which UI/UX tools do you need for your next project?",
     "slug": "best-free-and-paid-tools-for-ui-ux-designers",
     "category": "Design & accessibility",
-    "image": "/images/journal/best-free-and-paid-tools-for-ui-ux-designers.png",
+    "image": "/images/journal/best-free-and-paid-tools-for-ui-ux-designers-v2.webp",
     "date": "2025-02-18",
     "readTime": "1 min read",
     "shortDesc": "Compare design tools by the work you need to do, from sketching and prototyping to feedback, shared components and developer handoff.",
@@ -363,7 +363,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "How to choose UI/UX tools for a design project | Shivam",
-    "imageAlt": "",
+    "imageAlt": "A fan of three design rulers joined at a pivot",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -380,7 +380,7 @@
     "title": "MERN or MEAN? Compare the same screen in both",
     "slug": "mern-stack-vs-mean-stack-which-one-is-better",
     "category": "Development",
-    "image": "/images/journal/mern-stack-vs-mean-stack-which-one-is-better.png",
+    "image": "/images/journal/mern-stack-vs-mean-stack-which-one-is-better-v2.webp",
     "date": "2025-02-18",
     "readTime": "1 min read",
     "shortDesc": "Compare React and Angular using one invoice screen, then decide which stack fits your experience, team and learning goals.",
@@ -408,7 +408,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "MERN vs MEAN for a first full-stack project | Shivam",
-    "imageAlt": "",
+    "imageAlt": "Two contrasting application panels in one browser",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -425,7 +425,7 @@
     "title": "When does a React project need Next.js?",
     "slug": "why-developers-are-moving-from-react-to-next-js",
     "category": "Development",
-    "image": "/images/journal/why-developers-are-moving-from-react-to-next-js.png",
+    "image": "/images/journal/why-developers-are-moving-from-react-to-next-js-v2.webp",
     "date": "2025-02-20",
     "readTime": "1 min read",
     "shortDesc": "Compare routing, page rendering and hosting needs for a public website and a private dashboard before choosing a React setup.",
@@ -453,7 +453,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "React and Next.js for a new web project | Shivam",
-    "imageAlt": "",
+    "imageAlt": "A split screen showing an interface component and a page list",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -470,7 +470,7 @@
     "title": "Your first MERN project, from task list to database",
     "slug": "building-your-first-mern-stack-project-step-by-step",
     "category": "Development",
-    "image": "/images/journal/building-your-first-mern-stack-project-step-by-step.png",
+    "image": "/images/journal/building-your-first-mern-stack-project-step-by-step-v2.webp",
     "date": "2025-02-15",
     "readTime": "2 min read",
     "shortDesc": "Map a task tracker across React, Express, Node.js and MongoDB. Follow one save, plan the other actions and test what happens when a request fails.",
@@ -502,7 +502,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Plan a first MERN project with a task tracker | Shivam",
-    "imageAlt": "",
+    "imageAlt": "Connected input, service and data steps with a pointer",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -519,7 +519,7 @@
     "title": "How to design a product around a user decision",
     "slug": "product-designing-from-idea-to-user-experience",
     "category": "Design & accessibility",
-    "image": "/images/journal/product-designing-from-idea-to-user-experience.png",
+    "image": "/images/journal/product-designing-from-idea-to-user-experience-v2.webp",
     "date": "2025-02-22",
     "readTime": "1 min read",
     "shortDesc": "Follow a plant shopping example from an initial question through research, wireframes, prototype testing and a proposed revision.",
@@ -547,7 +547,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Product design from a question to a tested flow | Shivam",
-    "imageAlt": "",
+    "imageAlt": "A plant product page with a prominent selection button",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -564,7 +564,7 @@
     "title": "Where branding and marketing meet on a website",
     "slug": "marketing-and-branding-explained",
     "category": "Marketing & search",
-    "image": "/images/journal/marketing-and-branding-explained.png",
+    "image": "/images/journal/marketing-and-branding-explained-v2.webp",
     "date": "2025-02-22",
     "readTime": "1 min read",
     "shortDesc": "Compare a brand promise, a campaign and a landing page using one restaurant example. Check whether all three lead to the same next step.",
@@ -588,7 +588,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Branding and marketing on one landing page | Shivam",
-    "imageAlt": "",
+    "imageAlt": "Two repeated brand symbols in contrasting colours",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -605,7 +605,7 @@
     "title": "How to plan a website project from brief to launch",
     "slug": "project-management-explained",
     "category": "Careers & projects",
-    "image": "/images/journal/project-management-explained.png",
+    "image": "/images/journal/project-management-explained-v2.webp",
     "date": "2025-02-22",
     "readTime": "1 min read",
     "shortDesc": "Use a booking website to define scope, agree on review points, manage changes and decide when the first release is ready.",
@@ -633,7 +633,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Website project management for a first launch | Shivam",
-    "imageAlt": "",
+    "imageAlt": "Four staggered project phases on a timeline",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -650,7 +650,7 @@
     "title": "Four AI skills to practise on one small project",
     "slug": "top-ai-skills-you-should-learn",
     "category": "AI at work",
-    "image": "/images/journal/top-ai-skills-you-should-learn.png",
+    "image": "/images/journal/top-ai-skills-you-should-learn-v2.webp",
     "date": "2025-02-22",
     "readTime": "1 min read",
     "shortDesc": "Practise defining a task, organising sample data, checking an AI response and deciding whether the output is useful enough to keep.",
@@ -678,7 +678,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "AI skills for beginners with a practical exercise | Shivam",
-    "imageAlt": "",
+    "imageAlt": "Four rising steps beside an eight-point spark",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -695,7 +695,7 @@
     "title": "Which parts of a business decision can AI help with?",
     "slug": "ai-vs-human-decision-making-in-business",
     "category": "AI at work",
-    "image": "/images/journal/ai-vs-human-decision-making-in-business.png",
+    "image": "/images/journal/ai-vs-human-decision-making-in-business-v2.webp",
     "date": "2025-02-22",
     "readTime": "1 min read",
     "shortDesc": "Use a support request to separate sorting and drafting from checking the facts, making a decision and explaining it to a customer.",
@@ -719,7 +719,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "AI and human decisions in a business workflow | Shivam",
-    "imageAlt": "",
+    "imageAlt": "A magnifying glass checking a decision document",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -736,7 +736,7 @@
     "title": "A first product marketing test with no ad spend",
     "slug": "product-marketing-without-investment-for-beginners",
     "category": "Marketing & search",
-    "image": "/images/journal/product-marketing-without-investment-for-beginners.png",
+    "image": "/images/journal/product-marketing-without-investment-for-beginners-v2.webp",
     "date": "2025-02-22",
     "readTime": "1 min read",
     "shortDesc": "Use one product page, one customer question and one relevant community to test your message without buying ads.",
@@ -760,7 +760,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "How to market a product without paid ads | Shivam",
-    "imageAlt": "",
+    "imageAlt": "A pointer selecting the highest bar on a campaign chart",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -777,7 +777,7 @@
     "title": "How to improve one page with free SEO tools",
     "slug": "website-ranking-on-google-free-platforms",
     "category": "Marketing & search",
-    "image": "/images/journal/website-ranking-on-google-free-platforms.png",
+    "image": "/images/journal/website-ranking-on-google-free-platforms-v2.webp",
     "date": "2025-02-22",
     "readTime": "1 min read",
     "shortDesc": "Use a service page to practise search intent, descriptive titles, internal links and a first review in Google Search Console.",
@@ -809,7 +809,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Small business SEO with free search tools | Shivam",
-    "imageAlt": "",
+    "imageAlt": "A magnifying glass over lines in a search result",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -826,7 +826,7 @@
     "title": "How a mobile app goes from idea to first release",
     "slug": "how-mobile-apps-are-developed-step-by-step",
     "category": "Development",
-    "image": "/images/journal/how-mobile-apps-are-developed-step-by-step.png",
+    "image": "/images/journal/how-mobile-apps-are-developed-step-by-step-v2.webp",
     "date": "2025-02-22",
     "readTime": "1 min read",
     "shortDesc": "Plan a first mobile app release around a single task. See what to decide during research, prototyping, development, testing and launch.",
@@ -854,7 +854,7 @@
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Mobile app development from idea to first release | Shivam",
-    "imageAlt": "",
+    "imageAlt": "Three mobile interface cards and a confirmation icon",
     "updatedAt": "2026-12-14",
     "related": [
       {
@@ -877,8 +877,8 @@
     "readTime": "1 min read",
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
-    "image": "/images/journal/booking-recovery.png",
-    "imageAlt": "",
+    "image": "/images/journal/booking-recovery-v2.webp",
+    "imageAlt": "A blocked time slot beside an available alternative",
     "content": [
       {
         "heading": "Keep the useful details",
@@ -918,8 +918,8 @@
     "readTime": "1 min read",
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
-    "image": "/images/journal/website-project-brief.png",
-    "imageAlt": "",
+    "image": "/images/journal/website-project-brief-v2.webp",
+    "imageAlt": "A pencil and a four-line project brief",
     "content": [
       {
         "heading": "Begin with one task",

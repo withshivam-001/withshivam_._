@@ -50,28 +50,53 @@ const directory =
   join(process.cwd(), ".portfolio-content");
 const key = "withshivam:portfolio:content:v1";
 
-export async function redis(command: string[]) {
+export class StorageUnavailable extends Error {
+  constructor(readonly reason: string) {
+    super("Portfolio storage is temporarily unavailable");
+  }
+}
+
+async function requestRedis(command: string[]) {
   const response = await fetch(process.env.UPSTASH_REDIS_REST_URL!, {
     method: "POST",
     cache: "no-store",
-    signal: AbortSignal.timeout(6000),
+    redirect: "error",
+    signal: AbortSignal.timeout(command[0] === "HGETALL" ? 2500 : 6000),
     headers: {
       Authorization: "Bearer " + process.env.UPSTASH_REDIS_REST_TOKEN,
       "Content-Type": "application/json",
     },
     body: JSON.stringify(command),
   });
-  if (!response.ok) throw new Error("Content storage unavailable");
+  if (!response.ok) throw new StorageUnavailable("HTTP " + response.status);
   const reply = await response.json();
-  if (reply.error) throw new Error("Content storage rejected the operation");
+  if (!reply || reply.error || !("result" in reply))
+    throw new StorageUnavailable("invalid response");
   return reply.result;
 }
+
+export async function redis(command: string[]) {
+  // A write may have succeeded even when its response was lost.
+  const retryable = command[0] === "HGETALL" || command[0] === "GET";
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await requestRedis(command);
+    } catch (error) {
+      const failure = error instanceof StorageUnavailable ? error
+        : new StorageUnavailable(error instanceof Error ? error.name : "network");
+      if (!retryable || attempt > 0 || !/^(TypeError|TimeoutError|HTTP 5)/.test(failure.reason))
+        throw failure;
+      await new Promise(resolve => setTimeout(resolve, 150));
+    }
+  }
+}
+
 export function usesRedis() {
   if (
     Boolean(process.env.UPSTASH_REDIS_REST_URL) !==
     Boolean(process.env.UPSTASH_REDIS_REST_TOKEN)
   )
-    throw new Error("Incomplete Redis configuration");
+    throw new StorageUnavailable("incomplete configuration");
   return Boolean(process.env.UPSTASH_REDIS_REST_URL);
 }
 export async function database() {
@@ -85,7 +110,9 @@ export async function database() {
   return db;
 }
 export function storageReady() {
-  return usesRedis() || !process.env.VERCEL;
+  if (process.env.UPSTASH_REDIS_REST_URL || process.env.UPSTASH_REDIS_REST_TOKEN)
+    return Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN);
+  return !process.env.VERCEL;
 }
 
 // Keep binary uploads separate so regular page reads only load text and URLs.
@@ -133,19 +160,34 @@ export async function getMedia(id: string) {
     db.close();
   }
 }
-async function entries(
-  table: "content" | "posts" = "content",
-): Promise<Record<string, Entry>> {
+type Table = "content" | "posts";
+type RecordsByKey = Record<string, Entry>;
+type ReadMode = "public" | "live";
+
+// Only public content and posts are eligible. Never cache inbox or auth reads.
+const snapshots = new Map<Table, { records: RecordsByKey; expires: number }>();
+
+async function readEntries(
+  table: Table,
+): Promise<RecordsByKey> {
   if (usesRedis()) {
     const values: string[] = await redis([
       "HGETALL",
       table === "content" ? key : key + ":posts",
     ]);
-    return Object.fromEntries(
-      values.flatMap((field, i) =>
-        i % 2 ? [] : [[field, JSON.parse(values[i + 1])]],
-      ),
-    );
+    if (!Array.isArray(values) || values.length % 2 !== 0)
+      throw new StorageUnavailable("invalid hash");
+    try {
+      const records: RecordsByKey = Object.fromEntries(
+        values.flatMap((field, i) =>
+          i % 2 ? [] : [[field, JSON.parse(values[i + 1])]],
+        ),
+      );
+      snapshots.set(table, { records, expires: Date.now() + 15 * 60_000 });
+      return records;
+    } catch {
+      throw new StorageUnavailable("invalid content");
+    }
   }
   if (!existsSync(join(directory, "portfolio.sqlite"))) return {};
   const db = await database();
@@ -160,6 +202,18 @@ async function entries(
     db.close();
   }
 }
+const entries = cache(async (table: Table, mode: ReadMode): Promise<RecordsByKey> => {
+  try {
+    return await readEntries(table);
+  } catch (error) {
+    if (!(error instanceof StorageUnavailable) || mode === "live") throw error;
+    const snapshot = snapshots.get(table);
+    const recent = snapshot && snapshot.expires > Date.now();
+    console.warn("Portfolio read failed", table, error.reason, recent ? "using snapshot" : "using bundled content");
+    return recent ? snapshot.records : {};
+  }
+});
+
 export async function saveEntry(
   field: string,
   value: Entry,
@@ -175,6 +229,7 @@ export async function saveEntry(
       field,
       body,
     ]);
+    if (saved || !createOnly) snapshots.delete(table);
     if (createOnly && !saved) throw new Error("This project already exists");
     return;
   }
@@ -215,10 +270,10 @@ function availableImages(project: Project): Project {
   };
 }
 
-export const getPortfolio = cache(async () => {
+export const getPortfolio = cache(async (mode: ReadMode = "public") => {
   // Read the current owner edits once per request, including on self-hosted SQLite.
   await connection();
-  const records = await entries();
+  const records = await entries("content", mode);
   const collection = new Map(seeds.map((p) => [p.slug, p]));
   for (const [field, value] of Object.entries(records)) {
     if (field.startsWith("project-") && "slug" in value) {
@@ -262,11 +317,17 @@ export const getPortfolio = cache(async () => {
   };
 });
 
-export const getJournal = cache(async () => {
+export const getJournal = cache(async (mode: ReadMode = "public") => {
   await connection();
   const posts = new Map(originals.map((article) => [article.slug, article]));
-  for (const item of Object.values(await entries("posts"))) {
-    if ("content" in item) posts.set(item.slug, item);
+  for (const item of Object.values(await entries("posts", mode))) {
+    if ("content" in item) {
+      const seed = posts.get(item.slug);
+      // Upgrade a saved copy of a bundled cover without replacing owner artwork.
+      posts.set(item.slug, seed && item.image === "/images/journal/" + item.slug + ".png"
+        ? { ...item, image: seed.image, imageAlt: seed.imageAlt }
+        : item);
+    }
   }
   const articles = [...posts.values()]
     .reverse()

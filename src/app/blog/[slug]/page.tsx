@@ -1,3 +1,5 @@
+import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { PageSchema } from "@/components/site/schema";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -44,15 +46,14 @@ export default async function ArticlePage({ params }: Context) {
   if (!article) notFound();
 
   const schema = {
-    "@context": "https://schema.org",
     "@type": "BlogPosting",
     mainEntityOfPage: new URL("/blog/" + slug, siteUrl).href,
     headline: article.title,
     description: article.shortDesc,
-    author: { "@type": "Person", name: article.author, url: new URL("/author/" + article.authorSlug, siteUrl).href },
+    author: { "@type": "Person", "@id": siteUrl.href + "#person", name: article.author, url: new URL("/author/" + article.authorSlug, siteUrl).href },
     datePublished: article.date,
     dateModified: article.updatedAt || article.date,
-    image: new URL(article.image, siteUrl).href,
+    image: { "@type": "ImageObject", contentUrl: new URL(article.image, siteUrl).href, caption: article.imageAlt },
   };
   const more = articles
     .filter((item) => item.slug !== slug)
@@ -65,10 +66,8 @@ export default async function ArticlePage({ params }: Context) {
 
   return (
     <article className="shell inner-page journal-article">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <Link href="/blog" className="back-link">
-        ← Journal
-      </Link>
+      <PageSchema path={"/blog/" + slug} name={article.title} entity={schema} />
+      <Breadcrumbs parent="Journal" href="/blog" title={article.title} />
       <PageHeading label={article.category} title={article.title}>
         <p>{article.shortDesc}</p>
       </PageHeading>
@@ -82,7 +81,7 @@ export default async function ArticlePage({ params }: Context) {
       </p>
       <figure className="article-image">
         <Image
-          unoptimized
+          unoptimized={!article.image.endsWith("-v2.webp")}
           src={article.image}
           alt={article.imageAlt || ""}
           fill
@@ -90,9 +89,17 @@ export default async function ArticlePage({ params }: Context) {
           sizes="(max-width: 1100px) 94vw, 1050px"
         />
       </figure>
+      {article.content.filter(section => section.heading).length >= 3 && (
+        <nav className="article-contents" aria-label="On this page">
+          <strong>On this page</strong>
+          <ol>{article.content.map((section, index) => section.heading && (
+            <li key={index}><a href={"#section-" + index}>{section.heading}</a></li>
+          ))}</ol>
+        </nav>
+      )}
       <div className="article-body">
         {article.content.map((section, index) => (
-          <section key={index}>
+          <section key={index} id={"section-" + index}>
             {section.heading && <h2>{section.heading}</h2>}
             {section.subheading && <h3>{section.subheading}</h3>}
             {section.image && (

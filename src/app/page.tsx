@@ -1,3 +1,4 @@
+import { PageSchema } from "@/components/site/schema";
 import type { CSSProperties } from "react";
 import { getPortfolio } from "@/lib/portfolio-content";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -14,10 +15,11 @@ export default async function Home() {
 
   return (
     <>
+      <PageSchema path="/" name="Shivam | Web design and development" />
       <section className="shell hero" aria-labelledby="home-heading">
         <div className="hero-inner">
           <div className="hero-visual">
-            <h1 id="home-heading" className="hero-name" aria-label={profile.displayName + " — " + site.role}>
+            <h1 id="home-heading" className="hero-name" aria-label={profile.displayName + " — Web designer and " + site.role}>
               {[...profile.displayName].map((letter, index) => (
                 <span key={index} aria-hidden="true" style={{ "--offset": index * 50 + "ms" } as CSSProperties}>{letter}</span>
               ))}

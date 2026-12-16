@@ -1,3 +1,4 @@
+import { PageSchema } from "@/components/site/schema";
 import Link from "next/link";
 import { PageHeading } from "@/components/motion/title";
 import { pageMetadata } from "@/lib/metadata";
@@ -11,6 +12,7 @@ export const metadata = pageMetadata(
 export default function TermsPage() {
   return (
     <article className="shell inner-page">
+      <PageSchema path="/terms" name="Terms" />
       <PageHeading label="Site information" title="Terms for using this portfolio" />
       <div className="policy detail-prose">
         <section><h2>Portfolio examples</h2><p>This site shows my work, services and writing. Projects marked as concepts illustrate design and development decisions. Linked repositories have their own licences.</p></section>

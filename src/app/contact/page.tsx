@@ -1,3 +1,4 @@
+import { PageSchema } from "@/components/site/schema";
 import { getPortfolio } from "@/lib/portfolio-content";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,7 +10,7 @@ import { availability } from "@/data/profile";
 import { pageMetadata } from "@/lib/metadata";
 import "../services/offers.css";
 export const metadata = pageMetadata(
-  "Contact Shivam about a web project | Design & development",
+  "Contact Shivam | Website Design & Development Enquiries",
   "Share the site or app you need, your timing and any links you have. Send a four-step enquiry or email me directly if you prefer.",
   "/contact",
 );
@@ -31,6 +32,7 @@ export default async function ContactPage({
     offers.find((o) => o.id === selectedService || o.slug === selectedService)?.id || "";
   return (
     <section className="shell inner-page brief-page">
+      <PageSchema path="/contact" type="ContactPage" name="Contact Shivam" />
       <div className="brief-layout">
         <header className="brief-aside">
           <small>CONTACT　/　{availability().label}</small>
