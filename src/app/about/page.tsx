@@ -1,28 +1,30 @@
+import { ContactVideo } from "../contact/contact-video";
 import { PageSchema } from "@/components/site/schema";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatedWords } from "@/components/motion/title";
-import { GuideDownload } from "@/components/sections/portfolio";
-import { availability, profile } from "@/data/profile";
+import { ContentBlocks } from "@/components/journal/content-blocks";
+import "../blog/article.css";
+import { availability } from "@/data/profile";
 import { getPortfolio } from "@/lib/portfolio-content";
 
-import { skills } from "@/data/services";
+
 import { pageMetadata } from "@/lib/metadata";
 import "./about.css";
 
 export async function generateMetadata() {
   const { aboutPage } = await getPortfolio();
-  return pageMetadata("About Shivam | UI/UX designer & web developer", "See how I turn a Figma prototype into a working interface and check navigation, keyboard use, error states and performance before launch.", "/about", aboutPage.portrait);
+  return pageMetadata(aboutPage.seoTitle, aboutPage.seoDescription, "/about", aboutPage.portrait);
 }
 export default async function AboutPage() {
-  const { projects, site, aboutPage: a } = await getPortfolio();
+  const { projects, site, media, aboutPage: a } = await getPortfolio();
   const { principles, gallery } = a;
-  const status = availability();
+  const status = availability(a.status === "default" ? undefined : a.status);
 
   return (
     <article className="shell about-page">
-      <PageSchema path="/about" type="AboutPage" name="About Shivam" />
+      <PageSchema path="/about" type="AboutPage" name={a.seoTitle} />
       {/* About Introduction */}
       <header className="about-intro">
         <h1>
@@ -32,31 +34,31 @@ export default async function AboutPage() {
         <div>
           <p>{a.intro}</p>
 
-          <Link href="/contact" className="button button-dark">
-            Discuss your project
+          {a.introLabel && <Link href={a.introUrl} className="button button-dark">
+            {a.introLabel}
             <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
+          </Link>}
         </div>
       </header>
 
       {/* Profile Image */}
       <figure className="about-stage">
         <figcaption>
-          <strong>{profile.displayName}</strong>
+          <strong>{a.displayName}</strong>
 
-          <span>{site.role}</span>
+          <span>{a.roleOverride || site.role}</span>
 
-          <Link className="text-link" href="/works">
-            Browse all {projects.length} projects
+          {a.worksLabel && <Link className="text-link" href={a.worksUrl}>
+            {a.worksLabel.replaceAll("{count}",String(projects.length))}
             <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
+          </Link>}
         </figcaption>
 
         <div className="about-frame">
           <Image
             unoptimized={!a.portrait.startsWith("/images/")}
             src={a.portrait}
-            alt={`Portrait of ${profile.displayName}`}
+            alt={a.portraitAlt || `Portrait of ${a.displayName}`}
             fill
             preload
             sizes="(max-width: 760px) 92vw, (max-width: 1500px) 72vw, 1040px"
@@ -71,35 +73,38 @@ export default async function AboutPage() {
         </h2>
 
         <div data-reveal>
-          <p>{site.about}</p>
+          <p>{a.bioOverride || site.about}</p>
 
           <p>{a.story}</p>
 
           <div className="actions">
-            <Link className="text-link" href="/services">
-              Explore services
+            {a.serviceLabel && <Link className="text-link" href={a.serviceUrl}>
+              {a.serviceLabel}
               <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-
-            <Link className="text-link" href="/works/tempo-room">View the booking concept ↗</Link>
-            <GuideDownload />
+            </Link>}
+            {a.projectLabel && <Link className="text-link" href={a.projectUrl}>{a.projectLabel} ↗</Link>}
+            {a.guideLabel && <a className="button button-outline" href={a.guideOverride || media.guide} download>
+              <Download size={17} aria-hidden /> {a.guideLabel}
+            </a>}
           </div>
         </div>
       </section>
 
       {/* Skills and Toolkit */}
-      <h2 className="sr-only">My toolkit</h2>
+      {a.skills.length > 0 && <>
+      <h2 className="sr-only">{a.toolkitTitle}</h2>
       <div className="about-tools">
-        {skills.map((group) => (
-          <div key={group.title}>
+        {a.skills.map((group,i) => (
+          <div key={i}>
             <h3>{group.title}</h3>
             <p>{group.items.join(" · ")}</p>
           </div>
         ))}
       </div>
 
+      </>}
       {/* Work Principles */}
-      <section
+      {principles.length > 0 && <section
         className="about-principles"
         aria-labelledby="about-principles-title"
       >
@@ -112,7 +117,7 @@ export default async function AboutPage() {
           {principles.map(({ label, title, detail }, index) => (
             <li key={index} data-about-principle>
               <p className="about-principle-label">
-                <span aria-hidden="true">0{index + 1} / 04</span>
+                <span aria-hidden="true">{String(index+1).padStart(2,"0")} / {String(principles.length).padStart(2,"0")}</span>
                 {label}
               </p>
 
@@ -132,25 +137,25 @@ export default async function AboutPage() {
             </li>
           ))}
         </ol>
-      </section>
+      </section>}
 
-      <section className="about-story" data-reveal>
-        <h2>A design decision up close</h2>
+      {a.spotlightTitle && <section className="about-story" data-reveal>
+        <h2>{a.spotlightTitle}</h2>
         <div>
-          <p>What happens when a saved place moves to a different day? In the Wayfind concept, a traveller can use move controls alongside dragging. I would test both paths with the same itinerary.</p>
-          <Link className="text-link" href="/works/wayfind">Explore Wayfind ↗</Link>
+          {a.spotlightText && <p>{a.spotlightText}</p>}
+          {a.spotlightLabel && <Link className="text-link" href={a.spotlightUrl}>{a.spotlightLabel} ↗</Link>}
         </div>
-      </section>
+      </section>}
 
       {/* Project Gallery */}
-      <section aria-labelledby="about-gallery-title">
+      {gallery.length > 0 && <section aria-labelledby="about-gallery-title">
         <div className="about-section-heading" data-reveal>
           <h2 id="about-gallery-title">{a.galleryTitle}</h2>
 
-          <Link className="text-link" href="/works/fieldnotes">
-            Explore the Fieldnotes concept
+          {a.galleryLabel && <Link className="text-link" href={a.galleryUrl}>
+            {a.galleryLabel}
             <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
+          </Link>}
         </div>
 
         <div className="about-gallery" data-layout={a.layout}>
@@ -173,7 +178,11 @@ export default async function AboutPage() {
             </figure>
           ))}
         </div>
-      </section>
+      </section>}
+
+      {a.blocks.length > 0 && <div className="article-body about-blocks">
+        <ContentBlocks sections={a.blocks} />
+      </div>}
 
       {/* Contact Section */}
       <section className="about-contact" aria-labelledby="about-contact-title">
@@ -183,24 +192,27 @@ export default async function AboutPage() {
             <em>{a.contactTitle.split(" ").at(-1)}</em>
           </h2>
 
-          <Link className="button button-light" href="/contact">
-            Send a project brief
+          {a.contactLabel && <Link className="button button-light" href={a.contactUrl}>
+            {a.contactLabel}
             <ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
+          </Link>}
 
-          <span className="status" data-status={status.status}>
-            {status.label}
-          </span>
+          {a.status !== "hidden" && <span className="status" data-status={status.status}>
+            {a.statusLabel || status.label}
+          </span>}
         </div>
 
         <figure data-image-reveal>
           <Image
             unoptimized={!a.contactImage.startsWith("/images/")}
             src={a.contactImage}
-            alt=""
+            alt={a.contactAlt}
             fill
             sizes="(max-width: 760px) 93vw, 43vw"
           />
+          {a.contactMode === "video" && a.contactVideo && (
+            <ContactVideo key={a.contactVideo} src={a.contactVideo} />
+          )}
         </figure>
       </section>
     </article>

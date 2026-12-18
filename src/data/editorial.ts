@@ -1,6 +1,11 @@
+import { skills } from "./services";
+import type { ArticleSection } from "./articles";
 import { offers } from "./offers";
 import { profile } from "./profile";
 export const defaultMedia = {
+  nextMode: "image",
+  nextImage: "",
+  nextVideo: "",
   heroImage: "/images/profile/hero-portrait.webp",
   guide: profile.guide,
   discoverImage: "/images/process/discover.webp",
@@ -70,6 +75,38 @@ const gallery = [
 ];
 
 export const defaultAbout = {
+  seoTitle: "About Shivam | UI/UX designer & web developer",
+  seoDescription: "See how I turn a Figma prototype into a working interface and check navigation, keyboard use, error states and performance before launch.",
+  introLabel: "Discuss your project",
+  introUrl: "/contact",
+  displayName: profile.displayName,
+  roleOverride: "",
+  portraitAlt: "",
+  worksLabel: "Browse all {count} projects",
+  worksUrl: "/works",
+  bioOverride: "",
+  serviceLabel: "Explore services",
+  serviceUrl: "/services",
+  projectLabel: "View the booking concept",
+  projectUrl: "/works/tempo-room",
+  guideLabel: "Services & pricing (PDF)",
+  guideOverride: "",
+  toolkitTitle: "My toolkit",
+  skills,
+  spotlightTitle: "A design decision up close",
+  spotlightText: "What happens when a saved place moves to a different day? In the Wayfind concept, a traveller can use move controls alongside dragging. I would test both paths with the same itinerary.",
+  spotlightLabel: "Explore Wayfind",
+  spotlightUrl: "/works/wayfind",
+  galleryLabel: "Explore the Fieldnotes concept",
+  galleryUrl: "/works/fieldnotes",
+  blocks: [] as ArticleSection[],
+  contactMode: "image",
+  contactVideo: "",
+  contactAlt: "",
+  contactLabel: "Send a project brief",
+  contactUrl: "/contact",
+  statusLabel: "",
+  status: "default",
   bio: profile.about,
   homeTitle: "I work on both",
   homeSubtitle: "sides of the screen.",

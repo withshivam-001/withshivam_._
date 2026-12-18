@@ -28,11 +28,15 @@ const groups = [
     "Still planning",
   ],
 ];
+import type { ContactPageContent } from "@/data/contact-page";
+
 export function ContactForm({
+  copy,
   initialService,offers,
   mode,
   contactEmail,
 }: {
+  copy:Pick<ContactPageContent,"formHeadings" | "buttons" | "serviceHint" | "scopeHint" | "reviewHint">;
   offers:{id:string;slug:string;title:string;help:string}[];
   contactEmail: string;
   initialService: string;
@@ -183,19 +187,12 @@ export function ContactForm({
       </small>
       <div key={step} className="brief-stage">
         <h2 ref={heading} tabIndex={-1}>
-          {
-            [
-              "What do you need help with?",
-              "What are you planning?",
-              "How can I reach you?",
-              "Does everything look right?",
-            ][step]
-          }
+          {copy.formHeadings[step]}
         </h2>
         {step === 0 && (
           <>
             <p>
-              Choose as many services as you need, or continue if you’re unsure.
+              {copy.serviceHint}
             </p>
             <div className="brief-options">
               {offers.map((o) => (
@@ -218,7 +215,7 @@ export function ContactForm({
             </div>
           </>
         )}
-        {step === 1 && <p>A rough idea is fine. You can skip any of these questions.</p>}
+        {step === 1 && <p>{copy.scopeHint}</p>}
         {step === 1 &&
           groups.map(([label, ...options], i) => (
             <fieldset key={label}>
@@ -320,7 +317,7 @@ export function ContactForm({
           </>
         )}
       </div>
-      {step === 3 && <p className="brief-privacy">I’ll use these details to review your enquiry and reply by email.</p>}
+      {step === 3 && <p className="brief-privacy">{copy.reviewHint}</p>}
       <div className="contact-trap" aria-hidden>
         <label>
           Leave empty
@@ -340,14 +337,14 @@ export function ContactForm({
         )}
         <button className="offer-action" disabled={pending} type="submit">
           {step < 3
-            ? ["Project scope", "Your details", "Review enquiry"][step]
+            ? copy.buttons[step]
             : pending
               ? "Sending…"
               : mode === "disabled"
                 ? "Open email draft"
                 : mode === "outbox"
                   ? "Save test enquiry"
-                  : "Send enquiry"}{" "}
+                  : copy.buttons[3]}{" "}
           <b aria-hidden>↗</b>
         </button>
       </div>

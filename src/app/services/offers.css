@@ -121,3 +121,27 @@
   .brief-next-photo { aspect-ratio: 4 / 3; }
   .brief-next-steps li { padding-left: 1.75rem; }
 }
+
+
+.brief-next[data-video=true] {
+  width:min(88vw,1152px);
+  max-width:100%;
+  margin-inline:auto;
+  align-items:start;
+}
+.brief-next-visual { min-width:0 }
+.brief-next[data-video=true] .brief-next-photo {
+  aspect-ratio:auto; max-height:none; border-radius:20px;
+}
+.brief-next[data-video=true] .brief-next-photo img { scale:1 }
+.brief-next[data-video=true] .contact-loop {
+  position:relative; z-index:1; display:block;
+  width:100%; height:auto; aspect-ratio:auto 16 / 9;
+}
+.brief-next[data-video=true] .brief-next-steps { margin-top:0 }
+@media(min-width:801px) {
+  .brief-next[data-video=true] { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:6vw }
+}
+@media(max-width:1050px) {
+  .brief-next[data-video=true] .brief-next-photo { border-radius:14px }
+}

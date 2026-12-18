@@ -21,8 +21,7 @@ const availabilityLabels = {
   unavailable: "Currently unavailable",
 } as const;
 
-export function availability() {
-  const status = process.env.PORTFOLIO_AVAILABILITY;
+export function availability(status = process.env.PORTFOLIO_AVAILABILITY) {
   if (status === "available" || status === "limited" || status === "unavailable") {
     return { status, label: availabilityLabels[status] };
   }

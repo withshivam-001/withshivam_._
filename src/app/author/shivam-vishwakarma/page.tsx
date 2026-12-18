@@ -27,7 +27,7 @@ export default async function AuthorPage() {
       <section className="reading-paths">
         <h2>Start with these guides</h2>
         <ul>
-          <li><Link href="/blog/designing-for-accessibility-a-practical-guide-for-ui-ux-designer">How to check a form for accessibility ↗</Link></li>
+          <li><Link href="/blog/booking-recovery">What happens when a booking falls through? ↗</Link></li>
           <li><Link href="/blog/figma-for-beginners-complete-guide">Design your first booking card in Figma ↗</Link></li>
           <li><Link href="/blog/building-your-first-mern-stack-project-step-by-step">Your first MERN project, from task list to database ↗</Link></li>
         </ul>

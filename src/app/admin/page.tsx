@@ -7,6 +7,7 @@ import {
   Plus,
   Settings2,
   Inbox,
+  Mail,
   Images,
   PanelsTopLeft,
   UserRound,
@@ -24,7 +25,7 @@ import {
   StorageUnavailable,
 } from "@/lib/portfolio-content";
 import { logout } from "./actions";
-import { Editor, LoginForm } from "./forms";
+import { LoginForm } from "./forms";
 import "./admin.css";
 
 export const metadata = {
@@ -95,21 +96,20 @@ async function renderAdmin({
     );
   }
 
-  const { projects, site, aboutPage, media, panels } = await getPortfolio("live");
+  const { projects, site, aboutPage, contactPage, media, panels } = await getPortfolio("live");
   const project = projects.find((item) => item.slug === query.edit);
   const links = [
-    { id: "site", name: "Site content & contact", icon: Settings2 },
-    { id: "inbox", name: "Enquiries", icon: Inbox },
-    { id: "media", name: "Photos & guide", icon: Images },
-    { id: "services", name: "Services", icon: PanelsTopLeft },
-    { id: "about", name: "About", icon: UserRound },
-    { id: "projects", name: "Projects", icon: Folder },
-    { id: "journal", name: "Journal", icon: BookOpen },
+    { id: "site", name: "Site settings", icon: Settings2, view: "/" },
+    { id: "media", name: "Media & guide", icon: Images, view: "/" },
+    { id: "about", name: "About", icon: UserRound, view: "/about" },
+    { id: "services", name: "Services", icon: PanelsTopLeft, view: "/services" },
+    { id: "contact", name: "Contact", icon: Mail, view: "/contact" },
+    { id: "projects", name: "Projects", icon: Folder, view: "/works" },
+    { id: "journal", name: "Journal", icon: BookOpen, view: "/blog" },
+    { id: "inbox", name: "Enquiries", icon: Inbox, view: "/contact" },
   ];
-  const tab =
-    project || query.new
-      ? "projects"
-      : links.find((item) => item.id === query.tab)?.id || "site";
+  const active = links.find(item => item.id === (project || query.new ? "projects" : query.tab)) ?? links[0];
+  const tab = active.id;
   const messages = tab === "inbox" ? await getEnquiries() : [];
   const posts = tab === "journal" ? (await getJournal("live")).articles : [];
   const article = posts.find((item) => item.slug === query.post);
@@ -118,19 +118,7 @@ async function renderAdmin({
   const today = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Asia/Kolkata",
   }).format(new Date());
-  const view = project
-    ? "/works/" + project.slug
-    : article
-      ? "/blog/" + article.slug
-      : tab === "services"
-        ? "/services"
-        : tab === "about"
-          ? "/about"
-          : tab === "journal"
-            ? "/blog"
-            : tab === "projects"
-              ? "/works"
-              : "/";
+  const view = project ? "/works/" + project.slug : article ? "/blog/" + article.slug : active.view;
   const title = project
     ? "Edit " + project.title
     : query.new
@@ -139,7 +127,7 @@ async function renderAdmin({
         ? article
           ? "Edit article"
           : "New article"
-        : links.find((l) => l.id === tab)?.name;
+        : active.name;
   return (
     <div className="owner owner-workspace">
       <div className="owner-bar">
@@ -200,6 +188,8 @@ async function renderAdmin({
           )}
           {tab === "inbox" ? (
             <Enquiries items={messages} />
+          ) : tab === "contact" ? (
+            <ContentEditor key="contact" tab="contact" page={contactPage} saved={saved} />
           ) : tab === "media" ? (
             <ContentEditor
               key="media"
@@ -267,12 +257,11 @@ async function renderAdmin({
               ))}
             </div>
           ) : (
-            <Editor
-              key={project?.slug || (query.new ? "new" : "site")}
-              site={tab === "site" ? site : undefined}
-              project={project}
-              saved={saved}
-            />
+            tab === "projects" ? (
+              <ContentEditor key={project?.slug || "new"} tab="projects" project={project} saved={saved} />
+            ) : (
+              <ContentEditor key="site" tab="site" site={site} saved={saved} />
+            )
           )}
         </section>
       </div>

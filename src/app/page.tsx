@@ -1,7 +1,9 @@
 import { PageSchema } from "@/components/site/schema";
 import type { CSSProperties } from "react";
-import { getPortfolio } from "@/lib/portfolio-content";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { BlogSpotlight } from "@/components/journal/blog-spotlight";
+import { shuffled } from "@/lib/shuffle";
+import { getJournal, getPortfolio } from "@/lib/portfolio-content";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { HomeSections } from "@/components/sections/home-sections";
 import { Avatar } from "@/components/three/avatar";
@@ -10,7 +12,8 @@ import { ProjectShowcase } from "@/components/work/project-showcase";
 import { availability, profile } from "@/data/profile";
 
 export default async function Home() {
-  const {projects,site,media}=await getPortfolio();
+  const [{ projects, site, media }, { summaries }] = await Promise.all([getPortfolio(), getJournal()]);
+  const covers = shuffled(summaries).map(({ image, imageAlt, title }) => ({ image, alt: imageAlt || title }));
   const status = availability();
 
   return (
@@ -35,7 +38,7 @@ export default async function Home() {
               <a href="#selected-work" className="hero-contact">Explore my work</a>
             </div>
           </div>
-          <aside className="hero-panel" aria-label="Introduction and services">
+          <aside className="hero-panel" aria-label="Introduction and blog">
             <nav className="hero-panel-nav" aria-label="Explore the portfolio">
               <Link href="/works">Work</Link>
               <Link href="/about">About</Link>
@@ -51,16 +54,7 @@ export default async function Home() {
               </ul>
             </div>
             <div className="hero-panel-bottom">
-              <div className="hero-cv">
-                <p className="eyebrow">Business guide</p>
-                <div className="hero-cv-card">
-                  <div className="hero-cv-profile">
-                    <div><strong>Services &amp; pricing</strong><p>What I build and how to budget</p></div>
-                  </div>
-                  <a className="hero-resume-download" href={media.guide} download>Download guide (PDF) <span><ArrowRight size={18} aria-hidden /></span></a>
-                </div>
-                <Link href="/services" className="hero-resume">Explore services</Link>
-              </div>
+              <BlogSpotlight covers={covers} />
               <div className="hero-panel-meta">
                 <span className="status hero-status" data-status={status.status}>{status.label}</span>
                 <Link href="/contact">Send a brief</Link>

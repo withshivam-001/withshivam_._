@@ -1,5 +1,8 @@
 "use server";
 
+import { contactPath, contactManifest } from "@/lib/contact-video";
+import { layouts, animations, type Layout, type Animation } from "@/data/block-layouts";
+import type { ArticleSection } from "@/data/articles";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { authenticate, endSession, isOwner } from "@/lib/owner";
@@ -9,6 +12,7 @@ import { stat } from "node:fs/promises";
 import { join } from "node:path";
 import {
   hasMedia,
+  mediaId,
   getJournal,
   getPortfolio,
   saveEntry,
@@ -35,6 +39,25 @@ function field(form: FormData, name: string, max: number, required = true) {
   if (value.length > max)
     throw new FieldError("Shorten " + name + " to " + max + " characters.");
   return value;
+}
+
+function itemIds(form: FormData, prefix: string, limit = 24) {
+  const ids = form.getAll(prefix + "item").map(String);
+  if (ids.length > limit) throw new FieldError(`Use up to ${limit} items per group.`);
+  if (ids.some(id => !/^\d{1,5}$/.test(id)) || new Set(ids).size !== ids.length)
+    throw new FieldError("Invalid item order. Refresh the editor and try again.");
+  return ids.map(id => prefix + id + "-");
+}
+
+// Keep the stored structure and link targets. Only editable text may change.
+function editText(form: FormData, path: string, source: unknown): unknown {
+  if (Array.isArray(source)) return source.map((v,i)=>editText(form,path+"-"+i,v));
+  if (source && typeof source === "object") {
+    return Object.fromEntries(Object.entries(source).map(([key,v])=>[
+      key, ["type","variant","href","state"].includes(key) ? v : editText(form,path+"-"+key,v)
+    ]));
+  }
+  return typeof source === "string" && form.has(path) ? field(form,path,6000,false) : source;
 }
 
 function webUrl(value: string) {
@@ -83,6 +106,76 @@ function saveError(error: unknown) {
     : "Publish failed. Check your content storage and try again.";
 }
 
+async function readBlocks(form: FormData, previous?: ArticleSection[], optionalBlocks = false) {
+  const indexes = form.getAll("section").map(String);
+  if (
+    (!optionalBlocks && !indexes.length) ||
+    indexes.length > 30 ||
+    new Set(indexes).size !== indexes.length ||
+    indexes.some((i) => !/^\d{1,4}$/.test(i))
+  )
+    throw new FieldError("Check the block list. The maximum is 30 blocks.");
+  return Promise.all(
+    indexes.map(async (index, i) => {
+      const old = previous?.[Number(index)];
+      const optional = (name: string, max: number) =>
+        field(form, index + "-" + name, max, false);
+      const image = optional("image", 800);
+      const layout = (optional("layout", 30) || "standard") as Layout;
+      const animation = (optional("animation", 20) || "none") as Animation;
+      if (!Object.hasOwn(layouts,layout) || !Object.hasOwn(animations,animation))
+        throw new FieldError("Choose a valid layout and animation.");
+      const items = layout === "cards" || layout === "gallery"
+        ? await Promise.all(itemIds(form,index+"-").map(async pre => {
+          const src = field(form,pre+"image",800,layout==="gallery");
+          const tone = field(form,pre+"tone",10,false);
+          return {
+            image:src ? await asset(src) : undefined,
+            alt:field(form,pre+"alt",240,false),
+            title:field(form,pre+"title",120,layout==="cards"),
+            body:field(form,pre+"body",420,false),
+            label:field(form,pre+"label",50,false),
+            tone:tone === "light" ? "light" as const : "dark" as const,
+          };
+        })) : undefined;
+      if (items && !items.length) throw new FieldError("Add an item to block " + (i+1) + " or remove the block.");
+      const removed = form.getAll(index+"-removeElement");
+      const elements = old?.elements?.flatMap((element,n) => removed.includes(String(n)) ? [] :
+        [editText(form,index+"-element-"+n,element) as typeof element]);
+      const section = {
+        ...old, layout, animation, items, elements,
+        heading: optional("heading", 250),
+        subheading: optional("subheading", 320),
+        text: optional("text", 30000),
+        description: optional("description", 6000),
+        bulletPoints: optional("bullets", 9000)
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean),
+        image: image ? await asset(image) : undefined,
+        imageAlt: image ? optional("imageAlt", 240) : undefined,
+      };
+      if (
+        !items?.length && !elements?.length &&
+        !section.heading &&
+        !section.subheading &&
+        !section.text &&
+        !section.description &&
+        !section.bulletPoints.length &&
+        !image &&
+        !old?.code &&
+        !old?.tips &&
+        !old?.remarks &&
+        !old?.tools
+      )
+        throw new FieldError(
+          "Section " + (i + 1) + " is empty. Add content or remove it.",
+        );
+      return section;
+    }),
+  );
+}
+
 export async function publishProject(form: FormData) {
   if (!(await isOwner())) redirect("/admin?error=expired");
   const editing = String(form.get("editing") || "");
@@ -108,27 +201,21 @@ export async function publishProject(form: FormData) {
           .filter(Boolean),
       ),
     ];
+    if (!form.has("screensEditor")) throw new FieldError("Refresh the project editor and try again.");
     const gallery = await Promise.all(
-      field(form, "gallery", 10000, false)
-        .split(/\r?\n/)
-        .filter((s) => s.trim())
-        .map(async (line) => {
-          const [src, ...parts] = line.split("|");
-          const alt = parts.join("|").trim();
-          if (!alt)
-            throw new FieldError(
-              "Each gallery image needs a caption after the | symbol.",
-            );
-          return { src: await asset(src.trim()), alt };
-        }),
+      itemIds(form, "screen-", Infinity).map(async pre => ({
+        src: await asset(field(form, pre + "image", 800)),
+        alt: field(form, pre + "alt", 1000),
+      })),
     );
+    if (gallery.reduce((sum, img) => sum + img.src.length + img.alt.length + 2, 0) > 10000)
+      throw new FieldError("Shorten the gallery descriptions or remove some images.");
     await saveEntry(
       "project-" + slug,
       {
         ...existing,
         kind: form.get("kind") === "concept" ? "concept" : "documented",
         collection: field(form, "collection", 80, false) || undefined,
-        captions: existing?.screenshots?.every((img,i) => img.src === gallery[i]?.src && img.alt === gallery[i]?.alt) ? existing?.captions : undefined,
         headline: field(form, "headline", 180, false) || undefined,
         seoTitle: field(form, "seoTitle", 180, false) || undefined,
         seoDescription: field(form, "seoDescription", 320, false) || undefined,
@@ -147,6 +234,7 @@ export async function publishProject(form: FormData) {
         coverAlt: field(form, "coverAlt", 240),
         live: webUrl(field(form, "live", 500, false)) || undefined,
         screenshots: gallery,
+        blocks: form.has("blockEditor") ? await readBlocks(form, existing?.blocks, true) : existing?.blocks,
       },
       !editing,
     );
@@ -189,14 +277,66 @@ export async function changeReadStatus(form: FormData) {
   revalidatePath("/admin");
 }
 
+async function readVideoChoice(form: FormData, prefix: "next" | "contact") {
+  const mode = field(form, prefix + "Mode", 10);
+  if (mode !== "image" && mode !== "video") throw new FieldError("Select image or video.");
+  const video = field(form, prefix + "Video", 800, false);
+  if (mode === "video" && !video) throw new FieldError("Upload a video or choose Image.");
+  const contactFile = contactPath.exec(video);
+  if (contactFile) {
+    if (prefix !== "next" || !await contactManifest(contactFile[1]))
+      throw new FieldError("This video is available only for the Contact page.");
+  } else if (video) {
+    const uploaded = /^\/portfolio-media\/([a-f0-9]{64})\.(mp4|webm)$/.exec(video);
+    const valid = uploaded
+      ? await hasMedia(mediaId(uploaded[1], uploaded[2] as "mp4" | "webm"))
+      : /^\/videos\/[\w/ -]+\.(mp4|webm)$/i.test(video) &&
+        (await stat(join(process.cwd(), "public", video)).catch(() => null))?.isFile();
+    if (!valid) throw new FieldError("Upload an MP4 or WebM, or check the /videos/ file path.");
+  }
+  return { mode, video };
+}
+
+function panelLink(form: FormData, name: string) {
+  const value = field(form, name + "Url", 800, false);
+  if (!value && !field(form, name + "Label", 180, false)) return "";
+  if (/^\/(?![\/\\])/.test(value) && !/[\r\n\t\\]/.test(value)) return value;
+  if (/^https:\/\//i.test(value) && URL.canParse(value)) return value;
+  throw new FieldError("Use a /page path or an HTTPS address for the " + name + " link.");
+}
+
 export async function publishPanel(form: FormData) {
   if (!(await isOwner())) redirect("/admin?error=expired");
   const panel = String(form.get("panel"));
   const f = (name: string, max = 180) => field(form, name, max);
   const image = (name: string) => asset(f(name, 800));
   try {
-    if (panel === "media") {
+    if (panel === "contact") {
+      const { mode:nextMode, video:nextVideo } = await readVideoChoice(form,"next");
+      const opt = (name:string,max=180) => field(form,name,max,false);
+      const nextImage = opt("nextImage",800);
+      const steps = itemIds(form,"step-").map(pre=>({
+        when:f(pre+"when",100), title:f(pre+"title"), copy:f(pre+"copy",900),
+      }));
+      if (!steps.length) throw new FieldError("Add at least one timeline step.");
+      await saveEntry("contact", {
+        label:f("label",80), availability:opt("availability",100),
+        heading:f("heading"), intro:f("intro",1500), start:f("start",80),
+        email:opt("email",254) ? email(form,"email") : "",
+        question:f("question"), answer:f("answer",900),
+        guideLabel:opt("guideLabel"), briefLabel:opt("briefLabel"), briefUrl:panelLink(form,"brief"),
+        privacyLabel:opt("privacyLabel"), privacyUrl:panelLink(form,"privacy"),
+        formHeadings:Array.from({length:4},(_,i)=>f("formHeading"+i)),
+        buttons:Array.from({length:4},(_,i)=>f("button"+i,80)),
+        serviceHint:f("serviceHint",600), scopeHint:f("scopeHint",600), reviewHint:f("reviewHint",600),
+        nextHeading:f("nextHeading"), nextMode, nextVideo,
+        nextImage:nextImage ? await asset(nextImage) : "", nextAlt:opt("nextAlt",240),
+        steps, seoTitle:f("seoTitle"), seoDescription:f("seoDescription",320),
+      });
+    } else if (panel === "media") {
+      const { media } = await getPortfolio("live");
       await saveEntry("media", {
+        ...media,
         heroImage: await image("heroImage"),
         guide: await asset(f("guide", 800), true),
         discoverImage: await image("discoverImage"),
@@ -245,19 +385,48 @@ export async function publishPanel(form: FormData) {
       if (!["grid", "feature", "stacked"].includes(layout))
         throw new FieldError("Choose a gallery layout.");
       const gallery = await Promise.all(
-        a.gallery.map(async (_, i) => ({
-          image: await image("gallery" + i),
-          alt: f("alt" + i, 240),
-          caption: f("caption" + i, 120),
-          description: f("description" + i, 420),
+        itemIds(form, "about-").map(async pre => ({
+          image: await image(pre+"image"),
+          alt: f(pre+"alt", 240),
+          caption: f(pre+"title", 120),
+          description: f(pre+"body", 420),
         })),
       );
-      const principles = a.principles.map((_, i) => ({
-        label: f("label" + i, 70),
-        title: f("title" + i),
-        detail: f("detail" + i, 600),
+      const opt = (name: string, max = 180) => field(form, name, max, false);
+      const link = (name:string) => panelLink(form,name);
+      const status = f("status", 20);
+      if (!["default","available","limited","unavailable","inquiries","hidden"].includes(status))
+        throw new FieldError("Choose an availability status.");
+      const guide = opt("guideOverride", 800);
+      const principles = itemIds(form, "principle-").map(pre => ({
+        label: f(pre+"label", 70),
+        title: f(pre+"title"),
+        detail: f(pre+"detail", 600),
       }));
+      const skills = itemIds(form, "skill-").map(pre => ({
+        title: f(pre+"title",100),
+        items: f(pre+"items",1000).split(/\r?\n/).map(item=>item.trim()).filter(Boolean),
+      }));
+      const closing = await readVideoChoice(form, "contact");
       await saveEntry("about", {
+        contactMode: closing.mode,
+        contactVideo: closing.video,
+        seoTitle:f("seoTitle"), seoDescription:f("seoDescription",320),
+        introLabel:opt("introLabel"), introUrl:link("intro"),
+        displayName:f("displayName",100), roleOverride:opt("roleOverride"),
+        portraitAlt:opt("portraitAlt",240),
+        worksLabel:opt("worksLabel"), worksUrl:link("works"),
+        bioOverride:opt("bioOverride",1500),
+        serviceLabel:opt("serviceLabel"), serviceUrl:link("service"),
+        projectLabel:opt("projectLabel"), projectUrl:link("project"),
+        guideLabel:opt("guideLabel"), guideOverride:guide ? await asset(guide,true) : "",
+        toolkitTitle:f("toolkitTitle"), skills,
+        spotlightTitle:opt("spotlightTitle"), spotlightText:opt("spotlightText",3000),
+        spotlightLabel:opt("spotlightLabel"), spotlightUrl:link("spotlight"),
+        galleryLabel:opt("galleryLabel"), galleryUrl:link("gallery"),
+        blocks:await readBlocks(form, a.blocks, true),
+        contactLabel:opt("contactLabel"), contactUrl:link("contact"),
+        contactAlt:opt("contactAlt",240), statusLabel:opt("statusLabel",100), status,
         bio: f("bio", 1500),
         homeTitle: f("homeTitle", 80),
         homeSubtitle: f("homeSubtitle", 180),
@@ -307,51 +476,7 @@ export async function publishArticle(form: FormData) {
       new Date(date).toISOString().slice(0, 10) !== date
     )
       throw new FieldError("Choose a valid article date.");
-    const indexes = form.getAll("section").map(String);
-    if (
-      !indexes.length ||
-      indexes.length > 30 ||
-      new Set(indexes).size !== indexes.length ||
-      indexes.some((i) => !/^\d{1,4}$/.test(i))
-    )
-      throw new FieldError("Use 1 to 30 article sections.");
-    const content = await Promise.all(
-      indexes.map(async (index, i) => {
-        const old = existing?.content[Number(index)];
-        const optional = (name: string, max: number) =>
-          field(form, index + "-" + name, max, false);
-        const image = optional("image", 800);
-        const section = {
-          ...old,
-          heading: optional("heading", 250),
-          subheading: optional("subheading", 320),
-          text: optional("text", 30000),
-          description: optional("description", 6000),
-          bulletPoints: optional("bullets", 9000)
-            .split(/\r?\n/)
-            .map((s) => s.trim())
-            .filter(Boolean),
-          image: image ? await asset(image) : undefined,
-          imageAlt: image ? optional("imageAlt", 240) : undefined,
-        };
-        if (
-          !section.heading &&
-          !section.subheading &&
-          !section.text &&
-          !section.description &&
-          !section.bulletPoints.length &&
-          !image &&
-          !old?.code &&
-          !old?.tips &&
-          !old?.remarks &&
-          !old?.tools
-        )
-          throw new FieldError(
-            "Section " + (i + 1) + " is empty. Add content or remove it.",
-          );
-        return section;
-      }),
-    );
+    const content = await readBlocks(form, existing?.content);
     const words = content
       .map((s) =>
         [
@@ -360,6 +485,7 @@ export async function publishArticle(form: FormData) {
           s.text,
           s.description,
           ...s.bulletPoints,
+          ...(s.items || []).flatMap(item => [item.title,item.body]),
         ].join(" "),
       )
       .join(" ")

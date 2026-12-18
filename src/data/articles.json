@@ -1,4 +1,5 @@
- [{
+[
+  {
     "title": "10 UI/UX terms in a studio booking example",
     "slug": "top-10-ui-ux-terms-every-designer-should-know",
     "category": "Design & accessibility",
@@ -579,11 +580,11 @@
     "category": "AI at work",
     "image": "/images/journal/10-practical-ways-to-use-ai-in-daily-life-v2.webp",
     "date": "2025-01-20",
-    "readTime": "5 min read",
+    "readTime": "6 min read",
     "shortDesc": "Explore ten everyday AI prompts for writing, planning and learning, with a verification step for each answer and practical examples.",
     "content": [
       {
-        "text": "You have a crowded inbox, a page of unfinished notes and a list of errands. An AI assistant can make a first pass at sorting or rewriting those materials, but a fluent answer can quietly change a date, omit a condition or invent a fact. The most useful everyday AI habit is to pair each prompt with a small verification step. The following ten examples use fictional or shareable information and focus on tasks where you can compare the result with an original. They are a practice routine, not an instruction to hand over private information or rely on every generated answer."
+        "text": "At 8:40 on Monday, Mira has twenty minutes to get to a client call. She pastes a made-up version of her tangled meeting notes into an assistant and asks for a tidy agenda. At the top of the answer is a deadline she almost puts in her calendar. “Send artwork Friday.”\n\nHalfway down the original notes she spots the missing words. Friday works only if the printer confirms the paper by Wednesday. The assistant has just turned a possible date into a promise.\n\nMira still wants help clearing the inbox. This time she decides what she will check before she asks each question. Try these ten exercises with invented notes you can safely share."
       },
       {
         "heading": "Writing and reading: four quick wins",
@@ -683,6 +684,10 @@
         ]
       },
       {
+        "heading": "Rebuild one morning from three scraps of information",
+        "text": "Take a blank page and write three notes. The printer can hold a slot until noon. Jo can approve the proof after lunch. A customer wants to collect on Friday. Ask for a schedule that separates confirmed events, requests and possible conflicts. Keep a copy of the notes beside the answer.\n\nA neat timetable might put approval at 1 pm and printing at 2 pm. Trace the second entry back to the notes. Nobody promised that the slot would survive lunch. One line in your revised schedule should now read “Before noon, ask whether the printer can extend the hold.”\n\nNext ask for a customer reply in two sentences. Cross out any collection date presented as certain. A usable version might say “I’m checking Friday collection with the printer. I’ll send you an update after the proof review this afternoon.” Keep that second sentence only if you own the follow-up. That last check catches commitments created by the rewrite itself."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -729,7 +734,7 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "10 practical ways to use AI in daily life safely | Shivam",
     "imageAlt": "Four draft tasks with individual review marks",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "Practise four skills for checking AI output",
@@ -762,11 +767,11 @@
     "category": "AI at work",
     "image": "/images/journal/how-small-businesses-can-integrate-ai-affordably-v2.webp",
     "date": "2025-01-25",
-    "readTime": "5 min read",
+    "readTime": "6 min read",
     "shortDesc": "Plan a low-cost AI pilot for customer support, compare drafting and review time, track errors and decide whether the workflow is worth keeping.",
     "content": [
       {
-        "text": "Imagine a small online shop where the owner answers the same restock questions every evening. A new AI tool promises to save hours, but the business cannot afford to send a wrong delivery date or promise a product that does not exist. Instead of buying a subscription on enthusiasm alone, run a small controlled experiment. The question is not whether AI can produce a convincing answer. It is whether a draft based on approved information reduces total work while keeping customer communication accurate."
+        "text": "At closing time, Dev rolls down the shutter and opens the shop inbox. Seven messages ask when a blue bag will be back. He types the same reply six times. On the seventh he notices a tiny difference. The customer wants the smaller bag, which the supplier has stopped making.\n\nA subscription that promises instant replies suddenly sounds both useful and risky. A quick draft would help him get home earlier. One wrong promise could bring a customer across town for a bag that will never arrive. He decides to spend a week testing drafts away from the live inbox."
       },
       {
         "heading": "01. Choose a narrow, repeatable task",
@@ -922,6 +927,10 @@
         ]
       },
       {
+        "heading": "Calculate the cost of the seventh reply",
+        "text": "Suppose ten manual replies take 30 minutes altogether. On a second set of equally difficult examples, preparing the catalogue takes six minutes, reviewing the drafts takes twelve and rewriting two poor answers takes eight. The apparent saving of eighteen minutes after review shrinks to four once you include preparation and corrections.\n\nWrite those numbers beside the actual mistakes. If one draft invented a delivery date, flag it separately. A four-minute saving cannot tell you whether the shop should risk that promise. Change the instructions so an unknown date triggers a request for staff review. Add a test where the catalogue lists two bags with identical names and different sizes.\n\nNow swap the sets and repeat with fresh wording. Record which preparation steps recur each day and which happen once a month. If the same missing size causes every correction, a clearer stock sheet and a saved reply may be the cheapest improvement. Test that option against the same ten questions before paying for another month."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -968,7 +977,7 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Affordable AI for small businesses: a workflow pilot | Shivam",
     "imageAlt": "Two inputs feeding a review step before an approved reply",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "Read about human review in business decisions",
@@ -1001,11 +1010,11 @@
     "category": "Design & accessibility",
     "image": "/images/journal/figma-for-beginners-complete-guide-v2.webp",
     "date": "2025-02-01",
-    "readTime": "5 min read",
+    "readTime": "6 min read",
     "shortDesc": "Build your first Figma booking card with Auto Layout, reusable components, variants, responsive testing and a simple clickable prototype.",
     "content": [
       {
-        "text": "Open Figma and imagine the smallest interface that could help a musician choose a rehearsal room. One card needs to communicate a room name, equipment, capacity, available time and the next action. That sounds easy until the name becomes longer, a slot is taken or a developer asks which spacing should remain consistent. This beginner exercise uses a single booking card to introduce the skills that make UI design reusable. You will design the content, build a flexible component and connect two meaningful states to a short prototype."
+        "text": "Nina is walking to rehearsal when a drummer sends two screenshots of available rooms. Both show a lovely wooden floor and a wall of amplifiers. She has to zoom in twice to find the hourly price. By the time she notices the first room only takes three people, she has already sent it to a band of five.\n\nOpen a blank Figma file and give Nina a better choice. Imagine she has one hand free and a minute before her train arrives. The card should let her rule out an unsuitable room before she opens the booking form."
       },
       {
         "heading": "01. Sketch the content hierarchy",
@@ -1154,6 +1163,10 @@
         ]
       },
       {
+        "heading": "Make the layout earn its flexibility",
+        "text": "Start with a 360-pixel frame and leave 16 pixels on each side. Your card has 328 pixels to work with. Give the card another 16 pixels of internal padding and the useful line length drops to 296. Put “Studio A” and “₹800 per hour” on that line. Then replace the name with “North Wing Live Recording Room”.\n\nIf the price vanishes off the edge, inspect the horizontal auto layout. Let the name fill the remaining space and wrap. Let the price hug its contents. Set the parent height to hug its children so a second line moves the equipment row down. At a narrower width, try stacking price and name. Compare the two at actual phone size.\n\nDuplicate an instance, switch it to unavailable and remove the photo. Can Nina still recognise the same room and tell why she cannot select it? Write down the first place your eye goes. If it is the empty photo frame, shrink that frame and repeat the exercise."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -1208,15 +1221,15 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Figma for beginners: design a responsive booking card | Shivam",
     "imageAlt": "A selected component with four resize handles",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "Review the Tempo Room example",
         "href": "/works/tempo-room"
       },
       {
-        "label": "How to check a form for accessibility",
-        "href": "/blog/designing-for-accessibility-a-practical-guide-for-ui-ux-designer"
+        "label": "What happens when a booking falls through?",
+        "href": "/blog/booking-recovery"
       }
     ],
     "seoDescription": "Build your first Figma booking card with Auto Layout, reusable components, variants, responsive testing and a simple clickable prototype.",
@@ -1249,11 +1262,11 @@
     "category": "Careers & projects",
     "image": "/images/journal/roadmap-to-becoming-a-successful-freelancer-v2.webp",
     "date": "2025-02-05",
-    "readTime": "4 min read",
+    "readTime": "5 min read",
     "shortDesc": "Learn how to scope your first freelance website project, write a clear proposal, agree on deliverables and hand over the finished website.",
     "content": [
       {
-        "text": "Your first freelance enquiry arrives: We need a simple website. How much will it cost? It is tempting to reply with a price, especially when you want to win your first client. But a simple website could mean three static pages, a searchable catalogue or a content management system. Before estimating anything, turn the conversation into a shared understanding of the work. This guide follows a fictional local photography studio that needs an enquiry website and shows how to define a manageable first freelance project."
+        "text": "An email lands just as Priya is packing up her laptop. A photographer likes her portfolio and wants a price for a “simple site” by morning. Priya starts writing down Home, Gallery and Contact. Then she reads the last line again. “My couples should be able to get their photos there too.”\n\nShe pictures a public gallery. The photographer pictures forty private albums with passwords, downloads and an expiry date. Their first call saves them from quoting two very different projects under the same name. Here is how Priya can turn that conversation into a first website she can actually deliver."
       },
       {
         "heading": "01. Discover the business goal",
@@ -1354,6 +1367,10 @@
         ]
       },
       {
+        "heading": "Write the paragraph both people can approve",
+        "text": "Priya opens a shared document and describes what a couple will be able to do on launch day. “A visitor can browse twelve approved photographs, read about the three packages and send a date enquiry. The studio receives the enquiry in its inbox and confirms availability by hand.” She adds the name of the person supplying the photos and the Friday they have agreed on.\n\nNow she tests the paragraph with a real question. Can a couple download their wedding album on Saturday? There is no path for that. The photographer already uses a private gallery service, so they agree to link to its sign-in page. The photographer will provide the link and check it with a test account. Building a private gallery remains a separate estimate.\n\nDuring review the photographer asks for a deposit button. Priya can point to the exact sentence that changes. She asks who takes payment and what happens if the date is unavailable. The answers determine whether they add a link, plan a booking flow or leave deposits for a later release."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -1385,7 +1402,7 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Freelance web design project scope: a beginner’s guide | Shivam",
     "imageAlt": "A project checklist with a sign-off mark",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "Read the website planning guide",
@@ -1412,11 +1429,11 @@
     "category": "Marketing & search",
     "image": "/images/journal/the-rise-of-short-form-video-marketing-v2.webp",
     "date": "2025-02-10",
-    "readTime": "4 min read",
+    "readTime": "5 min read",
     "shortDesc": "Plan a useful short product video with a clear hook, accessible captions, a matching landing page and measurable next steps.",
     "content": [
       {
-        "text": "A viewer sees a fifteen-second video about plants for rooms with little direct sunlight. The demonstration promises a helpful filter, so they tap the link. Instead of the promised plants, a generic homepage asks them to sign up for a newsletter. The clip may have earned attention, but the experience lost its purpose. Good short-form video marketing connects a useful idea to a destination that helps people act. Use this fictional plant shop example to design the video and landing page as one continuous journey."
+        "text": "Rafi watches a plant shop reel on the bus. In fifteen seconds the presenter walks from a bright window to a dim bookshelf and shows how to narrow the shop’s range. Rafi taps the link. A sale banner fills the screen. Beneath it are eighty plants arranged by popularity.\n\nHis stop arrives before he finds the filter. When the shop owner checks the post that evening, the video has plenty of views and nobody has asked about the shelf. To understand that gap, start with the moment Rafi leaves the video."
       },
       {
         "heading": "01. Choose one question worth answering",
@@ -1552,6 +1569,10 @@
         ]
       },
       {
+        "heading": "Storyboard the tap as part of the film",
+        "text": "Draw four rectangles on a page. In the first, place the shelf and write the viewer’s question above it. In the second, show the light filter opening on a phone. Use the exact filter name that appears in the shop. In the third, hold the filtered list still long enough for someone to read the first product. The fourth rectangle is a screenshot of the page the link opens.\n\nCover the first two rectangles. Can you tell which filter was applied by comparing the last two? If the video ends on “Lower light” and the site starts on “All plants”, save a link with the selection applied. Where the shop cannot do that, make a small collection page with the same title and a route back to all products.\n\nSend the draft to a friend with the sound off. Ask them to find the second plant in the clip and read its care notes. Watch where they pause. A confusing label is often easier to fix before recording the voiceover."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -1598,7 +1619,7 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Short-form video marketing: from hook to landing page | Shivam",
     "imageAlt": "A mobile video player with a playback timeline",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "Plan a product marketing test",
@@ -1631,11 +1652,11 @@
     "category": "Careers & projects",
     "image": "/images/journal/how-to-start-career-in-ui-ux-design-with-no-experience-v2.webp",
     "date": "2025-02-15",
-    "readTime": "4 min read",
+    "readTime": "5 min read",
     "shortDesc": "Create your first UI/UX case study without client experience by defining a user task, exploring alternatives, testing a prototype and documenting honest findings.",
     "content": [
       {
-        "text": "A polished mockup can show your eye for typography, but it rarely explains why a product works the way it does. If you are building your first UI/UX portfolio without client work, a small independent concept can reveal your thinking more clearly than a fictional redesign with dramatic claims. Imagine Wayfind, a trip planner in which a traveller needs to move a saved museum visit from Tuesday to Wednesday. This single task is enough to demonstrate problem framing, interaction design, prototyping and honest reflection."
+        "text": "During a portfolio review, a designer named Isha shows six polished screens from Wayfind, her fictional trip planner. A friend points at Tuesday’s museum visit and asks what happens if it rains and the traveller wants to go on Wednesday. Isha scrolls back to the beginning. None of the six screens explains that move.\n\nThat evening she takes five screenshots out of her draft. She keeps the itinerary, adds the original sketch and puts her friend’s question at the top. Now she has a story about a decision she can explain, including what she still needs to learn."
       },
       {
         "heading": "01. Write a focused problem statement",
@@ -1780,6 +1801,10 @@
         ]
       },
       {
+        "heading": "Turn a design change into a piece of evidence",
+        "text": "Put the first sketch beside the revised screen. In the sketch, moving a visit means opening Edit, changing the date and saving. The revised design puts “Move to another day” beside the visit and previews Wednesday’s schedule. Describe the trade-off beneath the images. One extra visible action takes space, but it lets someone check for a clash before changing the date.\n\nWrite a task for the next review. “The museum is closed on Tuesday. Keep your lunch plans and visit the museum on Wednesday.” Avoid naming the control. Note the first tap, whether the traveller checks Wednesday and where they look for confirmation. Ask them to show you where the visit ended up.\n\nIf you have only drawn the screens, label this a test plan. If someone has tried them, report the actual sequence and what surprised you. One observation can justify the next prototype. Claims about faster booking or higher retention would require different evidence."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -1826,7 +1851,7 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "How to write a UI/UX portfolio case study for beginners | Shivam",
     "imageAlt": "A project thumbnail beside a short case study summary",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "Study the Wayfind design concept",
@@ -1859,11 +1884,11 @@
     "category": "Design & accessibility",
     "image": "/images/journal/best-free-and-paid-tools-for-ui-ux-designers-v2.webp",
     "date": "2025-02-18",
-    "readTime": "4 min read",
+    "readTime": "5 min read",
     "shortDesc": "Compare UI/UX design tools by wireframing, prototyping, design systems, collaboration and developer handoff before choosing a free or paid plan.",
     "content": [
       {
-        "text": "A new design tool appears promising faster wireframes, smoother animation and easier collaboration. Before signing up, ask a more useful question: which part of your current project is difficult? A sketch may solve an early layout question, while a shared component library needs a different capability. This guide uses a rehearsal booking card to compare tools through the same practical exercise rather than rank software by marketing claims. The best choice depends on your workflow, collaborators, permissions and budget."
+        "text": "With twenty minutes left before a client review, Aman sends a link to his new rehearsal studio prototype. The studio manager taps it on her phone and lands on a sign-in screen. The drummer can see the design but cannot leave a comment. The developer has downloaded yesterday’s PDF.\n\nAman had spent the morning comparing animation features. The thing that delays the meeting is much simpler. Three people need three different ways to use the same booking card. Give each person a job before you decide which tools belong in the project."
       },
       {
         "heading": "01. Match capabilities to the work",
@@ -1997,6 +2022,10 @@
         ]
       },
       {
+        "heading": "Run a handoff rehearsal before buying another seat",
+        "text": "Make a tiny sample file with a room name, a rate and two time slots. Mark one unavailable. Add a note explaining what should happen if the other slot sells out while the visitor is reading. Use a fictional project so you can test sharing without exposing client work.\n\nOpen the review link from a signed-out browser on your phone. Record what a guest can see and whether they can reach the second state. Ask the manager to leave a comment on the rate. Then invite a developer with the access you intend to buy and ask them to find the spacing, export the icon and locate the unavailable state. Time the setup as well as the task.\n\nFor each failure, write down the smallest change that would solve it. A recorded walkthrough may suit someone who reviews once. A developer making weekly updates needs reliable access to the current source. Price those two arrangements separately and include the time spent keeping exports in sync."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -2047,7 +2076,7 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "How to choose UI/UX design tools for your project | Shivam",
     "imageAlt": "A fan of three design rulers joined at a pivot",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "Try a Figma booking prototype",
@@ -2084,11 +2113,11 @@
     "category": "Development",
     "image": "/images/journal/mern-stack-vs-mean-stack-which-one-is-better-v2.webp",
     "date": "2025-02-18",
-    "readTime": "4 min read",
+    "readTime": "5 min read",
     "shortDesc": "Compare MERN and MEAN using the same invoice application, including frontend architecture, routing, forms, API integration and a practical learning exercise.",
     "content": [
       {
-        "text": "Two developers are asked to build the same invoice register. One uses React; the other uses Angular. Both need to display invoices, filter by status, open details and handle an empty result. If you compare two different products, it is difficult to tell which decisions came from the framework and which came from the requirements. This guide keeps the product constant and compares the MERN and MEAN stacks through one screen. The goal is to choose a learning path based on practical trade-offs rather than declare a universal winner."
+        "text": "Two developers sit down with a spreadsheet of unpaid invoices. Each gets the same assignment. Build a register that lets the owner search for a customer, mark an invoice paid and keep working through the overdue list. One reaches for React, the other for Angular.\n\nThe first demos look almost identical. Then the owner marks the last overdue invoice paid and asks why the total still includes it. That small discrepancy gives us a much better comparison of MERN and MEAN than two screenshots could."
       },
       {
         "heading": "01. Understand what stays the same",
@@ -2247,6 +2276,10 @@
         ]
       },
       {
+        "heading": "Follow one invoice through both versions",
+        "text": "Prepare three records. River has an overdue invoice for ₹900 and a paid invoice for ₹600. Hill has an overdue invoice for ₹400. With the overdue filter active, a total labelled “Visible balance” should read ₹1,300. Search for River and it should fall to ₹900. Mark that invoice paid and the filtered list should be empty. Clear the search and Hill should reappear with ₹400 outstanding.\n\nIn React, sketch a component that owns the records, query and filter. Derive the visible rows and balance from those inputs on each render. In Angular, try a component with signals for the same inputs and computed values for the rows and balance. Keep the request to update an invoice in a separate service or function in both versions.\n\nNow force a failed save in your test setup. Check whether River comes back, the total recovers and the query survives. Compare how many places you needed to change to make that work. That is useful evidence about maintainability for the people who will own this register."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -2305,7 +2338,7 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "MERN vs MEAN stack: React and Angular compared | Shivam",
     "imageAlt": "Two contrasting application panels in one browser",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "Plan a first MERN project",
@@ -2350,11 +2383,11 @@
     "category": "Development",
     "image": "/images/journal/why-developers-are-moving-from-react-to-next-js-v2.webp",
     "date": "2025-02-20",
-    "readTime": "4 min read",
+    "readTime": "5 min read",
     "shortDesc": "Compare React and Next.js for public websites, private dashboards, routing, rendering, SEO and deployment before starting or migrating a project.",
     "content": [
       {
-        "text": "A public plant catalogue needs product pages that can be shared and found in search. A private inventory dashboard needs fast interactions with an existing API. Both may use React, yet their application requirements differ. Next.js is a framework built around React, not a replacement for React components. This guide compares those two examples to help you decide when framework conventions are useful and when a simpler React setup already meets the need."
+        "text": "A shop owner pastes a link to a new fern into a group chat. The preview shows the shop logo and the words “Plant store”. A friend opens the link and has to search for the fern again. Meanwhile the owner’s private stock screen, written with the same React components, works beautifully all day.\n\nThe developer is considering a rewrite. Before touching either screen, she writes down what each visitor needs from a fresh URL. That exercise explains where Next.js, a framework built around React, might be worth introducing."
       },
       {
         "heading": "01. Separate the library from the framework",
@@ -2474,6 +2507,10 @@
         ]
       },
       {
+        "heading": "Try a single public route first",
+        "text": "Pick a product with a stable identifier and give it an address such as `/plants/boston-fern`. Open that address in a fresh browser without visiting the shop first. Inspect the initial HTML for the plant name, description and share image metadata. Copy the URL into a second window. If you can only reach the correct plant after choosing it on the homepage, fix the route before evaluating rendering options.\n\nFor a small Next.js trial, load the product by its slug on the server and use the same record to produce the title and sharing metadata. Keep the quantity picker interactive. Change the catalogue description and check when the published page reflects the edit. Ask the owner how long an old description is acceptable and whether stock needs a fresher check at checkout.\n\nRun a different test on the dashboard. Can a signed-in employee update five quantities without losing their position? If the current screen already handles that well, leave it in place while you measure the public route."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -2528,7 +2565,7 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "React vs Next.js: when to choose a React framework | Shivam",
     "imageAlt": "A split screen showing an interface component and a page list",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "Explore full-stack development",
@@ -2569,11 +2606,11 @@
     "category": "Development",
     "image": "/images/journal/building-your-first-mern-stack-project-step-by-step-v2.webp",
     "date": "2025-02-15",
-    "readTime": "4 min read",
+    "readTime": "5 min read",
     "shortDesc": "Learn MERN stack development step by step with a task tracker, REST API, MongoDB persistence, CRUD operations and practical failure tests.",
     "content": [
       {
-        "text": "A student adds a task called Submit assignment and refreshes the browser. The task disappears. A visually complete interface is not yet a full-stack application if its information never survives a session. Build a small task tracker to understand how React, Express, Node.js and MongoDB work together. Follow a single save from input to database, then expand it into the four CRUD operations. Keep the project small enough that you can explain every request during a portfolio walkthrough."
+        "text": "At midnight a student types “Submit assignment” into a new task app. The row appears, a green tick flashes and she closes the laptop. In the morning the list is empty. She tries again, this time with the browser’s network panel open. No request leaves the page.\n\nHer first React component did exactly what she told it to do. It added an item to memory. To make the task survive breakfast, follow one save through Express, Node.js and MongoDB and back into the interface."
       },
       {
         "heading": "01. Define the task and data model",
@@ -2706,6 +2743,10 @@
         ]
       },
       {
+        "heading": "Use a refresh as a debugging experiment",
+        "text": "Give the next task a distinctive title such as “Print draft 17”. Before pressing Save, predict what you expect to see at each stop. A create request should carry the title. The response should contain the saved record with its identifier. A fresh request for the list should include that identifier. The screen should show the title once.\n\nIf the create request never appears, inspect the form submission handler. If the response contains an identifier but the fresh list is empty, check that the read and write paths use the same database, collection and user scope. If the list response contains the task but the page stays blank, look at filtering and the property names your component reads.\n\nFinally simulate a slow connection and click twice. Temporarily disable the pending action and label it “Saving”. Consider what happens if the server saved the record but the response was lost. Reconcile with a fresh list before retrying, and use a stable request identifier for retries where duplicates matter."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -2760,7 +2801,7 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Build your first MERN stack project: a task tracker | Shivam",
     "imageAlt": "Connected input, service and data steps with a pointer",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "Compare MERN and MEAN",
@@ -2801,11 +2842,11 @@
     "category": "Design & accessibility",
     "image": "/images/journal/product-designing-from-idea-to-user-experience-v2.webp",
     "date": "2025-02-22",
-    "readTime": "4 min read",
+    "readTime": "5 min read",
     "shortDesc": "Learn the product design process through a plant shopping example, from user research and hypotheses to wireframes, prototype testing and iteration.",
     "content": [
       {
-        "text": "A plant catalogue has beautifully photographed products, generous whitespace and a carefully designed grid. A shopper still cannot decide which plant suits their room. The central problem is not necessarily the catalogue’s appearance; it may be the missing information at the moment of choice. In this fictional Canopy concept, product design begins with a decision rather than a screen. Follow the question from research to a small prototype and a revision that could be tested."
+        "text": "Leena has a tape measure in one hand and her phone in the other. The empty space by her desk is exactly 32 centimetres wide. On Canopy, a fictional plant shop, she has saved six beautiful plants. Every photo shows a pot by a sunny window. Her desk is across the room.\n\nShe closes the shop and sends a photo of the desk to a friend. “Would any of these work here?” That message is a product brief in miniature. Leena knows what she likes. She needs a way to compare it with the room she has."
       },
       {
         "heading": "01. Identify the uncertainty behind the task",
@@ -2943,6 +2984,10 @@
         ]
       },
       {
+        "heading": "Test a choice that can go either way",
+        "text": "Make two fictional product cards. One fits the shelf but needs a brighter spot. The other suits the light but comes in a pot wider than the shelf. Give both cards a clear photograph, pot diameter and a plain description of the light conditions. Provide an option to keep looking.\n\nAsk a participant to choose something for Leena’s desk. Resist the urge to help when they pause. Someone who rejects both products and explains why has understood the information. Someone who picks the prettier plant because they missed the width has shown you where the layout fails. Record the words they use to describe the mismatch.\n\nFor the next version, move diameter beside the size selector and show it changing as each pot is chosen. Supply a smaller size for the second plant and run the task again. If people still ask whether the saucer fits, add the widest measurement including the saucer. A small detail like that can matter more than another row of recommendations."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -2989,7 +3034,7 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Product design process: from user research to prototype | Shivam",
     "imageAlt": "A plant product page with a prominent selection button",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "Explore the Canopy shopping concept",
@@ -3022,11 +3067,11 @@
     "category": "Marketing & search",
     "image": "/images/journal/marketing-and-branding-explained-v2.webp",
     "date": "2025-02-22",
-    "readTime": "4 min read",
+    "readTime": "5 min read",
     "shortDesc": "Understand the difference between branding and marketing through a restaurant example, with brand promise, campaign messaging and landing page consistency.",
     "content": [
       {
-        "text": "A neighbourhood restaurant publishes a post announcing its seasonal menu. A hungry reader opens the website and finds a generic welcome message, last season’s dishes and a prominent newsletter signup. The restaurant’s branding and marketing may each look attractive, yet the journey breaks when the website does not carry the campaign’s promise. This example uses a fictional Common Table restaurant to explore how brand identity, marketing and digital design work together."
+        "text": "On a wet Friday afternoon, Noor sees a photograph of roast pumpkin on the Common Table restaurant feed. The caption says the autumn menu starts tonight. She sends the post to her sister, taps through and lands on a full-screen photograph of an empty dining room. The only menu she can find is dated June.\n\nNoor likes the restaurant’s style. She just cannot tell whether to book for tonight. In this fictional campaign, the gap between the post and the website is exactly where the work of branding and marketing overlaps."
       },
       {
         "heading": "01. Branding sets an expectation",
@@ -3145,6 +3190,10 @@
         ]
       },
       {
+        "heading": "Walk one dish from the kitchen to the booking form",
+        "text": "Choose the pumpkin dish as a thread through the campaign. Ask the chef for the name guests will hear in the restaurant, which evenings it is served and what can change. Write a post using those words. Create a link that opens the autumn menu with dinner hours and the relevant booking action visible nearby.\n\nNow follow the link as someone planning for Saturday lunch. A large “Book now” button above the service hours can encourage a reservation for the wrong meal. Try “Reserve a dinner table” next to the days and times. Keep a smaller link to lunch so the reader has another route if dinner will not work.\n\nFinally, rehearse Monday morning when the dish sells out. Who edits the menu, what happens to the old campaign link and what will the host say if a guest calls? Keep the page useful with the current selection and a short note about seasonal changes. The tone of that note is part of the restaurant’s brand too."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -3191,7 +3240,7 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Branding vs marketing: connect your website and campaign | Shivam",
     "imageAlt": "Two repeated brand symbols in contrasting colours",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "See the Common Table menu concept",
@@ -3228,7 +3277,7 @@
     "shortDesc": "Plan a website project with clear scope, responsibilities, milestones, review stages, change management and a practical launch checklist.",
     "content": [
       {
-        "text": "A rehearsal studio needs an enquiry website before the next busy season. The team agrees to build a booking page, but the designer imagines instant reservations, the studio expects staff to confirm requests and the developer starts integrating payments. All three are working hard on different products. Website project management prevents this by making decisions visible before they become expensive. Use this fictional booking project to plan a first release, review meaningful milestones and manage a new request without losing the original goal."
+        "text": "The studio owner circles a date on the calendar. A local music festival starts in six weeks and rehearsal requests always arrive early. “We need a booking page by then,” he says. The designer draws a calendar with green slots. The receptionist draws a form with a space for equipment requests.\n\nBoth have heard the same sentence. Only the receptionist knows that two rooms share one drum kit and every request needs a manual check. Before anybody sets a launch date, the team has to decide what the word booking means."
       },
       {
         "heading": "01. Define the first release in one sentence",
@@ -3361,6 +3410,10 @@
         ]
       },
       {
+        "heading": "Run a rehearsal before the real launch",
+        "text": "Invent a band that needs the shared kit on Friday evening. Start on a phone, open the room page and submit a request. Hand the phone to someone who has never seen the project and ask whether the room is theirs. If they say yes, inspect the final heading and the confirmation email together. “Request received” and a sentence about who will reply can prevent a wasted journey.\n\nFollow the request into the studio inbox. The receptionist needs the date, duration, room, kit request and reply address in one place. Ask her to process a second request for the same kit while the first is pending. Give each request a reference so she can tell two very similar messages apart.\n\nWrite each failure on a card with an owner and a retest date. A missing email blocks launch. A nicer room gallery can wait. Repeat the exercise with the person covering weekend shifts, because that is when the festival traffic is most likely to arrive."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -3392,7 +3445,7 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Website project management: from brief to launch | Shivam",
     "imageAlt": "Four staggered project phases on a timeline",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "Review a booking flow example",
@@ -3419,11 +3472,11 @@
     "category": "AI at work",
     "image": "/images/journal/top-ai-skills-you-should-learn-v2.webp",
     "date": "2025-02-22",
-    "readTime": "4 min read",
+    "readTime": "5 min read",
     "shortDesc": "Practise four essential AI skills with a fictional review analysis project: prompt design, data preparation, output evaluation and evidence-based decisions.",
     "content": [
       {
-        "text": "Instead of trying to master every new AI tool, practise a complete task from beginning to end. Imagine a product page that receives questions about size, materials and care. You have a small set of fictional customer reviews and want to find which questions the page fails to answer. This project teaches four transferable skills: defining the output, preparing the input, evaluating the answer and translating verified information into a decision. The aim is not to produce an impressive summary; it is to create a useful and traceable result."
+        "text": "A shop assistant named Tara reads a draft report that says “Customers think the bag is too small.” She is surprised. The only complaint she remembers was about a photograph that made the bag look larger. She goes back to the reviews. Two customers asked for measurements, one praised the compact size and one could not fit a laptop.\n\nThe summary sounds plausible enough to trigger a costly redesign. Tara has a cheaper idea. She will use a handful of invented reviews to practise four skills before anyone makes a decision about the product."
       },
       {
         "heading": "01. Define the output before writing the prompt",
@@ -3556,6 +3609,10 @@
         ]
       },
       {
+        "heading": "Grade a summary one claim at a time",
+        "text": "Write four lines in a document. R1 asks whether an A4 notebook fits. R2 says the cotton feels soft. R3 asks if the straps are leather. R4 says a laptop did not fit, without naming its size. Ask an assistant to return each topic, the source IDs, the kind of statement and one unanswered question.\n\nCheck the first result with a pencil. R1 and R4 both concern dimensions, yet only R4 describes a failed fit. R3 tells you nothing about the actual strap material. Circle any claim that calls the straps leather or treats both size references as complaints. Score each claim separately so a well-written opening cannot hide a bad inference.\n\nTurn the checked notes into an edit request. Ask the product owner to confirm the internal dimensions and strap composition. Once those facts are available, draft a short product description. Save the four lines with your expected distinctions and reuse them when you revise the prompt. That gives you a small, repeatable test."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -3602,7 +3659,7 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "AI skills for beginners: four practical skills to learn | Shivam",
     "imageAlt": "Four rising steps beside an eight-point spark",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "Try ten everyday practice tasks",
@@ -3635,11 +3692,11 @@
     "category": "AI at work",
     "image": "/images/journal/ai-vs-human-decision-making-in-business-v2.webp",
     "date": "2025-02-22",
-    "readTime": "4 min read",
+    "readTime": "5 min read",
     "shortDesc": "Explore where AI can support business decisions through a customer support incident example, with human review, escalation, evidence and risk controls.",
     "content": [
       {
-        "text": "A support team receives several messages about an interrupted service. One says the dashboard will not load, another reports a delayed update and a third asks whether an incident is ongoing. An AI tool could group the messages and draft a summary within a short time. But a report is not the same thing as a confirmed incident, and an inaccurate public update could mislead customers. This fictional service-status scenario shows how to divide a business workflow into assistance, verification, decision and communication."
+        "text": "At 9:12 a support inbox receives three messages. One customer sees a blank dashboard. Another is waiting for an export. A third says everything started working after a refresh. An assistant groups the tickets under “Service outage” and drafts an apology promising a fix within the hour.\n\nThe shift lead, Sam, stops before sending it. Nobody has checked whether the export is late, and nobody has estimated a repair time. The summary helped Sam notice a pattern. Now he needs to decide which pieces are reliable enough to share."
       },
       {
         "heading": "01. Separate assistance from authority",
@@ -3766,6 +3823,10 @@
         ]
       },
       {
+        "heading": "Build a timeline that preserves uncertainty",
+        "text": "Give the three fictional tickets identifiers and put the time each was received in one column. Add a separate column for when the customer first saw the problem. Leave it blank if they did not say. Three messages arriving together may describe events that happened hours apart.\n\nAsk the assistant to group the symptoms and quote the supporting phrase from each ticket. Have a reviewer compare those phrases with the originals. Meanwhile the person responsible for the service can check the dashboard and export queue independently. A working dashboard on one device does not settle the export question.\n\nSuppose the team can reproduce the dashboard issue and has no evidence about exports. A narrow update could read “We’re investigating reports that the dashboard opens to a blank screen. We’ll update this page at 10 am.” Agree who will post at ten before publishing. Keep the export ticket open with a named owner. When the next shift arrives, they can see which claim was checked and which question still needs work."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -3812,7 +3873,7 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "AI vs human decision-making in business workflows | Shivam",
     "imageAlt": "A magnifying glass checking a decision document",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "Plan a small AI workflow test",
@@ -3845,11 +3906,11 @@
     "category": "Marketing & search",
     "image": "/images/journal/product-marketing-without-investment-for-beginners-v2.webp",
     "date": "2025-02-22",
-    "readTime": "4 min read",
+    "readTime": "5 min read",
     "shortDesc": "Learn how to market a product without paid ads using one customer question, useful content, relevant communities and a measurable landing page experiment.",
     "content": [
       {
-        "text": "A new plant shop has a small catalogue and no advertising budget. The owner could post the same product photograph every day and hope for attention, or answer a real question that helps someone make a purchase decision. This guide takes the second approach. A first organic marketing test can connect one useful explanation, one product page and a relevant audience. No paid advertising does not mean no cost: writing, maintaining pages and responding to questions all take time. The experiment should show whether that effort is worthwhile."
+        "text": "On the first Saturday of her online plant shop, Bea spends an hour arranging a perfect row of pots for a photograph. The post gets a few hearts. The message that leads to a conversation is a blurry photo somebody sends of a narrow kitchen sill. “Will this pot fit here?”\n\nBea looks at her product page. It gives the height of the plant and shows three lifestyle pictures. Nowhere does it give the width of the base. Her first marketing experiment will cost an afternoon, a tape measure and one pot."
       },
       {
         "heading": "01. Select one buyer question",
@@ -3962,6 +4023,10 @@
         ]
       },
       {
+        "heading": "Keep a small experiment diary",
+        "text": "Choose one product and measure the widest point of the pot and its saucer. Photograph both beside a ruler and put the dimensions near the size selector. Write a short explanation of how to measure a sill with the window closed and open. Link directly to that product from a post showing the same measurement.\n\nBefore publishing, make three columns in a notebook for visits from the post, questions about fit and actions such as choosing a size. Add a fourth for minutes spent. If eight visitors arrive and three ask about the saucer, look at the page on a small phone. Perhaps the image crops the ruler or the caption is buried after a gallery.\n\nChange just that detail and record what happens on the next round. A handful of visits is too little to claim a sales lift. It can still reveal exactly which fact is missing. If nobody follows the link, show the post to a potential buyer and ask where they expected it to lead."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -4012,7 +4077,7 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Product marketing without paid ads: a practical test | Shivam",
     "imageAlt": "A pointer selecting the highest bar on a campaign chart",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "Explore the Canopy product page concept",
@@ -4049,11 +4114,11 @@
     "category": "Marketing & search",
     "image": "/images/journal/website-ranking-on-google-free-platforms-v2.webp",
     "date": "2025-02-22",
-    "readTime": "5 min read",
+    "readTime": "6 min read",
     "shortDesc": "Improve a small business service page with free SEO tools, search intent, descriptive title tags, internal links and Google Search Console performance reviews.",
     "content": [
       {
-        "text": "A bicycle workshop wants more local customers to find its puncture repair service. Its website has a Services page, a photograph of the shop and a generic heading that says Quality You Can Trust. A visitor searching for puncture repairs still needs to know whether the workshop offers the service and how to arrange it. Rather than rewrite the entire site or buy an SEO subscription, improve one page. This practical example connects search intent, useful content, internal links and Google Search Console data without promising a particular ranking."
+        "text": "A cyclist wheels a bike along the pavement with a flat rear tyre. On her phone she finds a nearby workshop, taps Services and sees a photograph of a beautiful custom frame. There is a long description of the workshop’s history. She walks on while trying to find out if she can bring in a puncture without an appointment.\n\nInside the shop, the mechanic fixes punctures every morning. His website barely mentions them. With half a day available and no budget for a new subscription, he decides to improve the one page that could have answered her question."
       },
       {
         "heading": "01. Find the question behind the search",
@@ -4183,6 +4248,10 @@
         ]
       },
       {
+        "heading": "Read a search report beside the actual page",
+        "text": "In a site you own, select the relevant page in Search Console and look for variations of the same need. “Puncture repair near me” suggests location matters. “Bike tube replacement price” points to cost. “Walk in cycle repair” raises a scheduling question. These are example phrases to investigate. Record what actually appears for your page, even if the list is short.\n\nOpen the page at phone width. Try to answer the three questions without using the navigation. Ask the mechanic which repairs are accepted, when visitors should call first and what affects the cost. Put those answers next to the address, opening hours and contact option. Link to the page from the workshop homepage using the words customers recognise.\n\nSave the edit date and the previous report. After the revised page has had time to appear in search, compare periods with similar weekdays and look for changes in relevant impressions, clicks and enquiries. A wet week or a holiday can change demand. Keep those observations beside the numbers."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -4237,7 +4306,7 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Free SEO tools: improve one page with Google Search Console | Shivam",
     "imageAlt": "A magnifying glass over lines in a search result",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "See an example website design service",
@@ -4278,11 +4347,11 @@
     "category": "Development",
     "image": "/images/journal/how-mobile-apps-are-developed-step-by-step-v2.webp",
     "date": "2025-02-22",
-    "readTime": "4 min read",
+    "readTime": "5 min read",
     "shortDesc": "Learn the mobile app development process through a trip planner, including MVP scope, wireframes, prototypes, architecture, testing and store release.",
     "content": [
       {
-        "text": "A traveller saves a museum recommendation in a chat, a map and a screenshot. The next day, they cannot remember where it is. A trip planner could help, but building a complete social travel platform would introduce far more work than this first problem requires. Follow a fictional Wayfind mobile app from the idea to an initial release. The project begins with one testable promise: save a place, assign it to a day and find it again tomorrow."
+        "text": "On Tuesday evening, Mina saves a museum recommendation in a group chat. She pins the building on a map and takes a screenshot of the opening hours. On Wednesday morning she is standing outside a station with a weak signal, scrolling through dinner photos to find the address.\n\nThe irony is that she saved the place three times. In a fictional travel app called Wayfind, the first release has a very specific job. Mina should be able to save one place tonight, give it a day and find it again tomorrow, even if the map takes a while to load."
       },
       {
         "heading": "01. Define the minimum useful release",
@@ -4410,6 +4479,10 @@
         "text": "Check the current requirements for the intended app store, including account setup, privacy disclosures, metadata, testing and review. Write an accurate description of what the app does today, not a list of planned features. Decide who responds to feedback and how important defects are tracked. After release, compare feedback with the original task before expanding the product. Store review requirements can change, so consult official platform guidance when preparing the submission.\n\n**Release package**\n\n- ✓ **Build** — Tested and appropriately signed release version.\n- ✓ **Listing** — Accurate description and representative screenshots.\n- ✓ **Privacy** — Required disclosures and appropriate handling of user data.\n- ✓ **Support** — A way to receive feedback and address defects."
       },
       {
+        "heading": "Test the morning after the save",
+        "text": "Create a test trip with two places that have similar names. Give each a different address and assign just one to Wednesday. Close the app completely. Switch the test phone offline, reopen it and try to find Wednesday’s stop. A design that depends on loading fresh map tiles may leave the traveller staring at an empty rectangle.\n\nDecide what the app promises to keep on the device. For this trial, store the chosen name, address, assigned day and a short note. Show those details as text while the map is unavailable. If the app cannot calculate directions offline, say so next to the map action. A saved address and a working navigation route are separate promises.\n\nMove the museum to Thursday while still offline. Reconnect and check both days. If you plan to sync across devices, decide how to handle a competing edit before adding that feature. A simple first release can keep trips on one device as long as the traveller knows where the data lives."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -4464,7 +4537,7 @@
     "authorSlug": "shivam-vishwakarma",
     "seoTitle": "Mobile app development process: idea to first release | Shivam",
     "imageAlt": "Three mobile interface cards and a confirmation icon",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "related": [
       {
         "label": "Follow the product design walkthrough",
@@ -4513,7 +4586,7 @@
     "imageAlt": "A blocked time slot beside an available alternative",
     "content": [
       {
-        "text": "You have finally found a rehearsal room that fits your band. Thursday at 6 PM is available, the equipment is suitable and the price works for everyone. After entering the contact details, you press Confirm. Another musician has just reserved the same slot. The interface sends you back to the first page, and everything you typed is gone. This fictional Tempo Room scenario explores a frequently overlooked part of interaction design: the recovery journey when the expected outcome becomes impossible."
+        "text": "At 5:58 in the evening, Arun sends his band a message. “Found a room for Thursday at six. Give me a minute.” He enters the last equipment request, taps Confirm and sees a small red sentence. The slot has gone. When he goes back, the form has forgotten everything.\n\nA guitarist can only make Thursday. The drummer will travel to a different studio if the kit is included. Arun needs to know what he can keep and what has to change. In this Tempo Room example, the most important screen appears after the original plan falls apart."
       },
       {
         "heading": "01. Preserve the work the user has already done",
@@ -4665,6 +4738,10 @@
         ]
       },
       {
+        "heading": "Play out the last available slot with two people",
+        "text": "Open the same fictional room in two test sessions. Choose Thursday at six in both and finish the first booking. Submit the second request before refreshing its calendar. The booking service should allow only one reservation for that room and time. The other person needs a clear outcome, even if both screens showed availability a second earlier.\n\nSketch the second screen on paper. Keep the date, band size and equipment visible. Offer Room B at six and Room A at seven, with a price difference and a note about the kit. Ask the guitarist to choose first, then ask the drummer. If they point to different options, your screen is supporting two real priorities.\n\nRun the exercise again, this time interrupting the connection before the second response arrives. The app may not know whether the booking succeeded. Show a way to check the existing request before offering a fresh reservation. A lost response deserves different wording from a confirmed conflict."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -4726,7 +4803,7 @@
       "accessible booking flow"
     ],
     "searchIntent": "Informational / practical learning",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-18",
     "sources": [
       {
         "label": "W3C: WCAG 2.2",
@@ -4741,14 +4818,14 @@
     "category": "Careers & projects",
     "date": "2026-12-14",
     "shortDesc": "Write a clear website project brief with business goals, visitor tasks, pages, existing assets, integrations, budget, timing and a practical example.",
-    "readTime": "5 min read",
+    "readTime": "6 min read",
     "author": "Shivam",
     "authorSlug": "shivam-vishwakarma",
     "image": "/images/journal/website-project-brief-v2.webp",
     "imageAlt": "A pencil and a four-line project brief",
     "content": [
       {
-        "text": "A restaurant owner wants a modern website. The designer asks what the site needs to do, and the conversation changes: the menu is a PDF that is difficult to read on phones, opening hours are buried on another page and visitors cannot easily find the reservation link. That is already a more useful project brief than a long list of visual preferences. A website brief does not need to specify every design decision. It needs to describe the business, visitors, current problem and expected first release clearly enough to begin a productive conversation."
+        "text": "On a busy evening, a restaurant owner asks a designer for a more modern website. A waiter interrupts twice to answer the same phone question. “Can you send me tonight’s menu?” The owner opens the current site on his phone and hands it across the table. The menu is a three-page PDF, and the prices disappear off the screen when the designer zooms in.\n\nThey spend the next ten minutes watching how the waiter finds a dish. By the time the food arrives, they have the first paragraph of a project brief and a much clearer reason to build the site."
       },
       {
         "heading": "01. Begin with a visitor task",
@@ -4865,6 +4942,10 @@
         ]
       },
       {
+        "heading": "Write a brief the evening shift can test",
+        "text": "Try this opening for the restaurant. “A guest on a phone should be able to find tonight’s dishes, read the prices and call the correct branch. The shift manager should be able to mark an item unavailable before dinner service.” The two sentences identify both sides of the website and give the designer something concrete to demonstrate.\n\nAttach a sample menu with a long dish name, two portion sizes and a sold-out item. Name the person who checks the prices and the person who approves new photography. Explain whether the two branches share a menu. If they differ, include one real difference in the sample so the first prototype has to account for it.\n\nFinish with a short acceptance exercise. At 5 pm the manager removes a dessert at one branch. A guest opens the link from an old social post and checks the menu at both locations. Write down what each screen should show and who can correct a mistake. That exercise often uncovers more work than a list of page names."
+      },
+      {
         "heading": "Frequently asked questions",
         "text": "Answers to practical questions that can arise when applying this guide.",
         "elements": [
@@ -4911,6 +4992,6 @@
       "website planning checklist"
     ],
     "searchIntent": "Informational / practical learning",
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-18"
   }
 ]

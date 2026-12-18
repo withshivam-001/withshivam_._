@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useTransition, type FormEvent } from "react";
+import { useState } from "react";
+import { Field } from "./field";
 import { useFormStatus } from "react-dom";
-import Image from "next/image";
-import { ArrowRight, Eye, EyeOff, Upload } from "lucide-react";
+import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { workFilters, type Project } from "@/data/projects";
 import type { SiteSettings } from "@/lib/portfolio-content";
-import { login, publishProject, publishSettings } from "./actions";
+import { login } from "./actions";
 
 function LoginButton() {
   const { pending } = useFormStatus();
@@ -52,52 +52,7 @@ export function LoginForm({ error }: { error?: string }) {
   );
 }
 
-type FieldProps = {
-  name: string;
-  label: string;
-  value?: string;
-  hint?: string;
-  max?: number;
-  rows?: number;
-  type?: string;
-  optional?: boolean;
-  readOnly?: boolean;
-  pattern?: string;
-};
-export function Field({
-  name,
-  label,
-  value,
-  hint,
-  max,
-  rows,
-  type = "text",
-  optional,
-  readOnly,
-  pattern,
-}: FieldProps) {
-  const props = {
-    name,
-    defaultValue: value,
-    required: !optional,
-    maxLength: max,
-    readOnly,
-    id: "owner-" + name,
-  };
-  return (
-    <div className="owner-field">
-      <label htmlFor={props.id}>{label}</label>
-      {hint && <small>{hint}</small>}
-      {rows ? (
-        <textarea {...props} rows={rows} data-lenis-prevent />
-      ) : (
-        <input {...props} type={type} pattern={pattern} />
-      )}
-    </div>
-  );
-}
-
-function SiteFields({ site }: { site: SiteSettings }) {
+export function SiteFields({ site }: { site: SiteSettings }) {
   return (
     <>
       <fieldset>
@@ -151,10 +106,10 @@ function SiteFields({ site }: { site: SiteSettings }) {
         />
       </fieldset>
       <fieldset>
-        <legend>Contact</legend>
+        <legend>Email & social links</legend>
         <Field
           name="email"
-          label="Public contact email"
+          label="Default public email"
           type="email"
           value={site.email}
         />
@@ -173,6 +128,10 @@ function SiteFields({ site }: { site: SiteSettings }) {
           type="email"
           value={site.recipient}
         />
+      </fieldset>
+      <details className="editor-fold">
+        <summary>Social links</summary>
+        <div className="editor-fields">
         <Field
           name="github"
           label="GitHub URL"
@@ -194,144 +153,13 @@ function SiteFields({ site }: { site: SiteSettings }) {
           optional
           value={site.whatsapp}
         />
-      </fieldset>
+        </div>
+      </details>
     </>
   );
 }
 
-function ImagePreviews({ paths }: { paths: string }) {
-  const images = paths
-    .split("\n")
-    .map((line) => line.split("|")[0].trim())
-    .filter((src) =>
-      /^\/(images|portfolio-media)\/[\w/-]+\.(webp|png|jpe?g|avif)$/i.test(src),
-    );
-  if (!images.length) return null;
-  return (
-    <div className="owner-previews">
-      {images.map((src, index) => (
-        <Image
-          key={src + index}
-          src={src}
-          alt={"Image preview " + (index + 1)}
-          width={240}
-          height={150}
-        />
-      ))}
-    </div>
-  );
-}
-
-function ProjectImages({
-  project,
-  uploading,
-  setUploading,
-}: {
-  project?: Project;
-  uploading: boolean;
-  setUploading: (value: boolean) => void;
-}) {
-  const [cover, setCover] = useState(project?.cover || "");
-  const [gallery, setGallery] = useState(
-    project?.screenshots?.map((i) => i.src + " | " + i.alt).join("\n") || "",
-  );
-  const [message, setMessage] = useState("");
-  async function upload(file: File, target: "cover" | "gallery") {
-    setUploading(true);
-    setMessage("");
-    try {
-      if (file.size > 4 * 1024 * 1024)
-        throw new Error("Choose an image up to 4 MB.");
-      const response = await fetch("/admin/upload", {
-        method: "POST",
-        body: file,
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.message);
-      if (target === "cover") setCover(result.src);
-      else
-        setGallery((current) =>
-          [
-            current.trim(),
-            result.src + " | " + file.name.replace(/\.[^.]+$/, ""),
-          ]
-            .filter(Boolean)
-            .join("\n"),
-        );
-    } catch (error) {
-      setMessage(
-        error instanceof Error ? error.message : "Upload failed. Try again.",
-      );
-    } finally {
-      setUploading(false);
-    }
-  }
-  function picker(target: "cover" | "gallery") {
-    return (
-      <label className="owner-picker">
-        <Upload size={16} aria-hidden />
-        {target === "cover" ? "Upload cover" : "Add gallery image"}
-        <input
-          type="file"
-          accept="image/png,image/jpeg,image/webp"
-          disabled={uploading}
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (file) void upload(file, target);
-            e.target.value = "";
-          }}
-        />
-      </label>
-    );
-  }
-  return (
-    <fieldset>
-      <legend>Images</legend>
-      <small>
-        Upload a JPG, PNG or WebP up to 4 MB, or enter a local /images/ path.
-      </small>
-      {picker("cover")}
-      <ImagePreviews paths={cover} />
-      <label>
-        Cover image path
-        <input
-          name="cover"
-          required
-          value={cover}
-          maxLength={800}
-          onChange={(e) => setCover(e.target.value)}
-        />
-      </label>
-      <Field
-        name="coverAlt"
-        label="Cover image description"
-        value={project?.coverAlt}
-        max={240}
-      />
-      {picker("gallery")}
-      <ImagePreviews paths={gallery} />
-      <label>
-        Gallery (optional)
-        <small>
-          One image path | caption per line. The first image also appears in the
-          preview.
-        </small>
-        <textarea
-          name="gallery"
-          rows={4}
-          value={gallery}
-          maxLength={10000}
-          onChange={(e) => setGallery(e.target.value)}
-          data-lenis-prevent
-        />
-      </label>
-      {uploading && <p role="status">Uploading…</p>}
-      {message && <p role="alert">{message}</p>}
-    </fieldset>
-  );
-}
-
-function ProjectFields({ project: p }: { project?: Project }) {
+export function ProjectFields({ project: p }: { project?: Project }) {
   return (
     <>
       <input type="hidden" name="editing" value={p?.slug || ""} />
@@ -377,8 +205,6 @@ function ProjectFields({ project: p }: { project?: Project }) {
           max={400}
         />
         <Field name="headline" label="Page heading (optional)" value={p?.headline} max={180} optional hint="Defaults to the project name and type." />
-        <Field name="seoTitle" label="Search title (optional)" value={p?.seoTitle} max={180} optional />
-        <Field name="seoDescription" label="Search description (optional)" value={p?.seoDescription} max={320} rows={3} optional />
         <Field
           name="live"
           label="Live website (optional)"
@@ -388,6 +214,13 @@ function ProjectFields({ project: p }: { project?: Project }) {
           max={500}
         />
       </fieldset>
+      <details className="editor-fold">
+        <summary>Search and sharing</summary>
+        <div className="editor-fields">
+        <Field name="seoTitle" label="Search title (optional)" value={p?.seoTitle} max={180} optional />
+        <Field name="seoDescription" label="Search description (optional)" value={p?.seoDescription} max={320} rows={3} optional />
+        </div>
+      </details>
       <fieldset>
         <legend>Case study</legend>
         <Field
@@ -437,73 +270,5 @@ function ProjectFields({ project: p }: { project?: Project }) {
         />
       </fieldset>
     </>
-  );
-}
-
-export function Editor({
-  project,
-  site,
-  saved,
-}: {
-  project?: Project;
-  site?: SiteSettings;
-  saved: boolean;
-}) {
-  const [pending, startTransition] = useTransition();
-  const [uploading, setUploading] = useState(false);
-  const [error, setError] = useState("");
-  const [dirty, setDirty] = useState(false);
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (pending || uploading) return;
-    const data = new FormData(event.currentTarget);
-    setError("");
-    startTransition(async () => {
-      const publish = site ? publishSettings : publishProject;
-      const problem = await publish(data);
-      if (problem) setError(problem);
-      else setDirty(false);
-    });
-  }
-  return (
-    <form
-      className="owner-editor"
-      method="post"
-      onSubmit={submit}
-      onChange={() => {
-        setDirty(true);
-        setError("");
-      }}
-    >
-      {site ? (
-        <SiteFields site={site} />
-      ) : (
-        <>
-          <ProjectFields project={project} />
-          <ProjectImages
-            project={project}
-            uploading={uploading}
-            setUploading={setUploading}
-          />
-        </>
-      )}
-      <div className="owner-save">
-        {error ? (
-          <p role="alert">{error}</p>
-        ) : (
-          <p role="status">
-            {dirty ? "Unsaved changes" : saved ? "Changes published." : ""}
-          </p>
-        )}
-        <button className="owner-primary" disabled={pending || uploading}>
-          {pending
-            ? "Publishing…"
-            : site
-              ? "Save site content"
-              : "Publish project"}
-          <ArrowRight size={17} aria-hidden />
-        </button>
-      </div>
-    </form>
   );
 }

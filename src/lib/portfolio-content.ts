@@ -13,6 +13,7 @@ import {
 } from "@/data/articles";
 import { defaultAbout, defaultMedia, defaultServices } from "@/data/editorial";
 import previous from "./previous-defaults.json";
+import { defaultContact } from "@/data/contact-page";
 import { profile } from "@/data/profile";
 
 export const siteDefaults = {
@@ -43,6 +44,7 @@ type Entry =
   | SiteSettings
   | typeof defaultMedia
   | typeof defaultServices
+  | typeof defaultContact
   | typeof defaultAbout
   | Article;
 const directory =
@@ -56,31 +58,38 @@ export class StorageUnavailable extends Error {
   }
 }
 
-async function requestRedis(command: string[]) {
+async function requestRedis(command: string[], timeout?: number) {
   const response = await fetch(process.env.UPSTASH_REDIS_REST_URL!, {
     method: "POST",
     cache: "no-store",
     redirect: "error",
-    signal: AbortSignal.timeout(command[0] === "HGETALL" ? 2500 : 6000),
+    signal: AbortSignal.timeout(timeout ?? (command[0] === "HGETALL" ? 2500 : 6000)),
     headers: {
       Authorization: "Bearer " + process.env.UPSTASH_REDIS_REST_TOKEN,
       "Content-Type": "application/json",
     },
     body: JSON.stringify(command),
   });
-  if (!response.ok) throw new StorageUnavailable("HTTP " + response.status);
-  const reply = await response.json();
-  if (!reply || reply.error || !("result" in reply))
+  const reply = await response.json().catch(() => null);
+  if (!response.ok || reply?.error) {
+    const message = String(reply?.error || "");
+    if (/max request|request.*(large|size)|payload too large/i.test(message))
+      throw new StorageUnavailable("HTTP 413");
+    if (/quota|limit exceeded|max data size|maxmemory|out of memory|exceeded.*limit/i.test(message))
+      throw new StorageUnavailable("quota");
+    throw new StorageUnavailable(response.ok ? "command rejected" : "HTTP " + response.status);
+  }
+  if (!reply || typeof reply !== "object" || !("result" in reply))
     throw new StorageUnavailable("invalid response");
   return reply.result;
 }
 
-export async function redis(command: string[]) {
+export async function redis(command: string[], mediaTransfer = false) {
   // A write may have succeeded even when its response was lost.
-  const retryable = command[0] === "HGETALL" || command[0] === "GET";
+  const retryable = mediaTransfer || command[0] === "HGETALL" || command[0] === "GET";
   for (let attempt = 0; ; attempt++) {
     try {
-      return await requestRedis(command);
+      return await requestRedis(command, mediaTransfer ? 20000 : undefined);
     } catch (error) {
       const failure = error instanceof StorageUnavailable ? error
         : new StorageUnavailable(error instanceof Error ? error.name : "network");
@@ -116,15 +125,68 @@ export function storageReady() {
 }
 
 // Keep binary uploads separate so regular page reads only load text and URLs.
-export async function saveMedia(bytes: Buffer, ext: "webp" | "pdf" = "webp") {
-  const id =
-    (ext === "pdf" ? "guide-" : "") +
-    createHash("sha256").update(bytes).digest("hex");
+export type MediaFormat = "webp" | "pdf" | "mp4" | "webm";
+
+export function mediaId(hash: string, ext: MediaFormat) {
+  const prefix = { webp:"", pdf:"guide-", mp4:"mp4-", webm:"webm-" };
+  return prefix[ext] + hash;
+}
+
+// Each part stays below 512 KiB after base64 encoding, including the command.
+const videoPartSize = 360 * 1024;
+const videoMarker = "parts-v1:";
+
+async function videoParts<T>(size: number, transfer: (index: number) => Promise<T>) {
+  const result: T[] = [];
+  const count = Math.ceil(size / videoPartSize);
+  for (let i = 0; i < count; i += 3) {
+    const batch = Array.from({ length: Math.min(3, count - i) }, (_, n) => transfer(i + n));
+    result.push(...await Promise.all(batch));
+  }
+  return result;
+}
+
+async function storeVideo(target: string, bytes: Buffer) {
+  // Keys include the content hash. Concurrent retries write identical bytes.
+  await videoParts(bytes.length, async index => {
+    const offset = index * videoPartSize;
+    const data = bytes.subarray(offset, offset + videoPartSize).toString("base64");
+    const result = await redis(["SET", target + ":part:" + index, data], true);
+    if (result !== "OK") throw new StorageUnavailable("part write failed");
+  });
+  // Publish only once all parts have been acknowledged.
+  const result = await redis(["SET", target, videoMarker + bytes.length], true);
+  if (result !== "OK") throw new StorageUnavailable("publish failed");
+}
+
+async function loadVideo(target: string, size: number, id: string) {
+  if (!Number.isSafeInteger(size) || size <= 0 || size > 4 * 1024 * 1024)
+    throw new StorageUnavailable("invalid video size");
+  const parts = await videoParts(size, async index => {
+    const part = await redis(["GET", target + ":part:" + index], true);
+    if (typeof part !== "string") throw new StorageUnavailable("missing video part");
+    return Buffer.from(part, "base64");
+  });
+  const bytes = Buffer.concat(parts);
+  if (bytes.length !== size || !id.endsWith(createHash("sha256").update(bytes).digest("hex")))
+    throw new StorageUnavailable("incomplete video");
+  return bytes;
+}
+
+export async function saveMedia(bytes: Buffer, ext: MediaFormat = "webp") {
+  const hash = createHash("sha256").update(bytes).digest("hex");
+  const id = mediaId(hash, ext);
+  if (usesRedis() && (ext === "mp4" || ext === "webm"))
+    await storeVideo(key + ":image:" + id, bytes);
+  else await storeBlob(id, bytes);
+  return "/portfolio-media/" + hash + "." + ext;
+}
+
+export async function storeBlob(id: string, bytes: Buffer) {
   if (usesRedis()) {
-    await redis(["SET", key + ":image:" + id, bytes.toString("base64")]);
+    const result = await redis(["SET", key + ":image:" + id, bytes.toString("base64")], true);
+    if (result !== "OK") throw new StorageUnavailable("media write failed");
   } else {
-    if (!storageReady()) throw new Error("Shared storage required");
-    await mkdir(directory, { recursive: true });
     const db = await database();
     try {
       db.prepare("INSERT OR IGNORE INTO images VALUES (?, ?)").run(id, bytes);
@@ -132,7 +194,6 @@ export async function saveMedia(bytes: Buffer, ext: "webp" | "pdf" = "webp") {
       db.close();
     }
   }
-  return "/portfolio-media/" + id.replace(/^guide-/, "") + "." + ext;
 }
 
 export async function hasMedia(id: string) {
@@ -148,14 +209,18 @@ export async function hasMedia(id: string) {
 
 export async function getMedia(id: string) {
   if (usesRedis()) {
-    const value = await redis(["GET", key + ":image:" + id]);
+    const target = key + ":image:" + id;
+    const value = await redis(["GET", target]);
+    if (typeof value === "string" && value.startsWith(videoMarker))
+      return loadVideo(target, Number(value.slice(videoMarker.length)), id);
+    // Original single-value uploads remain readable.
     return value ? Buffer.from(value, "base64") : null;
   }
   if (!existsSync(join(directory, "portfolio.sqlite"))) return null;
   const db = await database();
   try {
     const row = db.prepare("SELECT bytes FROM images WHERE id = ?").get(id);
-    return row?.bytes instanceof Uint8Array ? row.bytes : null;
+    return row?.bytes instanceof Uint8Array ? Buffer.from(row.bytes) : null;
   } finally {
     db.close();
   }
@@ -305,9 +370,18 @@ export const getPortfolio = cache(async (mode: ReadMode = "public") => {
     bio: site.about,
     ...(records.about as Partial<typeof defaultAbout>),
   };
+  const media = { ...defaultMedia, ...(records.media as typeof defaultMedia) };
+  const contactPage = {
+    ...defaultContact,
+    nextImage:media.nextImage,
+    nextVideo:media.nextVideo,
+    nextMode:media.nextMode,
+    ...(records.contact as Partial<typeof defaultContact>),
+  };
   return {
     projects: [...collection.values()].map(availableImages),
-    media: { ...defaultMedia, ...(records.media as typeof defaultMedia) },
+    media,
+    contactPage,
     aboutPage,
     panels: {
       ...upgrade(defaultServices, storedPanels || {}, previous.panels),

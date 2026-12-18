@@ -22,7 +22,7 @@
   line-height: 1.6;
 }
 .project-story h2 { font-family: var(--body); letter-spacing: -.055em; }
-.story-facts dt, figcaption { color: var(--muted); }
+.story-facts dt, .story-gallery figcaption { color: var(--muted); }
 .project-story header > p {
   font-size: clamp(1.2rem, 2vw, 1.7rem);
   margin: 1rem 0 2rem;

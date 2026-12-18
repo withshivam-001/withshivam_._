@@ -1,4 +1,7 @@
+import type { ArticleSection } from "./articles";
+
 export type Project = {
+  blocks?: ArticleSection[];
   kind: "documented" | "concept";
   slug: string;
   title: string;

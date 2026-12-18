@@ -1,3 +1,5 @@
+import { ContentBlocks } from "@/components/journal/content-blocks";
+import "../../blog/article.css";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { PageSchema } from "@/components/site/schema";
 import Image from "next/image";
@@ -123,9 +125,9 @@ export default async function ProjectPage({ params }: Context) {
           <h2>Explore the screens</h2>
           <div>
             {gallery.map((img) => {
-              const caption = img.src.startsWith("/images/projects/screens/")
-                ? p.captions?.[img.src.endsWith("-detail.webp") ? 1 : 0]
-                : undefined;
+              const screen = "/images/projects/screens/" + p.slug;
+              const caption = img.src === screen + "-overview.webp" ? p.captions?.[0]
+                : img.src === screen + "-detail.webp" ? p.captions?.[1] : undefined;
               return (
                 <figure key={img.src}>
                   <Picture {...img} />
@@ -135,6 +137,11 @@ export default async function ProjectPage({ params }: Context) {
             })}
           </div>
         </section>
+      )}
+      {!!p.blocks?.length && (
+        <div className="article-body project-blocks">
+          <ContentBlocks sections={p.blocks} />
+        </div>
       )}
       <section className="story-result" data-reveal>
         <div>
