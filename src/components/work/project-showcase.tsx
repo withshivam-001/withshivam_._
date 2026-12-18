@@ -2,13 +2,14 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/projects";
+import { WorkStack } from "./work-stack";
 import "./selected-work.css";
 
 const number = (n: number) => String(n).padStart(2, "0");
 
 export function ProjectShowcase({ items }: { items: Project[] }) {
   return (
-    <div className="work-stack">
+    <WorkStack>
       {items.map((project, index) => {
         const href = "/works/" + project.slug;
         const count = project.features.length;
@@ -48,6 +49,6 @@ export function ProjectShowcase({ items }: { items: Project[] }) {
           </article>
         );
       })}
-    </div>
+    </WorkStack>
   );
 }
