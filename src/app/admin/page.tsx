@@ -70,7 +70,7 @@ async function renderAdmin({
   const signedIn = await isOwner();
   const brand = (
     <Link href="/" className="owner-brand">
-      <span className="brand-mark">sv.</span> withshivam.
+      <span className="site-logo" role="img" aria-label="Withshivam home" />
     </Link>
   );
   if (!signedIn) {

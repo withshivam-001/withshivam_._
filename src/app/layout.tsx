@@ -30,7 +30,13 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: { ...home.openGraph, title: homeTitle },
     twitter: { ...home.twitter, title: homeTitle },
     manifest: "/manifest.webmanifest",
-    icons: { icon: "/icon.png", apple: "/icons/portfolio-192.png" },
+    icons: {
+      icon: [
+        { url: "/icon.png?v=round4", sizes: "64x64", type: "image/png" },
+        { url: "/icons/shivam.svg?v=round4", sizes: "any", type: "image/svg+xml" },
+      ],
+      apple: "/icons/shivam-180.png",
+    },
   };
 }
 

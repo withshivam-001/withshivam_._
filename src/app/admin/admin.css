@@ -44,9 +44,6 @@ body:has(.owner) > :is(.site-header, .portfolio-footer) {
   font-size: 1.12rem;
   width: fit-content;
 }
-.owner-brand .brand-mark {
-  background: var(--owner-accent);
-}
 .owner .owner-primary {
   border-radius: 2rem;
   background: var(--ink);

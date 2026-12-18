@@ -117,13 +117,7 @@ export function Navigation({
           onClick={returnHome}
           prefetch={false}
         >
-          <span className="brand-mark" aria-hidden="true">
-            sv.
-          </span>
-          <span className="brand-full">
-            withshivam<span className="wordmark-dot">.</span>
-          </span>
-          <span className="brand-short">Shivam.</span>
+          <span className="site-logo" aria-hidden="true" />
         </Link>
         {pathname === "/works" && (
           <div className="work-availability">
@@ -233,10 +227,7 @@ export function Navigation({
         <div className="shell menu-inner">
           <div className="menu-top">
             <Link className="wordmark" href="/" onClick={returnHome} aria-label="Shivam home">
-              <span className="brand-mark" aria-hidden="true">
-                sv.
-              </span>{" "}
-              withshivam.
+              <span className="site-logo" aria-hidden="true" />
             </Link>
             <form method="dialog">
               <button className="menu-toggle" type="submit" ref={closeButton}>

@@ -82,12 +82,14 @@ export default async function Home() {
         </div>
       </section>
       <section className="shell section-block" id="selected-work" aria-labelledby="works-heading">
-        <div className="section-heading" data-reveal>
-          <div><p className="eyebrow"><span className="eyebrow-line" />Portfolio</p><h2 className="work-heading" id="works-heading">Selected website and app concepts</h2></div>
-          <Link className="text-link" href="/works">Browse all projects <ArrowUpRight size={18} aria-hidden="true" /></Link>
+        <div className="selected-heading" data-reveal>
+          <h2 className="work-heading" id="works-heading">Selected work<sup>({projects.length})</sup></h2>
+          <div>
+            <p>A selection of websites and apps I’ve designed for everyday tasks.</p>
+            <Link href="/works">All {projects.length} projects</Link>
+          </div>
         </div>
-        <p className="selection-lead">Four examples of how I approach search, invoicing, product choice and planning.</p>
-        <ProjectShowcase items={projects.slice(0,4)} stacked />
+        <ProjectShowcase items={projects.slice(0, 4)} />
       </section>
 
       <HomeSections status={status} />

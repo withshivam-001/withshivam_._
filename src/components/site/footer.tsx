@@ -26,6 +26,7 @@ const serviceLinks=panels.services.map(s=>[s.title,s.slug]);
       <div className="shell" data-footer-content>
         <div className="footer-columns">
           <div className="footer-invitation">
+            <Link className="site-logo" href="/" aria-label="Withshivam home" />
             <p>Have a project in mind?</p>
             <a className="footer-address" aria-label={"Email Shivam at " + footerEmail} href={`mailto:${footerEmail}`}>
               <span>{footerEmail}</span>
